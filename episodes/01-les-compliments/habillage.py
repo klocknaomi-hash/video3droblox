@@ -26,7 +26,7 @@ S(w(58), 'coeur', 0.3, 0.25, dur=0.8); S(w(59), 'coeur', 0.72, 0.18, dur=0.8)
 S(w(64), 'mesure', 0.5, 0.16, '200 m', dur=1.0)
 S(w(87), 'carte', 0.5, 0.17, 'LINA', dur=1.4)
 S(w(88), 'carte', 0.5, 0.17, '16 ANS')
-S(w(90), 'mesure', 0.5, 0.25, '0 COMPLIMENT', dur=1.2)
+S(w(90), 'mesure', 0.5, 0.33, '0 COMPLIMENT', dur=1.2)
 S(w(120), 'mesure', 0.66, 0.15, '3 H')
 S(w(132), 'plus', 0.5, 0.18, '+15 cm')
 S(w(144), 'carte', 0.5, 0.15, 'YANIS')
@@ -49,17 +49,17 @@ F(w(47), 'frottement', 0.45); F(w(64), 'ding', 0.4)
 F(w(90), 'ding', 0.3); F(w(116) + 0.05, 'impact', 0.55); F(w(120), 'ding', 0.35)
 F(w(155), 'pop', 0.6); F(w(163), 'pouf', 0.8)
 F(w(202), 'crac', 0.85); F(w(202) - 0.08, 'impact', 0.5)
-F(w(205), 'sifflement', 0.45); F(w(212), 'sifflement', 0.45)
+F(w(205), 'sifflement', 0.3); F(w(212), 'sifflement', 0.3)
 F(w(217), 'ding', 0.3); F(w(220), 'ding', 0.3); F(w(221), 'ding', 0.3); F(w(223), 'ding', 0.4)
-F(w(246) + 0.1, 'toc', 0.3); F(w(250), 'bong', 0.9)
+F(w(246) + 0.1, 'toc', 0.3); F(w(250), 'bong', 0.55)
 F(w(292), 'pop', 0.8); F(w(292), 'ding', 0.5)
 F(w(296) + 0.1, 'toc', 0.5); F(w(300), 'toc', 0.8)
 F(w(307), 'pop', 0.6)
-F(w(260), 'nappe', 0.16); F(w(260) + 15.5, 'nappe', 0.14)  # nappe douce sur la fin émouvante
+F(w(260), 'nappe', 0.05); F(w(260) + 15.5, 'nappe', 0.045)  # nappe douce sur la fin émouvante
 
 # ambiances : une ou deux nappes par décor, continues tant que le décor ne change pas
 AMB = {'D1': [('wind', .35), ('birds', .25)], 'D2': [('busy-street', .32), ('birds', .12)], 'D3': [('road', .22), ('birds', .2)],
-       'D4': [('clock', .25), ('ceiling-fan', .12)], 'D5': [('crowd', .3), ('birds', .12)], 'D5f': [('carousel', .2), ('crowd', .32)], 'D6': [('ceiling-fan', .3)]}
+       'D4': [('clock', .25), ('ceiling-fan', .12)], 'D5': [('crowd', .3), ('birds', .12)], 'D5f': [('carousel', .1), ('crowd', .32)], 'D6': [('ceiling-fan', .3)]}
 amb, at = [], {}
 i = 0
 while i < 58:
@@ -74,7 +74,7 @@ while i < 58:
     i = j + 1
 # la foule de la fête : forte puis presque silence après « Plus personne n'osait parler »
 fete0 = w(173)
-amb += [{'from': round(fete0, 3), 'to': round(w(252), 3), 'src': 'crowd', 'v': 0.32, 'at': 5.0},
+amb += [{'from': round(fete0, 3), 'to': round(w(252), 3), 'src': 'crowd', 'v': 0.2, 'at': 5.0},
         {'from': round(w(252), 3), 'to': round(w(301), 3), 'src': 'crowd', 'v': 0.06, 'at': 40.0}]
 amb = [a for a in amb if not (a['src'] == 'carousel' and a['from'] >= w(252))]
 for a in amb:
@@ -82,6 +82,7 @@ for a in amb:
 amb.append({'from': round(w(252), 3), 'to': round(w(301), 3), 'src': 'wind', 'v': 0.18, 'at': 30.0})
 # chien qui aboie sur le plan du chien
 amb.append({'from': round(w(134), 3), 'to': round(w(141), 3), 'src': 'dog-barking', 'v': 0.35, 'at': 2.0})
+for a in amb: a['v'] = round(a['v'] * 0.55, 3)  # ambiances ≈ 14 dB sous la voix
 out = D.parent.parent / 'montage/src/habillage_ep01.json'
 json.dump({'stickers': st, 'sfx': fx, 'ambiance': amb}, open(out, 'w'), indent=1, ensure_ascii=False)
 print(len(st), 'autocollants,', len(fx), 'bruitages,', len(amb), 'ambiances')

@@ -694,7 +694,7 @@ export const SHOTS = [
       const knock = t > w(296) && t < w(300) + 0.3 ? Math.abs(Math.sin((t - w(296)) * 9)) : 0;
       ctx.lina.pose({ armL: [-1.2, 0.9, -0.3], armR: [-0.9 - knock * 0.25, -0.7, 0.4] });
       face(ctx.lina, t > w(300) ? 'rire' : 'sourire', t, { look: [-8, 8] });
-      push(cam, u, t, headOf(ctx.lina).add(V(0, -0.4, 0)), V(0.2, 0.05, 1), 5.2, 40, 0.88);
+      push(cam, u, t, headOf(ctx.lina).add(V(0, -1.3, 0)), V(0.2, 0.05, 1), 8, 40, 0.88);
   } },
   // 56 — Le lendemain : le maire, tout petit sur une chaise, prend 10 cm
   { a: 301, b: 309, set: 'D5', build(ctx, scene) {
