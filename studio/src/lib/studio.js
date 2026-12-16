@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export function makeRenderer(w, h) {
-  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false });
+  const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false, logarithmicDepthBuffer: true });
   r.setPixelRatio(1); r.setSize(w, h);
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
   r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.95;

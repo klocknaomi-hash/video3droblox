@@ -2,6 +2,7 @@
 // Personnages réutilisables d'un épisode à l'autre : changer la tenue ou la coiffure = changer quelques lignes.
 import * as THREE from 'three';
 import { buildRig, rbox, mesh, std, GOLD, SILVER, hairCap, headGeometry } from './body.js';
+import { shade } from './face.js';
 import { fabric, denim, ribbed, hairStrands, cableKnit, stripes } from './textures.js';
 import { sleeve, pantLeg, sneaker, hoops, button, bareArm, bareLeg, chain } from './outfit.js';
 import { boxBraids, curlVolume, onEllipsoid, lock, rope, hairMat } from './hair.js';
@@ -295,5 +296,58 @@ export function mamie() {
   return rig;
 }
 
-export const CATALOGUE = { lina, yanis, kenza, maire, enfant, mamie };
+export const CATALOGUE = { lina, yanis, kenza, maire, enfant, mamie, figurant };
 
+
+// =========================================================== FIGURANTS
+// Passants génériques, variés par une graine. type : 'homme' | 'femme' | 'ado' | 'serveur'
+const SKINS = ['#f1c7a5', '#e0a982', '#c48b60', '#a3653d', '#7a4a2c', '#d99c7c', '#5c3620'];
+const HAIRS = ['#1a120c', '#3a2416', '#6a4426', '#a8743c', '#d8b26a', '#2a1c14'];
+const TOPS = ['#e8486a', '#4a8ae8', '#f4c842', '#6ac87a', '#f2f0ec', '#2f2f35', '#c8443e', '#8a6a9a', '#f29a5a', '#3e6a74'];
+const BOTTOMS = ['#2c3e5c', '#4a4a50', '#c3a57b', '#6a83a8', '#1f1f22', '#7a5a3a'];
+export function figurant({ seed = 1, type = 'homme' } = {}) {
+  const r = (() => { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); })();
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const fem = type === 'femme';
+  const skin = pick(SKINS), hair = pick(HAIRS), top = type === 'serveur' ? '#f6f4ef' : pick(TOPS), bottom = type === 'serveur' ? '#1f1f22' : pick(BOTTOMS);
+  const rig = buildRig({
+    name: type + seed, skin,
+    face: fem
+      ? { lashes: 'long', liner: true, wing: 0.8, lips: pick(['#d4877c', '#c0485a', '#a0485a', '#e08a7a']), iris: pick(['#5c3218', '#3a6a8a', '#4e6a3a']), blush: 'rgba(230,100,90,0.4)', brow: shade(hair, -0.1) }
+      : { lashes: 'short', liner: false, wing: 0, lipsNatural: true, lips: '#b06a5e', lipsDark: '#7e4a40', lipGloss: 0, eyeW: 140, eyeH: 116, browThick: 44, blush: 'rgba(200,90,60,0.12)', iris: pick(['#5c3218', '#3a6a8a', '#4e2c16']), brow: shade(hair, -0.1) },
+  });
+  const d = rig.dims;
+  const topM = M(null, fabric(top, { grain: 0.1, seed }), { roughness: 0.9 });
+  const botM = type === 'femme' && r() > 0.5 ? null : M(null, bottom === '#6a83a8' ? denim(bottom) : fabric(bottom, { grain: 0.1, seed: seed + 1 }), { roughness: 0.9 });
+  topBlock(rig, topM, { h: 1, w: 1.04, d: 1.06 });
+  for (const sd of ['L', 'R']) { sleeve(rig, sd, topM, { w: 1.18, len: fem ? d.armL * 0.45 : d.armL - 0.12 }); if (fem) bareArm(rig, sd, d.armL * 0.35); }
+  if (type === 'serveur') {
+    rig.torso.add(mesh(rbox(d.torsoW * 0.9, d.torsoH * 0.62, 0.06, 0.03), std('#1f1f22', { roughness: 0.8 }), { pos: [0, d.torsoH * 0.31, d.torsoD * 0.56] })); // tablier
+    rig.torso.add(mesh(rbox(0.3, 0.12, 0.05, 0.02), std('#1f1f22'), { pos: [0, d.torsoH * 0.96, d.torsoD * 0.55] })); // nœud papillon
+  }
+  if (botM) {
+    waist(rig, botM);
+    for (const sd of ['L', 'R']) pantLeg(rig, sd, botM, { w: 1.08, bottom: 0.18 });
+  } else { // jupe
+    const sk = M(null, fabric(bottom, { grain: 0.1, seed: seed + 2 }), { roughness: 0.9 });
+    rig.hips.add(mesh(rbox(d.torsoW * 1.04, 1.2, d.torsoD * 1.1, 0.12), sk, { pos: [0, -0.45, 0] }));
+    for (const sd of ['L', 'R']) bareLeg(rig, sd, 1.05, 0.2);
+  }
+  const shoeC = type === 'ado' ? { upper: '#ffffff', accent: pick(['#e8486a', '#4a8ae8', '#f4c842', '#151515']), high: true, sole: '#ffffff' } : { upper: pick(['#f3f3f3', '#2a2a2e', '#7a4a2c', '#c8c0b0']), sole: '#e8e4dc' };
+  for (const sd of ['L', 'R']) sneaker(rig, sd, shoeC);
+  // cheveux
+  if (fem) {
+    rig.head.add(hairCap(d, std(hair, { roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color(shade(hair, 0.25)) }), { front: 0.66, side: 0.0, back: -0.8, scale: 1.035 }));
+    const hm = hairMat(hair);
+    if (r() > 0.5) rig.head.add(mesh(new THREE.SphereGeometry(0.42, 20, 14), hm, { pos: [0, d.headH * 0.42, -d.headD * 0.42] })); // chignon
+    else for (const sx of [-1, 1]) rig.head.add(lock([[sx * 0.7, 0.6, 0.2], [sx * 0.96, 0.1, 0.0], [sx * 0.98, -0.5, -0.1], [sx * 0.9, -1.1, -0.1]], 0.2, hm, { flat: 0.5, tip: 0.5 })); // cheveux longs
+  } else if (r() > 0.4) {
+    rig.head.add(hairCap(d, std(hair, { roughness: 0.75 }), { front: 0.6, side: 0.05, back: -0.65, scale: 1.03 }));
+    rig.head.add(mesh(new THREE.SphereGeometry(1, 24, 14), std(hair, { roughness: 0.8 }), { pos: [0, d.headH * 0.32, -0.05], scale: [d.headW * 0.52, d.headH * 0.24, d.headD * 0.53] }));
+  } else {
+    rig.head.add(hairCap(d, std(hair, { roughness: 0.9 }), { front: 0.6, side: 0.05, back: -0.7, scale: 1.012 }));
+    rig.head.add(curlVolume(onEllipsoid(new THREE.Vector3(0, d.headH * 0.36, -0.05), new THREE.Vector3(d.headW * 0.52, d.headH * 0.28, d.headD * 0.54), (v) => v.y > -0.1, 0.25), { count: 700, size: 0.13, tube: 0.34, color: hair, seed }));
+  }
+  relaxedArms(rig);
+  return rig;
+}

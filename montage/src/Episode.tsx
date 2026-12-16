@@ -1,0 +1,76 @@
+import React from 'react';
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate, continueRender, delayRender } from 'remotion';
+
+type Word = { w: string; s: number; e: number };
+type Sticker = { t: number; dur?: number; kind: string; text?: string; x: number; y: number };
+type Sfx = { t: number; src: string; v: number };
+
+// Police des sous-titres (chargée depuis public/fonts).
+const fontHandle = delayRender('police');
+new FontFace('Montserrat', `url(${staticFile('fonts/Montserrat.ttf')})`, { weight: '100 900' }).load().then((f) => { (document.fonts as any).add(f); continueRender(fontHandle); });
+
+const clean = (w: string) => w.replace(/[.,!?;:«»"“”…]/g, '').toUpperCase();
+
+// Sous-titre mot par mot : blanc, contour noir épais, centré en bas (au-dessus de l'interface TikTok).
+const Caption: React.FC<{ words: Word[] }> = ({ words }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  let i = -1;
+  for (let k = 0; k < words.length; k++) if (words[k].s <= t + 0.02) i = k;
+  if (i < 0) return null;
+  const w = words[i]; const next = words[i + 1];
+  const end = next ? Math.min(next.s, w.e + 0.6) : w.e + 0.4;
+  if (t > end) return null;
+  const pop = spring({ frame: Math.max(0, f - Math.round(w.s * fps)), fps, config: { damping: 11, stiffness: 260, mass: 0.6 } });
+  const scale = interpolate(pop, [0, 1], [0.8, 1], { extrapolateLeft: 'clamp' });
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 1920 * 0.64, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: 'white', letterSpacing: 1,
+        WebkitTextStroke: '22px black', paintOrder: 'stroke fill', transform: `scale(${scale})`,
+        textShadow: '0 8px 0 rgba(0,0,0,0.85)', lineHeight: 1 }}>{clean(w.w)}</div>
+    </div>
+  );
+};
+
+const Heart: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100">
+    <path d="M50 88 C20 66 6 48 6 30 C6 16 17 6 30 6 C40 6 46 12 50 19 C54 12 60 6 70 6 C83 6 94 16 94 30 C94 48 80 66 50 88Z" fill="#ff3b6b" stroke="#fff" strokeWidth="7" />
+    <ellipse cx="30" cy="28" rx="9" ry="6" fill="rgba(255,255,255,0.6)" transform="rotate(-30 30 28)" />
+  </svg>
+);
+
+// Autocollants façon BD, posés sur le mot.
+const StickerView: React.FC<{ s: Sticker }> = ({ s }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  const k = spring({ frame: f, fps, config: { damping: 9, stiffness: 220, mass: 0.7 } });
+  const life = Math.round((s.dur ?? 1.3) * fps); const out = interpolate(f, [life - 6, life], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const rot = s.kind === 'plus' ? -8 : s.kind === 'mesure' ? 4 : 0;
+  const style: React.CSSProperties = { position: 'absolute', left: s.x * 1080, top: s.y * 1920, transform: `translate(-50%,-50%) scale(${k * out}) rotate(${rot + (1 - k) * 25}deg)` };
+  if (s.kind === 'coeur') return <div style={style}><Heart size={190} /></div>;
+  const plus = s.kind === 'plus';
+  return (
+    <div style={style}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: plus ? 112 : 104, color: plus ? '#ffe14a' : 'white',
+        background: plus ? '#2bb24c' : '#ff3b6b', padding: '14px 36px', borderRadius: 34, border: '9px solid white',
+        boxShadow: '0 10px 0 rgba(0,0,0,0.45)', WebkitTextStroke: '10px #1a1a1a', paintOrder: 'stroke fill', whiteSpace: 'nowrap' }}>
+        {s.text}
+      </div>
+    </div>
+  );
+};
+
+export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; voice: string; frames: string }> = ({ words, stickers, sfx, voice, frames }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ background: 'black' }}>
+      <Img src={staticFile(`${frames}/${String(f).padStart(5, '0')}.jpg`)} style={{ width: 1080, height: 1920 }} />
+      <Audio src={staticFile(voice)} />
+      {sfx.map((x, i) => (
+        <Sequence key={i} from={Math.round(x.t * fps)} layout="none"><Audio src={staticFile(`sfx/${x.src}.wav`)} volume={x.v} /></Sequence>
+      ))}
+      {stickers.map((s, i) => (
+        <Sequence key={i} from={Math.round(s.t * fps)} durationInFrames={Math.round((s.dur ?? 1.3) * fps)}><StickerView s={s} /></Sequence>
+      ))}
+      <Caption words={words} />
+    </AbsoluteFill>
+  );
+};

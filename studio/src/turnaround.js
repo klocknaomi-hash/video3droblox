@@ -23,7 +23,7 @@ const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.
 
 // rangée du haut : corps entier
 [0, -35, -90, 180].forEach((az, i) => {
-  const cam = frameCam(pw / top, center, size.y, az, { fov: 22, elev: 4, margin: 1.08 });
+  const cam = frameCam(pw / top, center, size.y, az, { fov: 22, elev: +(q.get('elev') || 4), margin: 1.08 });
   rr.render(scene, cam); g.drawImage(rr.domElement, i * pw, 0);
 });
 // rangée du bas : gros plans du visage
