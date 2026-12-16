@@ -17,11 +17,12 @@ function enter(shot) {
   const set = DECORS[shot.set]();
   scene.add(set.group); set.light(scene, r);
   const ctx = {};
-  const cast = shot.build(ctx) || [];
+  const cast = shot.build(ctx, scene) || [];
   cast.forEach((c) => { scene.add(c.root); if (c.root.scale.x < 0.5) c.root.traverse((o) => { o.receiveShadow = false; o.castShadow = false; }); });
   cur = { shot, scene, set, ctx };
 }
 window.shotAt = (t) => SHOTS.findIndex((s) => t >= s.t0 && t < s.t1);
+window.SHOTS_MID = (k = 0.6) => SHOTS.map((s) => Math.round((s.t0 + (s.t1 - s.t0) * k) * FPS));
 window.renderFrame = (n) => {
   const t = n / FPS;
   const i = window.shotAt(t);

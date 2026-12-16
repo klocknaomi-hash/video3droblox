@@ -1,0 +1,198 @@
+// Accessoires et animaux réutilisables : pigeon, chien, nuages, avion, papier, fissure, goutte de sueur, bouffée d'air, chaise, talons.
+import * as THREE from 'three';
+import { rbox, mesh, std, GOLD } from './body.js';
+import { rng } from './textures.js';
+
+// ------------------------------------------------------------ pigeon (≈ 1 unité de haut, échelle humaine)
+export function pigeon() {
+  const g = new THREE.Group();
+  const grey = std('#8a8f99', { roughness: 0.7 }), dark = std('#4a4f5a', { roughness: 0.7 });
+  const neck = new THREE.MeshPhysicalMaterial({ color: '#5a6a7a', roughness: 0.35, iridescence: 1, iridescenceIOR: 1.6, sheen: 1, sheenColor: new THREE.Color('#7ad0a0') });
+  const body = new THREE.Group(); body.position.y = 0.42; g.add(body);
+  body.add(mesh(new THREE.SphereGeometry(0.3, 24, 16), grey, { scale: [0.85, 0.8, 1.25] }));
+  for (const sx of [-1, 1]) body.add(mesh(new THREE.SphereGeometry(0.22, 16, 12), dark, { pos: [sx * 0.2, 0.05, -0.08], scale: [0.35, 0.8, 1.5] })); // ailes
+  body.add(mesh(rbox(0.22, 0.05, 0.35, 0.02), dark, { pos: [0, 0.02, -0.48], rot: [0.35, 0, 0] })); // queue
+  const head = new THREE.Group(); head.position.set(0, 0.28, 0.28); body.add(head);
+  head.add(mesh(new THREE.SphereGeometry(0.14, 16, 12), neck, { pos: [0, -0.08, -0.04], scale: [1, 1.3, 1] }));
+  head.add(mesh(new THREE.SphereGeometry(0.12, 16, 12), grey, { pos: [0, 0.06, 0.03] }));
+  head.add(mesh(new THREE.ConeGeometry(0.03, 0.12, 8), std('#2a2a2a'), { pos: [0, 0.05, 0.17], rot: [Math.PI / 2, 0, 0] }));
+  for (const sx of [-1, 1]) {
+    head.add(mesh(new THREE.SphereGeometry(0.03, 10, 8), std('#e86a20', { roughness: 0.2 }), { pos: [sx * 0.09, 0.09, 0.07] }));
+    head.add(mesh(new THREE.SphereGeometry(0.015, 8, 6), std('#000'), { pos: [sx * 0.11, 0.09, 0.08] }));
+  }
+  const legs = [];
+  for (const sx of [-1, 1]) {
+    const l = new THREE.Group(); l.position.set(sx * 0.1, 0.32, 0.02); g.add(l); legs.push(l);
+    l.add(mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.3, 6), std('#d86a6a'), { pos: [0, -0.15, 0] }));
+    l.add(mesh(rbox(0.1, 0.02, 0.12, 0.01), std('#d86a6a'), { pos: [0, -0.31, 0.04] }));
+  }
+  return { root: g, head, body, legs,
+    // marche avec le hochement de tête typique
+    step(t, speed = 1) {
+      const ph = t * 7 * speed;
+      legs[0].rotation.x = Math.sin(ph) * 0.5; legs[1].rotation.x = -Math.sin(ph) * 0.5;
+      head.position.z = 0.28 + Math.max(0, Math.sin(ph * 2)) * 0.09;
+      body.position.y = 0.42 + Math.abs(Math.sin(ph)) * 0.02;
+    } };
+}
+
+// ------------------------------------------------------------ chien (bloc, ≈ 2,2 unités au garrot)
+export function dog({ color = '#c98a4a', spot = '#f3e7d3' } = {}) {
+  const g = new THREE.Group();
+  const fur = std(color, { roughness: 0.8, sheen: 0.6, sheenColor: new THREE.Color('#ffd9a8') }), light = std(spot, { roughness: 0.85 });
+  const body = new THREE.Group(); body.position.y = 1.7; g.add(body);
+  body.add(mesh(rbox(1.1, 1.0, 2.4, 0.3), fur));
+  body.add(mesh(rbox(0.9, 0.5, 1.6, 0.2), light, { pos: [0, -0.32, 0.2] }));
+  const head = new THREE.Group(); head.position.set(0, 0.7, 1.35); body.add(head);
+  head.add(mesh(rbox(1.0, 0.9, 0.95, 0.3), fur));
+  head.add(mesh(rbox(0.62, 0.46, 0.6, 0.18), light, { pos: [0, -0.2, 0.62] }));
+  head.add(mesh(new THREE.SphereGeometry(0.12, 14, 10), std('#1a1a1a', { roughness: 0.2, clearcoat: 1 }), { pos: [0, -0.05, 0.94] }));
+  for (const sx of [-1, 1]) {
+    head.add(mesh(new THREE.SphereGeometry(0.1, 14, 10), std('#1a1208', { roughness: 0.1, clearcoat: 1 }), { pos: [sx * 0.24, 0.16, 0.48] }));
+    head.add(mesh(new THREE.SphereGeometry(0.03, 8, 6), std('#ffffff'), { pos: [sx * 0.22, 0.2, 0.57] }));
+    head.add(mesh(rbox(0.28, 0.55, 0.14, 0.08), std(new THREE.Color(color).multiplyScalar(0.75)), { pos: [sx * 0.55, 0.05, -0.1], rot: [0, 0, sx * 0.25] })); // oreilles
+  }
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.42, 0.45); head.add(jaw);
+  jaw.add(mesh(rbox(0.5, 0.14, 0.5, 0.06), light, { pos: [0, 0, 0.18] }));
+  jaw.add(mesh(rbox(0.3, 0.05, 0.3, 0.03), std('#e86a7a'), { pos: [0, 0.08, 0.25] })); // langue
+  const tail = new THREE.Group(); tail.position.set(0, 0.35, -1.15); body.add(tail);
+  tail.add(mesh(rbox(0.2, 0.2, 0.8, 0.08), fur, { pos: [0, 0.25, -0.3], rot: [0.7, 0, 0] }));
+  const legs = [];
+  for (const [x, z] of [[-0.35, 0.85], [0.35, 0.85], [-0.35, -0.85], [0.35, -0.85]]) {
+    const l = new THREE.Group(); l.position.set(x, 1.3, z); g.add(l); legs.push(l);
+    l.add(mesh(rbox(0.34, 1.3, 0.34, 0.12), fur, { pos: [0, -0.65, 0] }));
+    l.add(mesh(rbox(0.38, 0.2, 0.48, 0.08), light, { pos: [0, -1.22, 0.06] }));
+  }
+  return { root: g, head, jaw, tail, legs, body,
+    // trot ; le point d'attache « mouth » sert à porter un objet
+    trot(t, speed = 1) {
+      const ph = t * 9 * speed;
+      legs[0].rotation.x = legs[3].rotation.x = Math.sin(ph) * 0.5;
+      legs[1].rotation.x = legs[2].rotation.x = -Math.sin(ph) * 0.5;
+      body.position.y = 1.7 + Math.abs(Math.cos(ph)) * 0.08;
+      tail.rotation.y = Math.sin(t * 16) * 0.6;
+      head.rotation.x = Math.sin(ph * 2) * 0.04;
+    } };
+}
+
+// ------------------------------------------------------------ nuages
+export function cloud({ seed = 1, size = 10 } = {}) {
+  const g = new THREE.Group(), r = rng(seed);
+  const m = std('#ffffff', { roughness: 1, emissive: '#fff4ea', emissiveIntensity: 0.25 });
+  for (let i = 0; i < 9; i++) {
+    const s = size * (0.35 + r() * 0.35);
+    g.add(mesh(new THREE.IcosahedronGeometry(s, 2), m, { pos: [(r() - 0.5) * size * 2.2, (r() - 0.3) * size * 0.5, (r() - 0.5) * size], scale: [1, 0.7, 1], shadow: false }));
+  }
+  return g;
+}
+export function cloudLayer(y, { radius = 400, n = 40, seed = 3, size = 26 } = {}) {
+  const g = new THREE.Group(), r = rng(seed);
+  for (let i = 0; i < n; i++) {
+    const c = cloud({ seed: seed * 31 + i, size: size * (0.6 + r() * 0.8) });
+    const a = r() * Math.PI * 2, d = 30 + r() * radius;
+    c.position.set(Math.cos(a) * d, y + (r() - 0.5) * size, Math.sin(a) * d);
+    g.add(c);
+  }
+  return g;
+}
+
+// ------------------------------------------------------------ avion de ligne (petit, au loin)
+export function airplane() {
+  const g = new THREE.Group(), w = std('#f4f6f8', { roughness: 0.3, metalness: 0.2 }), b = std('#2a5ab0', { roughness: 0.4 });
+  g.add(mesh(new THREE.CapsuleGeometry(0.6, 6, 8, 16), w, { rot: [0, 0, Math.PI / 2] }));
+  g.add(mesh(rbox(1.6, 0.12, 7.5, 0.05), w, { pos: [0.3, -0.1, 0] }));
+  g.add(mesh(rbox(0.8, 0.1, 2.6, 0.04), w, { pos: [-3.1, 0.2, 0] }));
+  g.add(mesh(rbox(1.0, 1.6, 0.1, 0.04), b, { pos: [-3.2, 0.9, 0] }));
+  g.add(mesh(rbox(5.5, 0.18, 1.22, 0.05), b, { pos: [0, -0.1, 0] }));
+  return g;
+}
+
+// ------------------------------------------------------------ feuille de papier qui vole
+export function paper() {
+  const geo = new THREE.PlaneGeometry(1.2, 1.6, 6, 6);
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 2) * 0.12);
+  geo.computeVertexNormals();
+  return mesh(geo, std('#fbfaf5', { side: THREE.DoubleSide, roughness: 0.9 }));
+}
+
+// ------------------------------------------------------------ fissure sur la joue (à ajouter dans rig.head)
+export function crack(rig, { x = 0.42, y = -0.12, size = 0.38, seed = 2 } = {}) {
+  const d = rig.dims, g = new THREE.Group(), r = rng(seed);
+  const m = std('#2a1410', { roughness: 0.9 });
+  const z = d.headD / 2 + 0.005;
+  let px = x, py = y;
+  const segs = [];
+  for (let i = 0; i < 7; i++) {
+    const nx = px + (r() - 0.3) * size * 0.35, ny = py - size * 0.16 + (r() - 0.5) * size * 0.25;
+    segs.push([px, py, nx, ny, 0.028 * (1 - i / 9)]);
+    if (i === 3) segs.push([nx, ny, nx + size * 0.25, ny + size * 0.12, 0.018]);
+    px = nx; py = ny;
+  }
+  for (const [ax, ay, bx, by, w] of segs) {
+    const L = Math.hypot(bx - ax, by - ay);
+    g.add(mesh(new THREE.BoxGeometry(L, w, 0.02), m, { pos: [(ax + bx) / 2, (ay + by) / 2, z], rot: [0, 0, Math.atan2(by - ay, bx - ax)], shadow: false }));
+  }
+  g.visible = false;
+  rig.head.add(g);
+  return g;
+}
+
+// ------------------------------------------------------------ goutte de sueur (style dessin animé)
+export function sweatDrop(rig, { x = 0.62, y = 0.45 } = {}) {
+  const m = new THREE.MeshPhysicalMaterial({ color: '#9fd8ff', roughness: 0.05, clearcoat: 1, transmission: 0.3, emissive: '#3a8ad0', emissiveIntensity: 0.25 });
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.SphereGeometry(0.09, 16, 12), m, { scale: [1, 1.2, 0.6], shadow: false }));
+  g.add(mesh(new THREE.ConeGeometry(0.075, 0.16, 16), m, { pos: [0, 0.14, 0], scale: [1, 1, 0.6], shadow: false }));
+  g.position.set(x, y, rig.dims.headD / 2 + 0.06);
+  rig.head.add(g);
+  return g;
+}
+
+// ------------------------------------------------------------ bouffée d'air (petites sphères qui s'échappent)
+export function puff(n = 14, seed = 4) {
+  const g = new THREE.Group(), r = rng(seed), parts = [];
+  const m = std('#ffffff', { transparent: true, opacity: 0.85, roughness: 1 });
+  for (let i = 0; i < n; i++) {
+    const s = mesh(new THREE.SphereGeometry(1, 12, 8), m.clone(), { shadow: false });
+    s.userData.v = new THREE.Vector3((r() - 0.5) * 0.8, 0.4 + r() * 0.8, 0.6 + r() * 0.8);
+    s.userData.s = 0.04 + r() * 0.05; g.add(s); parts.push(s);
+  }
+  g.update = (k) => { // k = 0..1
+    for (const s of parts) {
+      s.position.copy(s.userData.v).multiplyScalar(k * 0.9);
+      s.scale.setScalar(s.userData.s * (0.5 + k * 1.8));
+      s.material.opacity = 0.85 * (1 - k);
+      s.visible = k > 0 && k < 1;
+    }
+  };
+  g.update(0);
+  return g;
+}
+
+// ------------------------------------------------------------ chaise (bois, assise ≈ 1,5 unité)
+export function chair({ color = '#7a4e30' } = {}) {
+  const g = new THREE.Group(), m = std(color, { roughness: 0.6 }), c = std('#b0202a', { roughness: 0.8, sheen: 1 });
+  g.add(mesh(rbox(1.5, 0.15, 1.4, 0.05), m, { pos: [0, 1.45, 0] }));
+  g.add(mesh(rbox(1.35, 0.14, 1.25, 0.06), c, { pos: [0, 1.58, 0] }));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(rbox(0.14, 1.45, 0.14, 0.04), m, { pos: [sx * 0.62, 0.72, sz * 0.56] }));
+  g.add(mesh(rbox(1.5, 1.8, 0.15, 0.06), m, { pos: [0, 2.4, -0.64] }));
+  g.add(mesh(rbox(1.2, 1.3, 0.1, 0.05), c, { pos: [0, 2.45, -0.56] }));
+  return g;
+}
+
+// ------------------------------------------------------------ talons hauts (15 cm) sous les chaussures d'un rig
+export function heels(rig, { color = '#e8486a', h = 0.5 } = {}) {
+  const m = std(color, { roughness: 0.25, clearcoat: 1 });
+  for (const sd of ['L', 'R']) {
+    const L = rig.legs[sd], d = rig.dims;
+    L.add(mesh(rbox(d.legW * 0.4, h, d.legW * 0.4, 0.04), m, { pos: [0, -d.legH - h / 2, -d.legD * 0.3] })); // talon
+    L.add(mesh(rbox(d.legW * 0.95, 0.12, d.legD * 0.8, 0.05), m, { pos: [0, -d.legH - h * 0.35, d.legD * 0.3], rot: [0.5, 0, 0] })); // semelle inclinée
+  }
+  return h; // hauteur à ajouter à la position du personnage
+}
+
+// ------------------------------------------------------------ lueur chaude (fin émouvante)
+export function glow(color = '#ffcf7a') {
+  const l = new THREE.PointLight(color, 0, 30, 1.6);
+  return l;
+}

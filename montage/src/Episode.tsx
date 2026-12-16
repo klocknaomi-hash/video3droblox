@@ -25,9 +25,9 @@ const Caption: React.FC<{ words: Word[] }> = ({ words }) => {
   const scale = interpolate(pop, [0, 1], [0.8, 1], { extrapolateLeft: 'clamp' });
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, top: 1920 * 0.64, display: 'flex', justifyContent: 'center' }}>
-      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 118, color: 'white', letterSpacing: 1,
-        WebkitTextStroke: '22px black', paintOrder: 'stroke fill', transform: `scale(${scale})`,
-        textShadow: '0 8px 0 rgba(0,0,0,0.85)', lineHeight: 1 }}>{clean(w.w)}</div>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 96, color: 'white', letterSpacing: 1,
+        WebkitTextStroke: '18px black', paintOrder: 'stroke fill', transform: `scale(${scale})`,
+        textShadow: '0 6px 0 rgba(0,0,0,0.85)', lineHeight: 1 }}>{clean(w.w)}</div>
     </div>
   );
 };
@@ -47,11 +47,25 @@ const StickerView: React.FC<{ s: Sticker }> = ({ s }) => {
   const rot = s.kind === 'plus' ? -8 : s.kind === 'mesure' ? 4 : 0;
   const style: React.CSSProperties = { position: 'absolute', left: s.x * 1080, top: s.y * 1920, transform: `translate(-50%,-50%) scale(${k * out}) rotate(${rot + (1 - k) * 25}deg)` };
   if (s.kind === 'coeur') return <div style={style}><Heart size={190} /></div>;
-  const plus = s.kind === 'plus';
+  // onomatopée façon BD : texte jaune géant, sans cadre
+  if (s.kind === 'onomato') return (
+    <div style={{ ...style, transform: `${style.transform} rotate(-7deg)` }}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 150, color: '#ffe14a', letterSpacing: 4,
+        WebkitTextStroke: '16px #1a1a1a', paintOrder: 'stroke fill', textShadow: '0 12px 0 rgba(0,0,0,0.5)', whiteSpace: 'nowrap' }}>{s.text}</div>
+    </div>
+  );
+  // carte de présentation d'un personnage
+  if (s.kind === 'carte') return (
+    <div style={style}>
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: 70, color: '#1a1a1a', background: 'white', padding: '12px 30px',
+        borderRadius: 22, border: '7px solid #1a1a1a', boxShadow: '0 9px 0 rgba(0,0,0,0.4)', whiteSpace: 'nowrap' }}>{s.text}</div>
+    </div>
+  );
+  const plus = s.kind === 'plus' || s.kind === 'or', gold = s.kind === 'or';
   return (
     <div style={style}>
-      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: plus ? 112 : 104, color: plus ? '#ffe14a' : 'white',
-        background: plus ? '#2bb24c' : '#ff3b6b', padding: '14px 36px', borderRadius: 34, border: '9px solid white',
+      <div style={{ fontFamily: 'Montserrat', fontWeight: 900, fontSize: plus ? 112 : 104, color: gold ? '#fff6c8' : plus ? '#ffe14a' : 'white',
+        background: gold ? 'linear-gradient(160deg,#ffd75a,#e0a21c 55%,#b87a0a)' : plus ? '#2bb24c' : '#ff3b6b', padding: '14px 36px', borderRadius: 34, border: '9px solid white',
         boxShadow: '0 10px 0 rgba(0,0,0,0.45)', WebkitTextStroke: '10px #1a1a1a', paintOrder: 'stroke fill', whiteSpace: 'nowrap' }}>
         {s.text}
       </div>

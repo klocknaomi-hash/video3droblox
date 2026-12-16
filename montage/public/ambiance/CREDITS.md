@@ -14,3 +14,4 @@ Les fichiers ont été coupés à 90 s et normalisés à -24 LUFS pour se mélan
 | office, library | intérieurs calmes |
 | wind, wind-in-trees, birds | ciel, nature, plans larges |
 | dog-barking, clock, ceiling-fan, light-rain | ponctuels ou ambiance de chambre |
+| carousel | fête foraine, place en fête |
