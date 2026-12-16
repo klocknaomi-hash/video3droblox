@@ -1,0 +1,7 @@
+node_modules/
+out/
+renders/
+*.tmp
+# vidéos de référence d'autres créateurs : ne pas versionner
+ref/
+.DS_Store
