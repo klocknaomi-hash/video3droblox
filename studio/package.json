@@ -1,0 +1,14 @@
+{
+  "name": "video3droblox-studio",
+  "private": true,
+  "type": "module",
+  "description": "Bibliothèque de personnages et décors 3D réutilisables (Three.js) + captures",
+  "scripts": {
+    "build": "esbuild src/turnaround.js --bundle --format=esm --outfile=dist/turnaround.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.182.0"
+  }
+}
