@@ -27,3 +27,7 @@ Les parties gardées sont copiées dans ce dépôt (`.claude/skills/` et `third_
 
 ## Réseau
 - huggingface.co est bloqué : impossible de télécharger les modèles Whisper. Pour caler le MP3 français : autoriser huggingface.co dans l'environnement, ou utiliser les timestamps ElevenLabs.
+
+## Ambiances sonores
+- **moodist** (github.com/remvze/moodist) : 84 sons d'ambiance sous licences Pixabay/CC0. 17 sont copiés dans `montage/public/ambiance` (voir CREDITS.md).
+- Écartés : 3D-Ambience-Studio (générateur, pas de sons prêts), 3d-audio-visualizer (visualiseur), OmniAudio (modèle d'IA audio), Omniphony (moteur de son spatial).
