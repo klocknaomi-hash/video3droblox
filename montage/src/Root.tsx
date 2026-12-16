@@ -6,5 +6,5 @@ import hab from './habillage_test.json';
 
 export const Root: React.FC = () => (
   <Composition id="Test15" component={Episode} durationInFrames={450} fps={30} width={1080} height={1920}
-    defaultProps={{ words, stickers: hab.stickers, sfx: hab.sfx, voice: 'voix_test.wav', frames: 'frames' }} />
+    defaultProps={{ words, stickers: hab.stickers, sfx: hab.sfx, ambiance: hab.ambiance, voice: 'voix_test.wav', frames: 'frames' }} />
 );

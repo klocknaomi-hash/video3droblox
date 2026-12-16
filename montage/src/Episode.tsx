@@ -4,6 +4,7 @@ import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVid
 type Word = { w: string; s: number; e: number };
 type Sticker = { t: number; dur?: number; kind: string; text?: string; x: number; y: number };
 type Sfx = { t: number; src: string; v: number };
+type Amb = { from: number; to: number; src: string; v: number; at: number };
 
 // Police des sous-titres (chargée depuis public/fonts).
 const fontHandle = delayRender('police');
@@ -58,12 +59,27 @@ const StickerView: React.FC<{ s: Sticker }> = ({ s }) => {
   );
 };
 
-export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; voice: string; frames: string }> = ({ words, stickers, sfx, voice, frames }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+// Nappe d'ambiance d'un décor : fondu d'entrée/sortie court pour des changements de plan doux, sans « clac ».
+const AmbLayer: React.FC<{ a: Amb; fps: number; total: number }> = ({ a, fps, total }) => {
+  const X = 6; // frames de fondu enchaîné de part et d'autre de la coupe
+  const from = Math.max(0, Math.round(a.from * fps) - X), to = Math.min(total, Math.round(a.to * fps) + X);
+  const d = to - from;
+  const fadeIn = from === 0 ? 1 : 2 * X, fadeOut = to >= total ? 8 : 2 * X;
+  return (
+    <Sequence from={from} durationInFrames={d} layout="none">
+      <Audio src={staticFile(`ambiance/${a.src}.mp3`)} trimBefore={Math.round(a.at * fps)}
+        volume={(f) => a.v * interpolate(f, [0, fadeIn, d - fadeOut, d], [from === 0 ? 1 : 0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />
+    </Sequence>
+  );
+};
+
+export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; ambiance?: Amb[]; voice: string; frames: string }> = ({ words, stickers, sfx, ambiance = [], voice, frames }) => {
+  const f = useCurrentFrame(); const { fps, durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: 'black' }}>
       <Img src={staticFile(`${frames}/${String(f).padStart(5, '0')}.jpg`)} style={{ width: 1080, height: 1920 }} />
       <Audio src={staticFile(voice)} />
+      {ambiance.map((a, i) => <AmbLayer key={'a' + i} a={a} fps={fps} total={durationInFrames} />)}
       {sfx.map((x, i) => (
         <Sequence key={i} from={Math.round(x.t * fps)} layout="none"><Audio src={staticFile(`sfx/${x.src}.wav`)} volume={x.v} /></Sequence>
       ))}
