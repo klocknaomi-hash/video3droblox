@@ -21,6 +21,12 @@ const CAST = {
   A2: [['louis:chemise', 'balcon', 1, 2.8]],
   A2v: [['louis:chemise', 'centre', 1, -0.4]],
   A2n: [['petiteAmie', 'centre', 1, 0.2]],
+  B1: [['louis:varsity', 'centre', 1, 0.3], ['mere', 'porte', 1, -0.5]],
+  B2: [['mere', 'cuisine', 1, 0.2], ['louis:chemise', 'milieu', 1, -0.8]],
+  B3: [['louis:varsity', 'prof', 1, 0]], B3e: [['louis:varsity', 'prof', 1, 0]],
+  B4: [['louis:varsity', 'allee', 1, Math.PI]],
+  B5: [['louis:bureau', 'poste', 1, 0.4], ['petiteAmie', 'equipe', 1, -0.3]],
+  B6: [['petiteAmie', 'debout', 1, 0.4], ['louis:chemise', 'groupe', 1, -0.6]],
 };
 const r = makeRenderer(w, h);
 const scene = new THREE.Scene();
