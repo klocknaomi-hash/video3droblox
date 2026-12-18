@@ -11,7 +11,7 @@ import json, re, subprocess, sys, unicodedata
 from difflib import SequenceMatcher
 import numpy as np
 
-NUM = {'1': 'un', '4': 'quatre', '10': 'dix', '15': 'quinze', '16': 'seize', '30': 'trente', '100': 'cent',
+NUM = {'1': 'un', '4': 'quatre', '6': 'six', '18': 'dix huit', '10': 'dix', '15': 'quinze', '16': 'seize', '30': 'trente', '100': 'cent',
        '200': 'deux cents', 'cm': 'centimetres', 'm': 'metres'}
 
 def norm(w):
@@ -41,6 +41,7 @@ def heard(wav):
     for s in segs:
         for w in s.words:
             parts = NUM.get(norm(w.word), norm(w.word)).split()
+            if not parts: continue
             d = (w.end - w.start) / len(parts)
             for k, p in enumerate(parts): hw.append((norm(p), w.start + k * d, w.start + (k + 1) * d))
     return hw, len(a) / 16000, a

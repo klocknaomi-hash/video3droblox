@@ -18,7 +18,7 @@ await Promise.all([...Array(N)].map(async (_, k) => {
   });
   const p = await browser.newPage();
   p.on('pageerror', (e) => console.log('[erreur]', e.message));
-  await p.goto('file://' + resolve('film.html') + '?w=' + w);
+  await p.goto('file://' + resolve('film.html') + '?w=' + w + (process.env.EP ? '&ep=' + process.env.EP : ''));
   await p.waitForFunction('window.READY === true', null, { timeout: 120000 });
   for (let n = a; n < b; n++) {
     const f = join(dir, String(n).padStart(5, '0') + '.jpg');

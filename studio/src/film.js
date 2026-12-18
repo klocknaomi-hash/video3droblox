@@ -1,15 +1,20 @@
 // Rendu image par image d'un épisode : window.renderFrame(n) → JPEG (dataURL).
 import * as THREE from 'three';
 import { makeRenderer } from './lib/studio.js';
-import { DECORS } from './lib/sets.js';
-import { SHOTS } from './episodes/ep01.js';
+import { DECORS as D1 } from './lib/sets.js';
+import { DECORS_EP02 } from './lib/sets_ep02.js';
+import { SHOTS as S1 } from './episodes/ep01.js';
+import { SHOTS as S2 } from './episodes/ep02.js';
+const DECORS = { ...D1, ...DECORS_EP02 };
 
 const q = new URLSearchParams(location.search);
+const SHOTS = q.get('ep') === '02' ? S2 : S1;
 const W = +(q.get('w') || 1080), H = Math.round(W * 16 / 9), FPS = 30;
 const r = makeRenderer(W, H);
 document.body.appendChild(r.domElement);
 const cam = new THREE.PerspectiveCamera(45, W / H, 0.1, 5000);
 let cur = null;
+const blurCanvas = document.createElement('canvas'); blurCanvas.width = W; blurCanvas.height = H;
 
 function enter(shot) {
   if (cur) cur.scene.traverse((o) => { o.geometry?.dispose?.(); });
@@ -17,6 +22,7 @@ function enter(shot) {
   const set = DECORS[shot.set]();
   scene.add(set.group); set.light(scene, r);
   const ctx = {};
+  ctx.scene = scene;
   const cast = shot.build(ctx, scene) || [];
   cast.forEach((c) => { scene.add(c.root); if (c.root.scale.x < 0.5) c.root.traverse((o) => { o.receiveShadow = false; o.castShadow = false; }); });
   cur = { shot, scene, set, ctx };
@@ -29,9 +35,19 @@ window.renderFrame = (n) => {
   if (i < 0) return null;
   const shot = SHOTS[i];
   if (!cur || cur.shot !== shot) enter(shot);
-  const u = (t - shot.t0) / (shot.t1 - shot.t0);
-  shot.update(t, { cam, set: cur.set, u, ctx: cur.ctx });
-  r.render(cur.scene, cam);
-  return r.domElement.toDataURL('image/jpeg', 0.92);
+  const draw = (tt) => { shot.update(tt, { cam, set: cur.set, u: (tt - shot.t0) / (shot.t1 - shot.t0), ctx: cur.ctx }); r.render(cur.scene, cam); };
+  const b = shot.blur ? shot.blur(t) : 0;
+  if (!b) { draw(t); return r.domElement.toDataURL('image/jpeg', 0.92); }
+  // accéléré : moyenne de sous-images sur 1/30 s (traînées de mouvement)
+  const N = 6, c2 = blurCanvas.getContext('2d');
+  c2.globalCompositeOperation = 'copy';
+  for (let i = 0; i < N; i++) {
+    draw(t - (i / N) / FPS);
+    c2.globalAlpha = i === 0 ? 1 : 1 / (i + 1);
+    c2.drawImage(r.domElement, 0, 0);
+    c2.globalCompositeOperation = 'source-over';
+  }
+  draw(t);
+  return blurCanvas.toDataURL('image/jpeg', 0.92);
 };
 window.READY = true;

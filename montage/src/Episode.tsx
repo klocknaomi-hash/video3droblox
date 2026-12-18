@@ -5,6 +5,33 @@ type Word = { w: string; s: number; e: number };
 type Sticker = { t: number; dur?: number; kind: string; text?: string; x: number; y: number };
 type Sfx = { t: number; src: string; v: number };
 type Amb = { from: number; to: number; src: string; v: number; at: number };
+type Accel = { flashes: number[]; segments: { from: number; to: number }[] };
+
+// Effet signature d'accélération (épisode 02) : intensité du flash au temps t (0 → 1 → 0 en ~0,4 s).
+const flashK = (t: number, flashes: number[]) => Math.max(0, ...flashes.map((f) => {
+  const d = t - f; return d < -0.04 || d > 0.45 ? 0 : d < 0.04 ? (d + 0.04) / 0.08 : Math.exp(-(d - 0.04) * 9);
+}));
+// Pendant l'accéléré : vignette bleu-violet qui pulse + pictogramme ▶▶ façon magnétoscope.
+const AccelLayer: React.FC<{ accel: Accel }> = ({ accel }) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
+  const k = flashK(t, accel.flashes);
+  const seg = accel.segments.find((s) => t >= s.from && t < s.to);
+  const segK = seg ? Math.min(1, (t - seg.from) / 0.15, (seg.to - t) / 0.1) : 0;
+  return (<>
+    {segK > 0 && <AbsoluteFill style={{ boxShadow: `inset 0 0 ${220 + 40 * Math.sin(t * 18)}px ${60}px rgba(110,70,255,${0.55 * segK})`, pointerEvents: 'none' }} />}
+    {segK > 0 && <AbsoluteFill style={{ background: `repeating-linear-gradient(0deg, rgba(255,255,255,${0.035 * segK}) 0 2px, transparent 2px 7px)` }} />}
+    {segK > 0 && (
+      <div style={{ position: 'absolute', left: 70, top: 150, opacity: segK * (Math.floor(t * 3) % 2 ? 1 : 0.55), display: 'flex', gap: 0,
+        filter: 'drop-shadow(0 0 18px rgba(140,90,255,0.95)) drop-shadow(0 6px 0 rgba(0,0,0,0.6))' }}>
+        <svg width="200" height="120" viewBox="0 0 200 120">
+          <path d="M10 10 L95 60 L10 110 Z" fill="white" stroke="#1a1a1a" strokeWidth="9" strokeLinejoin="round" />
+          <path d="M95 10 L180 60 L95 110 Z" fill="white" stroke="#1a1a1a" strokeWidth="9" strokeLinejoin="round" />
+        </svg>
+      </div>
+    )}
+    {k > 0 && <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 50%, rgba(235,225,255,${0.95 * k}) 0%, rgba(150,95,255,${0.8 * k}) 35%, rgba(60,120,255,${0.55 * k}) 75%, rgba(20,20,80,${0.4 * k}) 100%)`, mixBlendMode: 'screen' }} />}
+  </>);
+};
 
 // Police des sous-titres (chargée depuis public/fonts).
 const fontHandle = delayRender('police');
@@ -87,11 +114,13 @@ const AmbLayer: React.FC<{ a: Amb; fps: number; total: number }> = ({ a, fps, to
   );
 };
 
-export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; ambiance?: Amb[]; voice: string; frames: string }> = ({ words, stickers, sfx, ambiance = [], voice, frames }) => {
+export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; ambiance?: Amb[]; voice: string; frames: string; accel?: Accel }> = ({ words, stickers, sfx, ambiance = [], voice, frames, accel }) => {
   const f = useCurrentFrame(); const { fps, durationInFrames } = useVideoConfig();
+  const fk = accel ? flashK(f / fps, accel.flashes) : 0;
   return (
     <AbsoluteFill style={{ background: 'black' }}>
-      <Img src={staticFile(`${frames}/${String(f).padStart(5, '0')}.jpg`)} style={{ width: 1080, height: 1920 }} />
+      <Img src={staticFile(`${frames}/${String(f).padStart(5, '0')}.jpg`)} style={{ width: 1080, height: 1920, transform: fk ? `scale(${1 + 0.22 * fk}, ${1 - 0.03 * fk})` : undefined, filter: fk ? `blur(${7 * fk}px) saturate(${1 + 0.6 * fk})` : undefined }} />
+      {accel && <AccelLayer accel={accel} />}
       <Audio src={staticFile(voice)} />
       {ambiance.map((a, i) => <AmbLayer key={'a' + i} a={a} fps={fps} total={durationInFrames} />)}
       {sfx.map((x, i) => (

@@ -233,3 +233,55 @@ export function telecommande() {
   g.userData.setEtat('bleu');
   return g;
 }
+
+// ============================================================ ÉPISODE 02
+// Coffret noir de la télécommande. userData.open(k) : couvercle 0 (fermé) → 1 (ouvert, basculé vers l'arrière).
+// Taille : environ 1,3 × 0,5 × 0,8 (unités de rig), posé à y = 0.
+export function coffret() {
+  const g = new THREE.Group(); g.name = 'coffret';
+  const W = 1.3, H = 0.42, D = 0.8;
+  const black = new THREE.MeshPhysicalMaterial({ color: '#0d0d10', roughness: 0.55, envMapIntensity: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const silver = new THREE.MeshPhysicalMaterial({ color: '#c9ccd2', metalness: 1, roughness: 0.3 });
+  const velvet = new THREE.MeshStandardMaterial({ color: '#1c1830', roughness: 0.95 });
+  g.add(mesh(rbox(W, H * 0.7, D, 0.04), black, { pos: [0, H * 0.35, 0] }));
+  g.add(mesh(rbox(W * 0.92, 0.02, D * 0.88, 0.01), velvet, { pos: [0, H * 0.7 + 0.005, 0] }));
+  const lidPiv = new THREE.Group(); lidPiv.position.set(0, H * 0.7, -D / 2); g.add(lidPiv);
+  const lid = new THREE.Group(); lid.position.set(0, 0, D / 2); lidPiv.add(lid);
+  lid.add(mesh(rbox(W + 0.03, H * 0.32, D + 0.03, 0.04), black, { pos: [0, H * 0.16, 0] }));
+  lid.add(mesh(rbox(W + 0.035, 0.03, D + 0.035, 0.01), silver, { pos: [0, 0.02, 0] }));       // liseré argent
+  lid.add(mesh(new THREE.TorusGeometry(0.12, 0.018, 8, 32), silver, { pos: [0, H * 0.33, 0], rot: [Math.PI / 2, 0, 0] })); // anneau sur le couvercle
+  g.userData.open = (k) => { lidPiv.rotation.x = -k * 1.9; };
+  g.userData.cradle = new THREE.Group(); g.userData.cradle.position.set(0, H * 0.7 + 0.06, 0); g.add(g.userData.cradle);
+  return g;
+}
+
+// Gâteau d'anniversaire avec des bougies chiffres « 1 » et « 8 » (seul texte voulu dans le décor).
+export function gateau18() {
+  const g = new THREE.Group(); g.name = 'gateau';
+  const cream = new THREE.MeshStandardMaterial({ color: '#fbf3ea', roughness: 0.6 });
+  const choc = new THREE.MeshStandardMaterial({ color: '#5a3426', roughness: 0.5 });
+  const plate = new THREE.MeshPhysicalMaterial({ color: '#f4f4f6', roughness: 0.2, clearcoat: 0.6 });
+  const wax = new THREE.MeshStandardMaterial({ color: '#7fb6e8', roughness: 0.4 });
+  const flame = new THREE.MeshBasicMaterial({ color: '#ffd27a', toneMapped: false });
+  g.add(mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.04, 40), plate, { pos: [0, 0.02, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.42, 40), choc, { pos: [0, 0.25, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.08, 40), cream, { pos: [0, 0.48, 0] }));
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; g.add(mesh(new THREE.SphereGeometry(0.05, 10, 8), cream, { pos: [Math.cos(a) * 0.46, 0.53, Math.sin(a) * 0.46] })); }
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + 0.3; g.add(mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshStandardMaterial({ color: '#d8324a', roughness: 0.3 }), { pos: [Math.cos(a) * 0.3, 0.54, Math.sin(a) * 0.3] })); }
+  // « 1 »
+  const one = new THREE.Group(); one.position.set(-0.17, 0.52, 0.05); g.add(one);
+  one.add(mesh(rbox(0.07, 0.36, 0.06, 0.02), wax, { pos: [0, 0.18, 0] }));
+  one.add(mesh(rbox(0.05, 0.12, 0.06, 0.02), wax, { pos: [-0.05, 0.31, 0], rot: [0, 0, 0.9] }));
+  one.add(mesh(rbox(0.16, 0.05, 0.06, 0.02), wax, { pos: [0, 0.02, 0] }));
+  // « 8 »
+  const eight = new THREE.Group(); eight.position.set(0.14, 0.52, 0.05); g.add(eight);
+  eight.add(mesh(new THREE.TorusGeometry(0.075, 0.03, 10, 24), wax, { pos: [0, 0.095, 0] }));
+  eight.add(mesh(new THREE.TorusGeometry(0.062, 0.03, 10, 24), wax, { pos: [0, 0.26, 0] }));
+  for (const [grp, y] of [[one, 0.37], [eight, 0.35]]) {
+    grp.add(mesh(rbox(0.008, 0.04, 0.008, 0.002), new THREE.MeshStandardMaterial({ color: '#333' }), { pos: [0, y, 0] }));
+    const f = mesh(new THREE.SphereGeometry(0.028, 10, 8), flame, { pos: [0, y + 0.05, 0], shadow: false }); f.scale.set(1, 1.7, 1); grp.add(f);
+  }
+  const L = new THREE.PointLight('#ffb766', 1.2, 4, 1.8); L.position.set(0, 1.0, 0.1); g.add(L);
+  g.userData.flames = g.children.filter(() => false);
+  return g;
+}
