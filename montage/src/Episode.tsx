@@ -114,14 +114,27 @@ const AmbLayer: React.FC<{ a: Amb; fps: number; total: number }> = ({ a, fps, to
   );
 };
 
-export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; ambiance?: Amb[]; voice: string; frames: string; accel?: Accel }> = ({ words, stickers, sfx, ambiance = [], voice, frames, accel }) => {
+type Musique = { src: string; v: number; coupes?: number[][]; fin?: number };
+// Musique de fond : fondu d'entrée, coupures brèves (silences dramatiques), arrêt net au noir final.
+const musicGain = (t: number, m: Musique) => {
+  let g = Math.min(1, t / 1.5);
+  for (const [a, b] of m.coupes ?? []) {
+    if (t > a - 0.15 && t < b + 0.6) g *= t < a ? (a - t) / 0.15 : t < b ? 0 : (t - b) / 0.6;
+  }
+  if (m.fin !== undefined && t >= m.fin) g = 0;
+  return m.v * g;
+};
+
+export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[]; ambiance?: Amb[]; voice: string; frames: string; accel?: Accel; musique?: Musique; noir?: number }> = ({ words, stickers, sfx, ambiance = [], voice, frames, accel, musique, noir }) => {
   const f = useCurrentFrame(); const { fps, durationInFrames } = useVideoConfig();
   const fk = accel ? flashK(f / fps, accel.flashes) : 0;
   return (
     <AbsoluteFill style={{ background: 'black' }}>
       <Img src={staticFile(`${frames}/${String(f).padStart(5, '0')}.jpg`)} style={{ width: 1080, height: 1920, transform: fk ? `scale(${1 + 0.22 * fk}, ${1 - 0.03 * fk})` : undefined, filter: fk ? `blur(${7 * fk}px) saturate(${1 + 0.6 * fk})` : undefined }} />
       {accel && <AccelLayer accel={accel} />}
+      {noir !== undefined && f / fps >= noir && <AbsoluteFill style={{ background: 'black' }} />}
       <Audio src={staticFile(voice)} />
+      {musique && <Audio src={staticFile(musique.src)} volume={(fr) => musicGain(fr / fps, musique)} />}
       {ambiance.map((a, i) => <AmbLayer key={'a' + i} a={a} fps={fps} total={durationInFrames} />)}
       {sfx.map((x, i) => (
         <Sequence key={i} from={Math.round(x.t * fps)} layout="none"><Audio src={staticFile(`sfx/${x.src}.wav`)} volume={x.v} /></Sequence>
@@ -129,7 +142,7 @@ export const Episode: React.FC<{ words: Word[]; stickers: Sticker[]; sfx: Sfx[];
       {stickers.map((s, i) => (
         <Sequence key={i} from={Math.round(s.t * fps)} durationInFrames={Math.round((s.dur ?? 1.3) * fps)}><StickerView s={s} /></Sequence>
       ))}
-      <Caption words={words} />
+      {(noir === undefined || f / fps < noir) && <Caption words={words} />}
     </AbsoluteFill>
   );
 };

@@ -508,6 +508,7 @@ export function terrasse() {
 }
 
 export const DECORS_EP02 = {
+  B5n: () => openSpace({ mode: 'nuit' }), A2s: () => appartSejour({ mode: 'soir' }), B3j: () => amphi({ examen: true }),
   A1: () => appartChambre({ mode: 'nuit' }), A1j: () => appartChambre({ mode: 'jour' }),
   A2: () => appartSejour({ mode: 'jour' }), A2v: () => appartSejour({ mode: 'jour', vide: true }), A2n: () => appartSejour({ mode: 'soir' }),
   B1: () => chambreAdo({ mode: 'jour' }), B1n: () => chambreAdo({ mode: 'nuit' }),

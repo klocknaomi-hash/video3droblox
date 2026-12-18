@@ -7,3 +7,5 @@ ref/
 .DS_Store
 # images rendues (régénérables)
 montage/public/frames*/
+montage/public/musique/*.wav
+montage/public/voix_ep02.wav

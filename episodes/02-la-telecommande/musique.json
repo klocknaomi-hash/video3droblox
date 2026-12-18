@@ -1,0 +1,27 @@
+{
+ "duree": 138.5,
+ "tempo": 72,
+ "fin_boum": 136.85,
+ "sections": [
+  {
+   "de": 0,
+   "a": 56.34,
+   "humeur": "chaud"
+  },
+  {
+   "de": 56.34,
+   "a": 90.52,
+   "humeur": "mystere"
+  },
+  {
+   "de": 90.52,
+   "a": 125.76,
+   "humeur": "angoisse"
+  },
+  {
+   "de": 125.76,
+   "a": 138.5,
+   "humeur": "final"
+  }
+ ]
+}

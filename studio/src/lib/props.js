@@ -285,3 +285,97 @@ export function gateau18() {
   g.userData.flames = g.children.filter(() => false);
   return g;
 }
+
+// Téléphone (≈ 0,36 × 0,72) avec un écran dessiné, sans texte lisible.
+// ecran : 'noir' | 'jauge' (compte en banque : jauge verte) | 'agenda' (journée chargée) | 'photos' (galerie, un jour vide)
+//         'couple' (fond d'écran : un couple de dos au coucher du soleil) | 'notif' (notification vidéo) | 'video' (miniature de la chambre)
+function screenCanvas(kind) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d');
+  const rr = (X, Y, W, H, r, col) => { x.fillStyle = col; x.beginPath(); x.roundRect(X, Y, W, H, r); x.fill(); };
+  x.fillStyle = '#0d0f16'; x.fillRect(0, 0, 256, 512);
+  if (kind === 'jauge') {
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#16324a'); g.addColorStop(1, '#0d1a26'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+    rr(28, 120, 200, 26, 13, '#26384a'); rr(28, 120, 176, 26, 13, '#3ad26a');
+    for (let i = 0; i < 4; i++) { rr(28, 200 + i * 56, 200, 40, 10, '#1f3446'); rr(40, 212 + i * 56, 70, 16, 8, '#4c6a82'); rr(170, 212 + i * 56, 46, 16, 8, i ? '#4c6a82' : '#3ad26a'); }
+    x.fillStyle = '#3ad26a'; x.beginPath(); x.arc(128, 70, 24, 0, 7); x.fill();
+  } else if (kind === 'agenda') {
+    x.fillStyle = '#f4f2ee'; x.fillRect(0, 0, 256, 512);
+    const cols = ['#e86a6a', '#f2b84a', '#6aa8e8', '#9a7ae0', '#e86a6a', '#5cc48a', '#f2b84a'];
+    for (let i = 0; i < 9; i++) rr(20, 40 + i * 52, 216, 44, 8, cols[i % cols.length]);
+  } else if (kind === 'photos') {
+    x.fillStyle = '#111'; x.fillRect(0, 0, 256, 512);
+    const cols = ['#d9a066', '#6aa8e8', '#e86a8a', '#5cc48a', '#f2d06a', '#9a7ae0'];
+    for (let i = 0; i < 15; i++) { const r = Math.floor(i / 3), cI = i % 3; if (r === 2) continue; x.fillStyle = cols[(i * 7) % 6]; x.fillRect(8 + cI * 82, 20 + r * 82, 78, 78); }
+    rr(8, 184, 240, 2, 1, '#444'); // une ligne vide : cette soirée-là
+    for (let i = 9; i < 15; i++) { const r = Math.floor(i / 3) + 1, cI = i % 3; x.fillStyle = cols[(i * 5) % 6]; x.fillRect(8 + cI * 82, 20 + r * 82, 78, 78); }
+  } else if (kind === 'couple') {
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#f7b26a'); g.addColorStop(0.55, '#e8715a'); g.addColorStop(1, '#5a2e4a'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+    x.fillStyle = '#ffe2a0'; x.beginPath(); x.arc(128, 250, 46, 0, 7); x.fill();
+    x.fillStyle = '#2a1828'; x.fillRect(0, 330, 256, 182);
+    for (const [cx, h] of [[100, 150], [152, 140]]) { x.fillStyle = '#1a0f1a'; rr(cx - 22, 512 - h - 60, 44, h, 10, '#1a0f1a'); x.beginPath(); x.arc(cx, 512 - h - 78, 22, 0, 7); x.fill(); }
+  } else if (kind === 'notif' || kind === 'video') {
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, '#1b2440'); g.addColorStop(1, '#0b0f1c'); x.fillStyle = g; x.fillRect(0, 0, 256, 512);
+    // miniature : la chambre (mur bleu-gris, lit, silhouette assise)
+    const Y = kind === 'notif' ? 40 : 130, H = kind === 'notif' ? 90 : 230;
+    rr(18, Y, 220, H, 14, '#4a5266'); x.fillStyle = '#2b3550'; x.fillRect(18, Y + H * 0.62, 220, H * 0.38);
+    x.fillStyle = '#ffc98a'; x.beginPath(); x.arc(46, Y + H * 0.4, 10, 0, 7); x.fill();
+    x.fillStyle = '#1a1c24'; x.beginPath(); x.arc(128, Y + H * 0.38, H * 0.1, 0, 7); x.fill(); rr(128 - H * 0.12, Y + H * 0.48, H * 0.24, H * 0.32, 8, '#1a1c24');
+    x.fillStyle = 'rgba(255,255,255,0.9)'; x.beginPath(); x.moveTo(118, Y + H * 0.5 - 14); x.lineTo(144, Y + H * 0.5); x.lineTo(118, Y + H * 0.5 + 14); x.fill();
+    if (kind === 'notif') for (let i = 0; i < 3; i++) rr(18, 160 + i * 70, 220, 56, 12, '#ffffff14');
+  }
+  return c;
+}
+export function telephone(ecran = 'noir') {
+  const g = new THREE.Group(); g.name = 'telephone';
+  const W = 0.36, H = 0.72, T = 0.05;
+  g.add(mesh(rbox(W, H, T, 0.05), new THREE.MeshPhysicalMaterial({ color: '#1c1d22', roughness: 0.35, metalness: 0.4 })));
+  const tex = new THREE.CanvasTexture(screenCanvas(ecran)); tex.colorSpace = THREE.SRGBColorSpace;
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.9, H * 0.92), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  scr.position.z = T / 2 + 0.002; g.add(scr);
+  const L = new THREE.PointLight('#bcd2ff', ecran === 'noir' ? 0 : 0.6, 2.5, 2); L.position.z = 0.4; g.add(L);
+  g.userData.setEcran = (k) => { const t2 = new THREE.CanvasTexture(screenCanvas(k)); t2.colorSpace = THREE.SRGBColorSpace; scr.material.map = t2; scr.material.needsUpdate = true; L.intensity = k === 'noir' ? 0 : 0.6; };
+  return g;
+}
+// Toque de diplômé (carré noir + calotte + pompon doré).
+export function toque() {
+  const g = new THREE.Group(); const k = new THREE.MeshStandardMaterial({ color: '#141418', roughness: 0.7 });
+  g.add(mesh(rbox(1.3, 0.06, 1.3, 0.02), k, { pos: [0, 0.32, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.32, 24), k, { pos: [0, 0.16, 0] }));
+  const gold = new THREE.MeshStandardMaterial({ color: '#d9a52a', roughness: 0.4, metalness: 0.5 });
+  g.add(mesh(new THREE.SphereGeometry(0.06, 10, 8), gold, { pos: [0, 0.37, 0] }));
+  g.add(mesh(rbox(0.03, 0.4, 0.03, 0.01), gold, { pos: [0.5, 0.17, 0.3] }));
+  return g;
+}
+// Pile de livres (n livres, couleurs variées).
+export function livres(n = 3, seed = 2) {
+  const g = new THREE.Group(); const cols = ['#c8443e', '#2f5a8a', '#e8b84a', '#3a8a5a', '#7a4a8a'];
+  let y = 0;
+  for (let i = 0; i < n; i++) { const h = 0.12 + ((seed * 7 + i * 3) % 4) * 0.02; g.add(mesh(rbox(0.7 - i * 0.04, h, 0.5, 0.02), new THREE.MeshStandardMaterial({ color: cols[(seed + i) % 5], roughness: 0.7 }), { pos: [0, y + h / 2, 0], rot: [0, (i % 2 ? 0.12 : -0.08), 0] })); y += h; }
+  return g;
+}
+// Pile de dossiers.
+export function dossiers(n = 6) {
+  const g = new THREE.Group(); const cols = ['#e8d8a0', '#a8c8e8', '#f2b8a0', '#e8e4d8'];
+  for (let i = 0; i < n; i++) g.add(mesh(rbox(0.95, 0.07, 0.7, 0.01), new THREE.MeshStandardMaterial({ color: cols[i % 4], roughness: 0.8 }), { pos: [((i * 37) % 7 - 3) * 0.015, 0.035 + i * 0.075, 0], rot: [0, ((i * 13) % 5 - 2) * 0.04, 0] }));
+  return g;
+}
+// Grappe de ballons de fête.
+export function ballons(seed = 1) {
+  const g = new THREE.Group(); const cols = ['#e84a6a', '#f2c84a', '#4a9ae8', '#5cc48a', '#b07ae8'];
+  for (let i = 0; i < 5; i++) {
+    const a = i * 1.3 + seed, p = [Math.cos(a) * 0.35, 3.2 + (i % 3) * 0.35, Math.sin(a) * 0.35];
+    const b = mesh(new THREE.SphereGeometry(0.42, 20, 16), new THREE.MeshPhysicalMaterial({ color: cols[(i + seed) % 5], roughness: 0.25, clearcoat: 0.8 }), { pos: p }); b.scale.set(1, 1.18, 1); g.add(b);
+    const s = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p).add(new THREE.Vector3(0, -0.5, 0)), new THREE.Vector3(0, 0, 0)]), new THREE.LineBasicMaterial({ color: '#dddddd' })); g.add(s);
+  }
+  return g;
+}
+// Copie d'examen avec une grosse marque rouge (sans chiffre lisible).
+export function copie() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 340; const x = c.getContext('2d');
+  x.fillStyle = '#fbfaf6'; x.fillRect(0, 0, 256, 340); x.fillStyle = '#9aa4b0';
+  for (let i = 0; i < 12; i++) x.fillRect(24, 90 + i * 20, 150 + ((i * 37) % 60), 4);
+  x.strokeStyle = '#d4202a'; x.lineWidth = 9; x.beginPath(); x.ellipse(190, 50, 42, 30, -0.2, 0, 7); x.stroke();
+  x.beginPath(); x.moveTo(168, 36); x.lineTo(212, 64); x.moveTo(212, 36); x.lineTo(168, 64); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return mesh(new THREE.PlaneGeometry(0.75, 1.0), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, side: THREE.DoubleSide }), { shadow: false });
+}

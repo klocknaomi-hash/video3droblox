@@ -15,4 +15,6 @@ export const Root: React.FC = () => (<>
     defaultProps={{ words, stickers: hab.stickers, sfx: hab.sfx, ambiance: hab.ambiance, voice: 'voix_test.wav', frames: 'frames' }} />
   <Composition id="Ep02Test" component={Episode} durationInFrames={642} fps={30} width={1080} height={1920}
     defaultProps={{ words: words02, stickers: hab02.stickers, sfx: hab02.sfx, ambiance: hab02.ambiance, accel: hab02.accel, voice: 'voix_ep02test.wav', frames: 'frames02' }} />
+  <Composition id="Ep02" component={Episode} durationInFrames={4155} fps={30} width={1080} height={1920}
+    defaultProps={{ words: words02, stickers: hab02.stickers, sfx: hab02.sfx, ambiance: hab02.ambiance, accel: hab02.accel, musique: hab02.musique, noir: hab02.noir, voice: 'voix_ep02.wav', frames: 'frames02' }} />
 </>);
