@@ -70,6 +70,124 @@ export function lina() {
 }
 
 
+// =========================================================== LOUIS (épisode 02 : 18 ans, veste varsity)
+// tenue : 'varsity' (fiche de référence). D'autres tenues (bureau, maison, manteau du double) s'ajoutent ici.
+function patchN(size = 256) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d');
+  g.clearRect(0, 0, size, size);
+  g.font = `900 ${size * 0.92}px Georgia, 'Times New Roman', serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.lineWidth = size * 0.11; g.strokeStyle = '#f4f2ee'; g.strokeText('N', size / 2, size * 0.54);
+  g.lineWidth = size * 0.05; g.strokeStyle = '#1b1f3a'; g.strokeText('N', size / 2, size * 0.54);
+  g.fillStyle = '#f4f2ee'; g.fillText('N', size / 2, size * 0.54);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+export function louis({ tenue = 'varsity' } = {}) {
+  const rig = buildRig({
+    name: 'Louis', skin: '#c98a56',
+    face: {
+      skinShade: '#9a6238', brow: '#1a100a', browThick: 50, lashes: 'short', liner: true, wing: 0.25,
+      eyeW: 150, eyeH: 104, iris: '#4a2814', irisLight: '#a8703c', lipsNatural: true, lips: '#a8664c', lipsDark: '#7a4532', lipGloss: 0,
+      blush: 'rgba(200,90,60,0.10)', browGap: 165, mole: [318, 700],
+    },
+  });
+  const d = rig.dims;
+  rig.tenue = tenue;
+  const navy = M(null, fabric('#141627', { grain: 0.14, seed: 21 }), { roughness: 0.95, sheen: 0.35, sheenColor: new THREE.Color('#3e4470') });
+  const band = M(null, stripes('#1b1f3a', '#efede8', { n: 6, repeat: [1, 1] }), { roughness: 0.9 });
+  const rib = M(null, ribbed('#1c203b', { ribs: 28 }), { roughness: 0.95 });
+  const hood = M(null, fabric('#f1efeb', { grain: 0.1, seed: 23 }), { roughness: 0.95, sheen: 0.5, sheenColor: new THREE.Color('#ffffff') });
+  const jeanT = fabric('#30333a', { grain: 0.16, seed: 25, repeat: [4, 4] });
+  const jean = M(null, jeanT, { roughness: 0.92 });
+  const strap = std('#141416', { roughness: 0.6 });
+
+  // --- sweat blanc à capuche (sous la veste)
+  topBlock(rig, hood, { h: 0.96, w: 1.0, d: 1.02, y0: d.torsoH * 0.04 });
+  rig.torso.add(mesh(new THREE.TorusGeometry(0.5, 0.15, 16, 32), hood, { pos: [0, d.torsoH + 0.02, -0.08], rot: [Math.PI / 2 - 0.3, 0, 0], scale: [1.18, 1, 0.8] })); // capuche autour du cou
+  rig.torso.add(mesh(rbox(d.torsoW * 0.92, 0.62, 0.36, 0.16), hood, { pos: [0, d.torsoH - 0.02, -d.torsoD * 0.66], rot: [0.28, 0, 0] })); // capuche (dos)
+  for (const sx of [-1, 1]) {
+    rig.torso.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 8), std('#e6e4df'), { pos: [sx * 0.13, d.torsoH * 0.8, d.torsoD * 0.53] })); // cordons
+    rig.torso.add(mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.07, 10), SILVER(), { pos: [sx * 0.13, d.torsoH * 0.8 - 0.28, d.torsoD * 0.53] }));
+  }
+  chain(rig.torso, { y: d.torsoH * 0.99, depth: d.torsoD * 0.55, width: 0.52, drop: 0.3, links: 26, mat: SILVER(), r: 0.022 });
+  rig.torso.add(mesh(rbox(0.1, 0.15, 0.03, 0.015), SILVER(), { pos: [0, d.torsoH * 0.99 - 0.38, d.torsoD * 0.56] })); // pendentif rectangulaire
+
+  // --- veste varsity ouverte
+  const J = new THREE.Group(); rig.torso.add(J);
+  const jH = d.torsoH * 0.86, jy = d.torsoH * 0.55, jW = d.torsoW * 1.18, jD = d.torsoD * 1.2;
+  J.add(mesh(rbox(jW, jH, 0.22, 0.1), navy, { pos: [0, jy, -jD / 2 + 0.11] })); // dos
+  for (const s of [-1, 1]) {
+    J.add(mesh(rbox(0.22, jH, jD, 0.1), navy, { pos: [s * (jW / 2 - 0.11), jy, 0] })); // côtés
+    J.add(mesh(rbox(jW * 0.29, jH, 0.2, 0.09), navy, { pos: [s * jW * 0.36, jy, jD / 2 - 0.07], rot: [0, -s * 0.1, 0] })); // pans avant
+    J.add(mesh(rbox(jW * 0.46, 0.22, jD, 0.1), navy, { pos: [s * jW * 0.28, d.torsoH * 0.97, 0] })); // épaules
+    J.add(mesh(rbox(jW * 0.08, 0.16, 0.36, 0.05), rib, { pos: [s * jW * 0.25, d.torsoH + 0.08, 0.16], rot: [0.15, -s * 0.45, s * 0.2] })); // col côtelé
+    J.add(mesh(rbox(0.05, jH - 0.2, 0.06, 0.02), rib, { pos: [s * jW * 0.225, jy + 0.06, jD / 2 + 0.01], rot: [0, -s * 0.1, 0] })); // bord de fermeture côtelé
+    for (let k = 0; k < 3; k++) J.add(mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 18), SILVER(), { pos: [s * jW * 0.27, jy + jH * 0.32 - k * 0.36, jD / 2 + 0.035], rot: [Math.PI / 2, 0, 0] })); // pressions
+    J.add(mesh(rbox(0.04, 0.3, 0.05, 0.02), rib, { pos: [s * jW * 0.36, jy - jH * 0.12, jD / 2 + 0.035], rot: [0, -s * 0.1, s * 0.25] })); // poche passepoilée
+    J.add(mesh(rbox(jW * 0.31, 0.2, 0.22, 0.07), band, { pos: [s * jW * 0.355, jy - jH / 2 + 0.06, jD / 2 - 0.06], rot: [0, -s * 0.1, 0] })); // bord rayé devant
+    J.add(mesh(rbox(0.24, 0.2, jD + 0.02, 0.07), band, { pos: [s * (jW / 2 - 0.11), jy - jH / 2 + 0.06, 0] }));
+  }
+  J.add(mesh(rbox(jW + 0.02, 0.2, 0.24, 0.07), band, { pos: [0, jy - jH / 2 + 0.06, -jD / 2 + 0.11] }));
+  // écusson N, poitrine côté droit de l'image
+  const pm = new THREE.MeshPhysicalMaterial({ map: patchN(), transparent: true, roughness: 0.95, alphaTest: 0.3 });
+  J.add(mesh(new THREE.PlaneGeometry(0.34, 0.34), pm, { pos: [jW * 0.32, jy + jH * 0.18, jD / 2 + 0.04], rot: [0, -0.1, 0], shadow: false }));
+  for (const sd of ['L', 'R']) sleeve(rig, sd, navy, { w: 1.5, len: d.armL - 0.12, flare: 1.1, cuff: band, cuffH: 0.2 });
+
+  // --- sac à dos : bretelles + sac
+  for (const sx of [-1, 1]) {
+    J.add(mesh(rbox(0.16, 0.08, jD * 0.9, 0.03), strap, { pos: [sx * jW * 0.4, d.torsoH + 0.1, -0.02] })); // sur l'épaule
+    J.add(mesh(rbox(0.16, jH * 0.8, 0.07, 0.03), strap, { pos: [sx * jW * 0.47, jy + 0.12, jD / 2 + 0.02], rot: [0, -sx * 0.1, 0] }));
+    J.add(mesh(rbox(0.2, 0.1, 0.08, 0.02), std('#2c2c30', { metalness: 0.4, roughness: 0.4 }), { pos: [sx * jW * 0.47, jy - 0.05, jD / 2 + 0.07], rot: [0, -sx * 0.1, 0] })); // boucle
+  }
+  J.add(mesh(rbox(jW * 0.85, jH * 0.85, 0.42, 0.16), std('#18181b', { roughness: 0.75 }), { pos: [0, jy + 0.05, -jD / 2 - 0.2] }));
+  J.add(mesh(rbox(jW * 0.6, jH * 0.35, 0.12, 0.08), std('#18181b', { roughness: 0.75 }), { pos: [0, jy - 0.12, -jD / 2 - 0.45] }));
+
+  // --- jean cargo noir délavé, large
+  waist(rig, jean);
+  for (const sd of ['L', 'R']) {
+    const sx = sd === 'L' ? -1 : 1;
+    pantLeg(rig, sd, jean, { w: 1.22, bottom: 0.2, flare: 1.14 });
+    const pk = new THREE.Group(); pk.position.set(sx * d.legW * 0.68, -d.legH * 0.5, 0.02); rig.legs[sd].add(pk);
+    pk.add(mesh(rbox(0.12, 0.52, 0.44, 0.05), jean));
+    pk.add(mesh(rbox(0.14, 0.13, 0.46, 0.04), jean, { pos: [sx * 0.02, 0.25, 0], rot: [0, 0, sx * 0.08] }));
+    button(pk, [sx * 0.085, 0.23, 0], { r: 0.025, mat: SILVER() }); pk.children[pk.children.length - 1].rotation.set(0, 0, Math.PI / 2);
+    rig.legs[sd].add(mesh(rbox(d.legW * 1.45, 0.24, d.legD * 1.45, 0.1), jean, { pos: [0, -d.legH + 0.34, 0] })); // bas qui s'empile
+    sneaker(rig, sd, { upper: '#f6f6f4', sole: '#ffffff', laces: '#f2f2f2', sw: 1.08 });
+  }
+
+  // --- cheveux bruns bouclés, mèches sur le front
+  const hc = '#1a100a', sheen = '#4a3020';
+  const capM = std('#160d07', { roughness: 0.85 });
+  rig.head.add(hairCap(d, capM, { front: 0.5, side: 0.02, back: -0.8, scale: 1.02 }));
+  rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 20), capM, { pos: [0, d.headH * 0.3, -0.1], scale: [d.headW * 0.54, d.headH * 0.32, d.headD * 0.56] }));
+  // placement sur une coque autour du crâne, en coordonnées de la tête
+  const shell = (R, keep) => (rand) => {
+    for (let k = 0; k < 400; k++) {
+      const u = rand() * 2 - 1, th = rand() * Math.PI * 2, q = Math.sqrt(1 - u * u);
+      const n = new THREE.Vector3(q * Math.cos(th), u, q * Math.sin(th));
+      const pp = new THREE.Vector3(n.x * R.x, n.y * R.y + 0.12, n.z * R.z - 0.06).multiplyScalar(1 - rand() * 0.06);
+      if (keep(pp)) return { p: pp, n };
+    }
+    return { p: new THREE.Vector3(0, 0.9, 0), n: new THREE.Vector3(0, 1, 0) };
+  };
+  const zone = (p) => !(p.z > 0.25 && p.y < 0.6) && (p.y > 0.3 || (p.z < -0.05 && p.y > -0.5) || (Math.abs(p.x) > 0.75 && p.y > 0.0 && p.z < 0.3));
+  rig.head.add(curlVolume(shell(new THREE.Vector3(1.04, 0.92, 0.94), zone), { count: 460, size: 0.24, tube: 0.5, turns: 1.6, height: 0.55, color: hc, sheen, sheenK: 0.25, seed: 31, variety: 0.4 }));
+  rig.head.add(curlVolume(shell(new THREE.Vector3(1.0, 0.88, 0.9), zone), { count: 1000, size: 0.15, tube: 0.42, turns: 1.8, height: 0.7, color: '#130b06', sheen, sheenK: 0.2, seed: 32 }));
+  // frange bouclée : une rangée de boucles au bord du front + quelques mèches qui tombent
+  rig.head.add(curlVolume(shell(new THREE.Vector3(0.98, 0.9, 0.95), (p) => p.z > 0.3 && p.y > 0.45 && p.y < 0.75 && Math.abs(p.x) < 0.85), { count: 160, size: 0.2, tube: 0.5, turns: 1.6, height: 0.55, color: hc, sheen, sheenK: 0.25, seed: 33 }));
+  const hm = std(hc, { roughness: 0.72, sheen: 0.3, sheenColor: new THREE.Color('#6a4a34') });
+  const F = [[-0.5, 0.26, 0.36], [-0.18, 0.3, 0.26], [0.16, 0.26, 0.34], [0.46, 0.2, 0.44]];
+  F.forEach(([x, sw, tipY]) => {
+    rig.head.add(lock([[x - 0.06, 0.86, 0.3], [x + sw * 0.25, 0.74, 0.7], [x + sw * 0.6, 0.56, 0.82], [x + sw * 0.9, tipY + 0.06, 0.84], [x + sw, tipY, 0.83]], 0.2, hm, { flat: 0.38, tip: 0.45 }));
+  });
+  for (const sx of [-1, 1]) { // créoles
+    rig.head.add(mesh(new THREE.TorusGeometry(0.055, 0.013, 8, 24), SILVER(), { pos: [sx * (d.headW / 2 + 0.03), -0.3, 0.02], rot: [0, Math.PI / 2, 0] })); // petites créoles
+  }
+  relaxedArms(rig);
+  return rig;
+}
+
 // Helpers communs -----------------------------------------------------------
 function topBlock(rig, mat, { h = 1, w = 1.02, d = 1.04, y0 = 0 } = {}) {
   const D = rig.dims;
@@ -296,7 +414,7 @@ export function mamie() {
   return rig;
 }
 
-export const CATALOGUE = { lina, yanis, kenza, maire, enfant, mamie, figurant };
+export const CATALOGUE = { louis, lina, yanis, kenza, maire, enfant, mamie, figurant };
 
 
 // =========================================================== FIGURANTS

@@ -196,3 +196,40 @@ export function glow(color = '#ffcf7a') {
   const l = new THREE.PointLight(color, 0, 30, 1.6);
   return l;
 }
+
+// Télécommande du temps (épisode 02) : boîtier noir mat, tranche argent brossé, gros bouton ▶▶ argent,
+// deux petits boutons sans inscription, liseré lumineux (éteint / bleu au repos / violet à l'appui).
+// Repère : longueur sur y, face avant vers +z, centre au milieu. ~0.95 de long (tient dans une main du rig).
+export function telecommande() {
+  const g = new THREE.Group(); g.name = 'telecommande';
+  const L = 0.95, W = 0.34, T = 0.1;
+  const black = new THREE.MeshPhysicalMaterial({ color: '#0a0a0c', roughness: 0.78, envMapIntensity: 0.35, clearcoat: 0.05, clearcoatRoughness: 0.7 });
+  const silver = new THREE.MeshPhysicalMaterial({ color: '#c9ccd2', metalness: 1, roughness: 0.32 });
+  const light = new THREE.MeshBasicMaterial({ color: '#000000', toneMapped: false });
+  const add = (geo, m, pos = [0, 0, 0], rot = [0, 0, 0]) => { const o = new THREE.Mesh(geo, m); o.position.set(...pos); o.rotation.set(...rot); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  add(rbox(W + 0.02, L + 0.02, T * 0.42, 0.06), silver); // tranche argent
+  add(rbox(W, L, T, 0.07), black, [0, 0, 0]); // boîtier
+  // liseré lumineux le long des deux bords de la face avant
+  for (const sx of [-1, 1]) add(rbox(0.016, L * 0.82, 0.012, 0.006), light, [sx * (W / 2 - 0.035), 0, T / 2 + 0.002]);
+  add(rbox(W * 0.6, 0.016, 0.012, 0.006), light, [0, -L / 2 + 0.05, T / 2 + 0.002]);
+  // gros bouton ▶▶
+  const btn = new THREE.Group(); btn.position.set(0, L * 0.18, T / 2); g.add(btn);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.008, 8, 48), light); ring.position.z = 0.004; btn.add(ring);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.11, 0.04, 48), silver); cap.rotation.x = Math.PI / 2; cap.position.z = 0.02; cap.castShadow = true; btn.add(cap);
+  const sh = new THREE.Shape(); sh.moveTo(-0.032, -0.04); sh.lineTo(0.036, 0); sh.lineTo(-0.032, 0.04); sh.closePath();
+  const tri = new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: false });
+  const triM = new THREE.MeshPhysicalMaterial({ color: '#1a1a1e', roughness: 0.4 });
+  for (const dx of [-0.03, 0.03]) { const t = new THREE.Mesh(tri, triM); t.position.set(dx, 0, 0.04); btn.add(t); }
+  // petits boutons
+  for (const y of [-0.08, -0.22]) add(new THREE.CylinderGeometry(0.038, 0.04, 0.03, 32), new THREE.MeshPhysicalMaterial({ color: '#1c1c20', roughness: 0.3, clearcoat: 1 }), [0, y, T / 2 + 0.01], [Math.PI / 2, 0, 0]);
+  const glowL = new THREE.PointLight('#6a8cff', 0, 2.2, 2); glowL.position.set(0, 0.1, 0.25); g.add(glowL);
+  const COL = { off: '#000000', bleu: '#3d7bff', violet: '#a24bff' };
+  g.userData.setEtat = (etat = 'off', k = 1) => {
+    const c = new THREE.Color(COL[etat] || etat);
+    light.color.copy(c).multiplyScalar(etat === 'off' ? 1 : 1.6 * k);
+    glowL.color.set(COL[etat] || etat); glowL.intensity = etat === 'off' ? 0 : (etat === 'violet' ? 1.6 : 0.6) * k;
+    btn.position.z = T / 2 - (etat === 'violet' ? 0.018 : 0); // bouton enfoncé à l'appui
+  };
+  g.userData.setEtat('bleu');
+  return g;
+}
