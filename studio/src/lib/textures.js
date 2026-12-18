@@ -174,3 +174,14 @@ export function braidPattern(color, { size = 256 } = {}) {
   }
   return { map: tex(c, { repeat: [1, 1] }), normalMap: tex(normalFromHeight(hc, 4), { repeat: [1, 1], srgb: false }) };
 }
+
+// Tartan (jupe écossaise preppy) : bandes croisées semi-transparentes.
+export function tartan(base = '#1f2a4a', bands = [['#2f5a3a', 0.5], ['#c8b27a', 0.06], ['#8a1f2a', 0.04]], { size = 256, repeat = [2, 2] } = {}) {
+  const c = canvas(size); const ctx = c.getContext('2d');
+  ctx.fillStyle = base; ctx.fillRect(0, 0, size, size);
+  ctx.globalAlpha = 0.55;
+  let o = size * 0.08;
+  for (const [col, w] of bands) { ctx.fillStyle = col; const ww = w * size * 0.5; ctx.fillRect(o, 0, ww, size); ctx.fillRect(0, o, size, ww); o += ww + size * 0.12; }
+  ctx.globalAlpha = 1;
+  return { map: tex(c, { repeat }) };
+}

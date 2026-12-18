@@ -12,7 +12,7 @@ const browser = await chromium.launch({
 const p = await browser.newPage();
 p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
 p.on('pageerror', (e) => console.log('[erreur]', e.message));
-await p.goto('file://' + resolve(page) + (query ? '?' + query : ''));
+await p.goto('file://' + resolve(page) + (query ? '?' + query : ''), { timeout: 600000 });
 await p.waitForFunction('window.DONE === true', null, { timeout: 600000 });
 const data = await p.evaluate('window.SHEET');
 writeFileSync(out, Buffer.from(data.split(',')[1], 'base64'));
