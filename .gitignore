@@ -5,3 +5,5 @@ renders/
 # vidéos de référence d'autres créateurs : ne pas versionner
 ref/
 .DS_Store
+# images rendues (régénérables)
+montage/public/frames*/
