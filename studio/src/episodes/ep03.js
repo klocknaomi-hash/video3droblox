@@ -124,8 +124,10 @@ export const SHOTS = [
       clearMeshes(scene, V(-0.6 * U, 1.12 * U, -2.9 * U), V(1.2 * U, 2.4 * U, -2.2 * U));
       ctx.f = fiche({ tampon: false }); ctx.f.position.set(-0.15 * U, COUNTER_Y + 0.02, COUNTER_Z + 0.05 * U); ctx.f.rotation.y = 0.12; scene.add(ctx.f);
       ctx.tp = tampon(); ctx.tp.scale.setScalar(1.3); ctx.tp.position.set(-0.05 * U, COUNTER_Y + 0.03, COUNTER_Z + 0.12 * U); scene.add(ctx.tp);
-      ctx.val = valise(); ctx.val.position.set(0.45 * U, COUNTER_Y, COUNTER_Z - 0.1 * U); ctx.val.rotation.y = Math.PI + 0.15; scene.add(ctx.val);
-      return FAM(ctx);
+      ctx.val = valise(); ctx.val.position.set(0.05 * U, COUNTER_Y, COUNTER_Z); ctx.val.scale.setScalar(0.85); ctx.val.rotation.y = Math.PI + 0.15; ctx.val.visible = false; scene.add(ctx.val);
+      const cast = FAM(ctx);
+      ctx.noe.root.position.x = 0.3 * U; ctx.mere.root.position.set(-0.42 * U, 0, -0.55 * U); ctx.pere.root.position.set(-0.8 * U, 0, -0.35 * U); ctx.mere.root.rotation.y = Math.PI - 0.25; ctx.pere.root.rotation.y = Math.PI - 0.35;
+      return cast;
     }, update(t, { cam, u, ctx }) {
       const hit = w(12) - 0.02;
       const press = t < hit - 0.25 ? 0 : t < hit ? ease.in((t - (hit - 0.25)) / 0.25) : t < hit + 0.3 ? 1 : 1 - ease.out(clamp((t - hit - 0.3) / 0.3));
@@ -137,7 +139,8 @@ export const SHOTS = [
       idle(ctx.dame, t, { seed: 4 });
       const F = ctx.f.position, H = headOf(ctx.noe);
       const k = ease.inOut(clamp((t - hit - 0.15) / 0.7));
-      const pos = vlerp(F.clone().add(V(0.05 * U, 0.6 * U, -0.3 * U)), V(0.95 * U, 1.3 * U, -3.4 * U), k);
+      ctx.dame.root.visible = k < 0.3;
+      const pos = vlerp(F.clone().add(V(0.05 * U, 0.6 * U, -0.3 * U)), V(0.3 * U, 2.1 * U, -3.35 * U), k); ctx.noe.head.rotation.x = -0.2 * k; ctx.noe.root.position.y = 0.24 * U * k;
       const tgt = vlerp(F.clone(), H.clone().add(V(0, -0.1 * U, 0)), k);
       const shake = t > hit && t < hit + 0.12 ? 0.012 * U * Math.sin(t * 90) : 0;
       cam.position.copy(pos).add(V(0, shake, 0)); cam.fov = lerp(42, 40, k); cam.updateProjectionMatrix(); cam.lookAt(tgt);
