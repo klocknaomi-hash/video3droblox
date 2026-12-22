@@ -516,3 +516,6 @@ export const DECORS_EP02 = {
   B3: () => amphi(), B3e: () => amphi({ examen: true }), B4: bus,
   B5: () => openSpace({ mode: 'jour' }), B6: terrasse,
 };
+
+// Briques partagées avec les décors des épisodes suivants.
+export { room, lamp, seat, table, monitor, mug, camsOf, spotsOf, skylinePlane, fabricM, mat, withRepeat, cardboardBox };

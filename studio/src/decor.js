@@ -4,8 +4,11 @@ import * as THREE from 'three';
 import { makeRenderer } from './lib/studio.js';
 import { DECORS as D1 } from './lib/sets.js';
 import { DECORS_EP02 } from './lib/sets_ep02.js';
-const DECORS = { ...D1, ...DECORS_EP02 };
-import { CATALOGUE } from './lib/characters.js';
+import { DECORS_EP03 } from './lib/sets_ep03.js';
+const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03 };
+import { CATALOGUE as C1 } from './lib/characters.js';
+import { CATALOGUE_EP03 } from './lib/characters_ep03.js';
+const CATALOGUE = { ...C1, ...CATALOGUE_EP03 };
 
 const q = new URLSearchParams(location.search);
 const id = q.get('set') || 'D2';
@@ -27,6 +30,16 @@ const CAST = {
   B4: [['louis:varsity', 'allee', 1, Math.PI]],
   B5: [['louis:bureau', 'poste', 1, 0.4], ['petiteAmie', 'equipe', 1, -0.3]],
   B6: [['petiteAmie', 'debout', 1, 0.4], ['louis:chemise', 'groupe', 1, -0.6]],
+  C1: [['dameBureau', 'dame', 1, 0], ['noe:sweat', 'noe', 1, Math.PI], ['vraieMere', 'parentA', 1, Math.PI + 0.3], ['vraiPere', 'parentB', 1, Math.PI - 0.3]],
+  C2e: [['noe:sweat', 'allee', 1, Math.PI + 0.2], ['parfaiteMere', 'porte', 1, 0.2], ['parfaitPere', 'garage', 1, -0.3]],
+  C2en: [['noe:pyjama', 'allee', 1, Math.PI]],
+  C2c: [['noe:sweat', 'tabouret', 1, Math.PI], ['parfaiteMere', 'mere', 1, 0], ['parfaitPere', 'pere', 1, 0]],
+  C2cn: [['parfaiteMere:nuit', 'mere', 1, 0]],
+  C2s: [['noe:sweat', 'canape_g', 1, Math.PI], ['parfaitPere', 'canape_d', 1, Math.PI]],
+  C2sn: [['noe:pyjama', 'canape_c', 1, Math.PI]],
+  C2n: [['noe:sweat', 'milieu', 1, 0.4]],
+  C2nn: [['noe:pyjama', 'lit_bord', 1, 0.5]],
+  C2p: [['parfaiteMere:nuit', 'mere', 1, 0], ['parfaitPere:nuit', 'pere', 1, 0], ['noe:pyjama', 'porte', 1, Math.PI]],
 };
 const r = makeRenderer(w, h);
 const scene = new THREE.Scene();
@@ -35,6 +48,7 @@ scene.add(set.group); set.light(scene, r);
 (CAST[id] || []).forEach(([who, spot, s, ry], i) => {
   const [nm, tn] = who.split(':'); const rig = CATALOGUE[nm](tn ? { tenue: tn } : {}); rig.root.scale.setScalar(s); rig.root.rotation.y = ry;
   rig.root.position.copy(set.spots[spot]); rig.root.position.x += (i - 1) * (id === 'D5f' && i ? 4 : 0);
+  if (set.spots[spot].y > 0.5 && id.startsWith('C')) { rig.pose({ legL: [-Math.PI / 2, 0, 0.05], legR: [-Math.PI / 2, 0, -0.05] }); rig.root.position.y = set.spots[spot].y - rig.hips.position.y * s; }
   if (id === 'D5f' && i) rig.root.position.z += 4;
   scene.add(rig.root);
 });

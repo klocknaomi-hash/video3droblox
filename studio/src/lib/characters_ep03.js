@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { buildRig, rbox, mesh, std, GOLD } from './body.js';
 import { fabric, denim, ribbed, cableKnit, canvas, tex, rng } from './textures.js';
-import { sleeve, pantLeg, sneaker, button, bareArm, chain } from './outfit.js';
+import { sleeve, pantLeg, sneaker, button, bareArm, bareLeg, chain } from './outfit.js';
 import { curlVolume, onEllipsoid, lock, rope, hairMat } from './hair.js';
 import { hairCap } from './body.js';
 import { hairShell, topBlock, waist, relaxedArms, MAT as M } from './characters.js';
@@ -183,4 +183,164 @@ export function parfaitPere({ tenue = 'jour' } = {}) {
   return rig;
 }
 
-export const CATALOGUE_EP03 = { noe, parfaiteMere, parfaitPere };
+
+// =========================================================== PERSONNAGES SECONDAIRES
+// Adulte générique : peau, visage, haut, bas, chaussures, cheveux. Base des vrais parents, de la dame du Bureau, des familles testées.
+function adulte({ name, skin, fem, face = {}, dims = {}, top, topSleeve = 'long', bottom, skirt = false, shoes, hair }) {
+  const rig = buildRig({
+    name, skin, dims: { legH: fem ? 1.85 : 1.95, torsoW: fem ? 1.2 : 1.36, torsoH: fem ? 1.45 : 1.55, ...dims },
+    face: fem
+      ? { lashes: 'long', liner: true, wing: 0.6, blush: 'rgba(230,110,100,0.35)', ...face }
+      : { lashes: 'short', liner: false, wing: 0, lipsNatural: true, lipGloss: 0, eyeW: 140, eyeH: 114, browThick: 40, blush: 'rgba(200,90,60,0.12)', browGap: 170, ...face },
+  });
+  const d = rig.dims;
+  topBlock(rig, top, { h: 1, w: 1.04, d: 1.06 });
+  for (const sd of ['L', 'R']) {
+    if (topSleeve === 'court') { sleeve(rig, sd, top, { w: 1.24, len: d.armL * 0.42 }); bareArm(rig, sd, d.armL * 0.36); }
+    else sleeve(rig, sd, top, { w: 1.26, len: d.armL - 0.1 });
+  }
+  if (skirt) { rig.hips.add(mesh(rbox(d.torsoW * 1.06, 1.25, d.torsoD * 1.12, 0.14), bottom, { pos: [0, -0.48, 0] })); for (const sd of ['L', 'R']) bareLeg(rig, sd, 1.1, 0.2); }
+  else { waist(rig, bottom); for (const sd of ['L', 'R']) pantLeg(rig, sd, bottom, { w: 1.08, bottom: 0.18 }); }
+  for (const sd of ['L', 'R']) sneaker(rig, sd, shoes);
+  hair(rig, d);
+  relaxedArms(rig);
+  return rig;
+}
+const capOf = (rig, d, c, o) => rig.head.add(hairCap(d, std(c, { roughness: 0.6, sheen: 0.5, sheenColor: new THREE.Color('#ffffff').lerp(new THREE.Color(c), 0.6) }), o));
+const bun = (rig, d, c, { y = 0.42, z = -0.42, r = 0.4, messy = false } = {}) => {
+  const hm = hairMat(c);
+  rig.head.add(mesh(new THREE.SphereGeometry(r, 20, 14), hm, { pos: [0, d.headH * y, d.headD * z] }));
+  if (messy) for (let i = 0; i < 5; i++) { const a = i * 1.26; rig.head.add(mesh(new THREE.SphereGeometry(r * 0.45, 14, 10), hm, { pos: [Math.cos(a) * r * 0.7, d.headH * y + r * 0.35, d.headD * z + Math.sin(a) * r * 0.6] })); }
+};
+
+// Vraie mère de Noé : infirmière de nuit, chignon défait, fatiguée (cernes).
+export function vraieMere() {
+  return adulte({
+    name: 'Vraie mère', skin: '#d9a47c', fem: true,
+    face: { skinShade: '#a8724e', brow: '#3a2414', iris: '#5a3216', irisLight: '#b07a40', eyeshadow: 'rgba(110,90,110,0.45)', lips: '#c0786a', lipsDark: '#8a4a3c', lipGloss: 0.2, freckles: 0.4 },
+    top: M(null, fabric('#8fc3d8', { grain: 0.06, seed: 71 }), { roughness: 0.85 }), topSleeve: 'court',
+    bottom: M(null, fabric('#8fc3d8', { grain: 0.06, seed: 72 }), { roughness: 0.85 }),
+    shoes: { upper: '#f2f2f2', sole: '#e0e0e0', laces: '#f2f2f2' },
+    hair: (rig, d) => {
+      capOf(rig, d, '#3a2212', { front: 0.64, side: -0.05, back: -0.8, scale: 1.03 });
+      bun(rig, d, '#3a2212', { messy: true });
+      const hm = hairMat('#3a2212', { extra: { side: THREE.DoubleSide } });
+      for (const sx of [-1, 1]) rig.head.add(lock([[sx * 0.55, 0.8, 0.5], [sx * 0.8, 0.45, 0.68], [sx * 0.86, 0.05, 0.66]], 0.13, hm, { flat: 0.55, tip: 0.5 })); // mèches échappées
+    },
+  });
+}
+// Vrai père de Noé : t-shirt gris, tablier, boucles châtain (même couleur que Noé).
+export function vraiPere() {
+  const rig = adulte({
+    name: 'Vrai père', skin: '#d9a47c', fem: false,
+    face: { skinShade: '#a8724e', brow: '#4a2a14', iris: '#5a3216', irisLight: '#b07a40', lips: '#b87264', lipsDark: '#80463a', eyeshadow: 'rgba(110,90,100,0.3)' },
+    top: M(null, fabric('#8d8f94', { grain: 0.1, seed: 73 }), { roughness: 0.92 }), topSleeve: 'court',
+    bottom: M(null, denim('#3f5577', { seed: 74 }), { roughness: 0.9 }),
+    shoes: { upper: '#3a3a3e', sole: '#e8e4dc', laces: '#3a3a3e' },
+    hair: (rig, d) => {
+      capOf(rig, d, '#5a3216', { front: 0.6, side: 0.1, back: -0.65, scale: 1.02 });
+      const c0 = new THREE.Vector3(0, d.headH * 0.34, -0.05);
+      rig.head.add(curlVolume(onEllipsoid(c0, new THREE.Vector3(d.headW * 0.53, d.headH * 0.3, d.headD * 0.55), (v) => v.y > 0.05 + (v.z > 0.4 ? 0.2 : 0), 0.2), { count: 900, size: 0.14, tube: 0.36, color: '#5a3216', sheen: '#d79a5a', seed: 75 }));
+      rig.head.add(mesh(new THREE.SphereGeometry(1, 24, 14), std('#5a3216', { roughness: 0.8 }), { pos: [c0.x, c0.y, c0.z], scale: [d.headW * 0.5, d.headH * 0.24, d.headD * 0.52] }));
+    },
+  });
+  const d = rig.dims;
+  rig.torso.add(mesh(rbox(d.torsoW * 0.8, d.torsoH * 0.9, 0.05, 0.03), M(null, fabric('#c84a3a', { grain: 0.08, seed: 76 }), { roughness: 0.9 }), { pos: [0, d.torsoH * 0.42, d.torsoD * 0.56] })); // tablier
+  for (const sx of [-1, 1]) rig.torso.add(mesh(rbox(0.07, d.torsoH * 0.2, 0.04, 0.02), std('#c84a3a', { roughness: 0.9 }), { pos: [sx * 0.24, d.torsoH * 0.95, d.torsoD * 0.55], rot: [0, 0, -sx * 0.3] }));
+  return rig;
+}
+// La dame du Bureau des Familles : carré net, tailleur vert.
+export function dameBureau() {
+  const rig = adulte({
+    name: 'Dame du Bureau', skin: '#b87a52', fem: true,
+    face: { skinShade: '#8a5434', brow: '#1a100a', iris: '#3a2210', irisLight: '#8a5a30', lips: '#b84a5a', lipsDark: '#7a2a38', lipGloss: 0.8, wing: 1.0 },
+    top: M(null, fabric('#2f7a5a', { grain: 0.06, seed: 77 }), { roughness: 0.8 }),
+    bottom: M(null, fabric('#2f7a5a', { grain: 0.06, seed: 78 }), { roughness: 0.8 }), skirt: true,
+    shoes: { upper: '#1a1a1a', sole: '#0a0a0a', laces: '#1a1a1a', sw: 0.95 },
+    hair: (rig, d) => {
+      capOf(rig, d, '#141010', { front: 0.66, side: -0.25, back: -0.9, scale: 1.035, part: 0 });
+      const hm = hairMat('#141010', { sheen: '#6a6a7a', extra: { side: THREE.DoubleSide } });
+      rig.head.add(hairShell(d, hm, { y0: 0.6, y1: -0.7, r0: 1.04, r1: 1.1, open: 0.95, flare: 0.05 }));
+      rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 20), hm, { pos: [0, 0.6, -0.05], scale: [d.headW * 0.52, d.headH * 0.24, d.headD * 0.5] }));
+      rig.head.add(lock([[-0.82, 0.72, 0.5], [-0.3, 0.86, 0.74], [0.3, 0.86, 0.74], [0.82, 0.72, 0.5]], 0.15, hm, { flat: 0.3, tip: 0.95 })); // frange droite
+    },
+  });
+  const d = rig.dims;
+  for (const sx of [-1, 1]) rig.torso.add(mesh(rbox(0.3, 0.6, 0.06, 0.02), std('#296a4e', { roughness: 0.7 }), { pos: [sx * 0.2, d.torsoH * 0.72, d.torsoD * 0.56], rot: [0, 0, sx * 0.35] })); // revers
+  rig.torso.add(mesh(rbox(0.22, 0.14, 0.03, 0.02), std('#f4f1ea'), { pos: [0.34, d.torsoH * 0.78, d.torsoD * 0.58] })); // badge (sans texte)
+  return rig;
+}
+// Les sportifs : tenues fluo, bandeaux, sourire XXL.
+export function sportif({ fem = false } = {}) {
+  const neon = fem ? '#ff4fa3' : '#b8f23a';
+  const rig = adulte({
+    name: fem ? 'Sportive' : 'Sportif', skin: fem ? '#f0c8a8' : '#8a5634', fem,
+    face: fem ? { brow: '#6a4a2a', iris: '#3a6a8a', irisLight: '#8ac0e0', lips: '#e06a7a', lipsDark: '#a03a4a', lipGloss: 0.9 } : { brow: '#120a06', iris: '#3a2210', irisLight: '#8a5a30', lips: '#9a5a48', lipsDark: '#6a3a2c' },
+    top: M(null, fabric(neon, { grain: 0.05, seed: 79 }), { roughness: 0.5 }), topSleeve: 'court',
+    bottom: M(null, fabric('#1a1a20', { grain: 0.05, seed: 80 }), { roughness: 0.6 }),
+    shoes: { upper: neon, sole: '#ffffff', accent: '#1a1a20', laces: '#ffffff' },
+    hair: (rig, d) => {
+      const c = fem ? '#e0b060' : '#120a06';
+      capOf(rig, d, c, { front: 0.6, side: 0.05, back: -0.7, scale: 1.02 });
+      if (fem) { const hm = hairMat(c); rig.head.add(lock([[0, d.headH * 0.4, -d.headD * 0.48], [0, d.headH * 0.2, -d.headD * 0.62], [0, -0.4, -d.headD * 0.58], [0, -1.0, -d.headD * 0.5]], 0.22, hm, { flat: 0.6, tip: 0.3 })); } // queue de cheval
+      else rig.head.add(mesh(new THREE.SphereGeometry(1, 24, 14), std(c, { roughness: 0.9 }), { pos: [0, d.headH * 0.32, -0.05], scale: [d.headW * 0.51, d.headH * 0.2, d.headD * 0.52] }));
+      rig.head.add(mesh(new THREE.CylinderGeometry(1, 1, 0.16, 48, 1, true), std('#ffffff', { roughness: 0.8, side: THREE.DoubleSide }), { pos: [0, d.headH * 0.3, -0.02], scale: [d.headW * 0.53, 1, d.headD * 0.54] })); // bandeau
+    },
+  });
+  return rig;
+}
+// Les artistes : salopette tachée de peinture / robe colorée et foulard.
+function splatTex(base, { seed = 3, size = 256 } = {}) {
+  const c = canvas(size); const g = c.getContext('2d'); const r = rng(seed);
+  g.fillStyle = base; g.fillRect(0, 0, size, size);
+  const cols = ['#e8483c', '#f4c842', '#3a8ae8', '#2fb36a', '#ffffff', '#b84ae8'];
+  for (let i = 0; i < 40; i++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.beginPath(); g.arc(r() * size, r() * size, 2 + r() * 7, 0, 7); g.fill(); }
+  return { map: tex(c, { repeat: [2, 2] }) };
+}
+export function artiste({ fem = false } = {}) {
+  const rig = adulte({
+    name: fem ? 'Artiste (femme)' : 'Artiste (homme)', skin: fem ? '#c48b60' : '#e2b08a', fem,
+    face: fem ? { brow: '#2a1a10', iris: '#4a2814', irisLight: '#a06a3a', lips: '#c04a3a', lipsDark: '#80302a', lipGloss: 0.6, eyeshadow: 'rgba(60,140,150,0.5)' } : { brow: '#7a5030', iris: '#4e6a3a', irisLight: '#9ab070', lips: '#b87264', lipsDark: '#80463a' },
+    top: fem ? M(null, splatTex('#f2a03a', { seed: 81 }), { roughness: 0.9 }) : M(null, fabric('#efe8dc', { grain: 0.08, seed: 82 }), { roughness: 0.9 }),
+    topSleeve: fem ? 'court' : 'long',
+    bottom: fem ? M(null, splatTex('#2f6f8a', { seed: 83 }), { roughness: 0.9 }) : M(null, splatTex('#4a6a9a', { seed: 84 }), { roughness: 0.9 }), skirt: fem,
+    shoes: fem ? { upper: '#c84a3a', sole: '#f2e6cf', laces: '#c84a3a' } : { upper: '#f2e6cf', sole: '#f2e6cf', accent: '#e8483c', laces: '#f2e6cf', high: true },
+    hair: (rig, d) => {
+      if (fem) {
+        capOf(rig, d, '#1a100a', { front: 0.64, side: -0.1, back: -0.85, scale: 1.035 });
+        bun(rig, d, '#1a100a', { y: 0.55, z: -0.1, r: 0.48, messy: true });
+        rig.head.add(mesh(new THREE.TorusGeometry(0.96, 0.12, 10, 48, Math.PI), M(null, splatTex('#e8483c', { seed: 85 }), { roughness: 0.9 }), { pos: [0, 0.4, 0.02], rot: [0.25, 0, 0], scale: [1.02, 0.62, 1] })); // foulard
+      } else {
+        capOf(rig, d, '#a8743c', { front: 0.6, side: 0.05, back: -0.7, scale: 1.02 });
+        rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), M(null, ribbed('#e8483c', { ribs: 30 }), { roughness: 0.95 }), { pos: [0, 0.42, -0.08], scale: [d.headW * 0.545, d.headH * 0.5, d.headD * 0.56] })); // bonnet
+      }
+    },
+  });
+  if (!fem) { const d = rig.dims; const bib = M(null, splatTex('#4a6a9a', { seed: 84 }), { roughness: 0.9 }); rig.torso.add(mesh(rbox(d.torsoW * 0.7, d.torsoH * 0.55, 0.06, 0.03), bib, { pos: [0, d.torsoH * 0.3, d.torsoD * 0.56] })); for (const sx of [-1, 1]) rig.torso.add(mesh(rbox(0.12, d.torsoH * 0.6, 0.05, 0.02), bib, { pos: [sx * d.torsoW * 0.28, d.torsoH * 0.75, d.torsoD * 0.55] })); }
+  return rig;
+}
+// Enfant figurant (files du Bureau, grande famille) : varié par une graine.
+export function enfantFigurant({ seed = 1 } = {}) {
+  const r = rng(seed * 7 + 3); const pick = (a) => a[Math.floor(r() * a.length)];
+  const skin = pick(['#f0c8a8', '#d9a47c', '#b87a52', '#8a5634', '#6a3e22']);
+  const rig = buildRig({
+    name: 'Enfant ' + seed, skin,
+    dims: { legH: 1.2, legW: 0.5, legD: 0.52, torsoW: 1.04, torsoH: 1.1, torsoD: 0.6, armW: 0.38, armL: 1.0, headW: 1.75, headH: 1.65, headD: 1.52 },
+    face: { lashes: r() > 0.5 ? 'long' : 'short', liner: false, wing: 0, lipsNatural: true, eyeW: 152, eyeH: 142, iris: pick(['#5a3216', '#3a6a8a', '#4e6a3a']), blush: 'rgba(230,110,90,0.35)', freckles: r() * 0.6 },
+  });
+  const d = rig.dims;
+  const top = M(null, fabric(pick(['#e8483c', '#3a8ae8', '#2fb36a', '#f4c842', '#b84ae8', '#ff8a3a']), { grain: 0.1, seed }), { roughness: 0.9 });
+  const bot = M(null, denim(pick(['#5f7fae', '#3f5577', '#7a7a80']), { seed: seed + 1 }), { roughness: 0.9 });
+  topBlock(rig, top, { h: 1, w: 1.06, d: 1.06 });
+  for (const sd of ['L', 'R']) { sleeve(rig, sd, top, { w: 1.2, len: d.armL * 0.45 }); bareArm(rig, sd, d.armL * 0.38); }
+  waist(rig, bot, 0.26);
+  for (const sd of ['L', 'R']) { pantLeg(rig, sd, bot, { w: 1.1, bottom: 0.2 }); sneaker(rig, sd, { upper: pick(['#f4f4f2', '#2a2a2e', '#e8483c']), sole: '#ffffff' }); }
+  const hc = pick(['#1a100a', '#5a3216', '#a8743c', '#e0b060', '#3a2212']);
+  rig.head.add(hairCap(d, std(hc, { roughness: 0.7 }), { front: 0.6, side: 0.05, back: -0.72, scale: 1.02 }));
+  rig.head.add(mesh(new THREE.SphereGeometry(1, 24, 14), std(hc, { roughness: 0.75 }), { pos: [0, d.headH * 0.32, -0.05], scale: [d.headW * 0.52, d.headH * 0.24, d.headD * 0.53] }));
+  if (r() > 0.5) for (const sx of [-1, 1]) rig.head.add(mesh(new THREE.SphereGeometry(0.3, 16, 12), std(hc, { roughness: 0.75 }), { pos: [sx * 0.75, d.headH * 0.2, -0.3] })); // couettes
+  relaxedArms(rig);
+  return rig;
+}
+
+export const CATALOGUE_EP03 = { noe, parfaiteMere, parfaitPere, vraieMere, vraiPere, dameBureau, sportif, artiste, enfantFigurant };
