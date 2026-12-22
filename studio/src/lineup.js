@@ -2,7 +2,9 @@
 //   lineup.html?list=louis:varsity,louis:chemise&labels=18 ans,22 ans&expr=neutre
 import * as THREE from 'three';
 import { makeRenderer, studioScene, frameCam } from './lib/studio.js';
-import { CATALOGUE } from './lib/characters.js';
+import { CATALOGUE as C1 } from './lib/characters.js';
+import { CATALOGUE_EP03 } from './lib/characters_ep03.js';
+const CATALOGUE = { ...C1, ...CATALOGUE_EP03 };
 
 const q = new URLSearchParams(location.search);
 const list = (q.get('list') || 'louis').split(',');
@@ -14,8 +16,9 @@ const g = sheet.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
 const rr = makeRenderer(pw, top);
 const scene = studioScene(rr);
 list.forEach((item, i) => {
-  const [who, tenue] = item.split(':');
-  const rig = CATALOGUE[who](tenue ? { tenue } : {});
+  const [who, spec = ''] = item.split(':'); const [tenue, ...flags] = spec.split('+');
+  const rig = CATALOGUE[who]({ ...(tenue ? { tenue } : {}), sac: flags.includes('sac') });
+  if (flags.includes('led') && rig.userData.led) rig.userData.led.set(1);
   scene.add(rig.root); rig.root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(rig.root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   rig.setExpression(exprs[i % exprs.length]);

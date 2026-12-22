@@ -631,3 +631,4 @@ export function figurant({ seed = 1, type = 'homme' } = {}) {
   relaxedArms(rig);
   return rig;
 }
+export { hairShell, topBlock, waist, relaxedArms, M as MAT };
