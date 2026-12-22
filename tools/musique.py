@@ -18,6 +18,9 @@ HUMEURS = {
   'mystere': {'acc': [[50, 57, 62, 65], [46, 53, 58, 65], [43, 50, 55, 58], [45, 52, 57, 61]], 'boite': [74, 75, 81, 77, 74, 70, 69, 73], 'coupe': 1100, 'boite_p': 0.4, 'pouls': 0},
   'angoisse':{'acc': [[38, 50, 57, 63], [38, 50, 56, 62], [37, 49, 56, 61], [38, 50, 57, 63]], 'boite': [86, 87, 81, 80], 'coupe': 650, 'boite_p': 0.22, 'pouls': 1},
   'final':   {'acc': [[38, 50, 56, 63], [37, 49, 56, 62]], 'boite': [87, 86], 'coupe': 500, 'boite_p': 0.15, 'pouls': 2},
+  # « dreamcore » : accords majeurs 7 nostalgiques, boîte à musique désaccordée qui flotte (wow), le tout étouffé et très réverbéré
+  'reve':    {'acc': [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59]], 'boite': [72, 76, 79, 77, 76, 74, 72, 71, 69, 72, 76, 74], 'coupe': 1500, 'boite_p': 0.7, 'pouls': 0, 'wow': 0.007},
+  'reve_froid': {'acc': [[50, 53, 57, 60], [49, 52, 56, 59], [46, 50, 53, 57], [45, 48, 52, 56]], 'boite': [74, 77, 81, 80, 77, 74, 73], 'coupe': 900, 'boite_p': 0.45, 'pouls': 0, 'wow': 0.012},
 }
 def lowpass(x, fc): return sosfilt(butter(2, fc / (SR / 2), output='sos'), x)
 def env_ar(n, a, r):
@@ -37,8 +40,8 @@ for sec in cfg['sections']:
         pad = np.zeros(n)
         for m in H['acc'][k % len(H['acc'])]:
             for det in (-0.12, 0.12):        # deux voix légèrement désaccordées → nappe chaude
-                f = hz(m + det / 12 * 1.0)
-                ph = 2 * np.pi * f * tt + rng.uniform(0, 6.28)
+                f = hz(m + det / 12 * 1.0); wow = H.get('wow', 0)
+                ph = 2 * np.pi * f * tt + rng.uniform(0, 6.28) + (f * wow / 0.5) * np.sin(2 * np.pi * 0.5 * tt)
                 pad += (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) / 6
         pad = lowpass(pad, H['coupe']) * env_ar(n, 1.4, 1.2) * (1 + 0.08 * np.sin(2 * np.pi * 0.2 * tt))
         add(pad, t, pan=0.25 * (-1) ** k, g=0.5)
@@ -52,11 +55,12 @@ for sec in cfg['sections']:
     while t < b - 0.5:
         if rng.random() < H['boite_p']:
             m = H['boite'][k % len(H['boite'])]; n = int(2.5 * SR); tt = np.arange(n) / SR; f = hz(m)
-            note = (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 2.76 * f * tt) * np.exp(-tt * 9) + 0.1 * np.sin(2 * np.pi * 5.4 * f * tt) * np.exp(-tt * 14)) * np.exp(-tt * 2.6)
+            wow = H.get('wow', 0); f *= 1 + wow * rng.uniform(-1, 1)
+            note = (np.sin(2 * np.pi * f * tt + (f * wow / 0.7) * np.sin(2 * np.pi * 0.7 * tt + t)) + 0.25 * np.sin(2 * np.pi * 2.76 * f * tt) * np.exp(-tt * 9) + 0.1 * np.sin(2 * np.pi * 5.4 * f * tt) * np.exp(-tt * 14)) * np.exp(-tt * 2.6)
             note[:60] *= np.linspace(0, 1, 60)
             add(note * 0.16, t, pan=rng.uniform(-0.5, 0.5))
             k += 1
-        t += BEAT / 2 if sec['humeur'] == 'chaud' else BEAT
+        t += BEAT / 2 if sec['humeur'] in ('chaud', 'reve') else BEAT
     # pouls (battement de cœur grave) pour la tension
     if H['pouls']:
         per = BEAT * (1.0 if H['pouls'] == 1 else 0.7); t = a
@@ -74,9 +78,12 @@ for sec in cfg['sections']:
         add(noise + tone, a)
 
 # réverbe longue (bruit à décroissance exponentielle), mélangée à 35 %
-irn = int(2.8 * SR); it = np.arange(irn) / SR
-ir = lowpass(rng.standard_normal(irn), 5000) * np.exp(-it * 2.2); ir /= np.sqrt(np.sum(ir ** 2))
-L = L * 0.75 + fftconvolve(L, ir)[:N] * 0.35; R = R * 0.75 + fftconvolve(R, ir[::-1].copy() * 0 + ir)[:N] * 0.35
+RV = cfg.get('reverbe', 2.8); MX = cfg.get('mix_reverbe', 0.35)
+irn = int(RV * SR); it = np.arange(irn) / SR
+ir = lowpass(rng.standard_normal(irn), 5000) * np.exp(-it * 6.2 / RV); ir /= np.sqrt(np.sum(ir ** 2))
+ir2 = lowpass(rng.standard_normal(irn), 5000) * np.exp(-it * 6.2 / RV); ir2 /= np.sqrt(np.sum(ir2 ** 2))
+L = L * (1.1 - MX) + fftconvolve(L, ir)[:N] * MX; R = R * (1.1 - MX) + fftconvolve(R, ir2)[:N] * MX
+if 'sourdine' in cfg: L = lowpass(L, cfg['sourdine']); R = lowpass(R, cfg['sourdine'])
 
 # coupure nette à la fin (écran noir) + boum grave
 if 'fin_boum' in cfg:

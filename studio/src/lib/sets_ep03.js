@@ -65,11 +65,12 @@ export function bureauFamilles() {
   tampon.add(mesh(new THREE.SphereGeometry(0.05 * U, 16, 12), std('#6a4a34', { roughness: 0.4 }), { pos: [0.3 * U, 0.14 * U, 0] }));
   for (const sx of [-1, 1]) { const pl = planter(40 + sx); pl.scale.setScalar(0.9); pl.position.set(sx * (W / 2 - 0.7 * U), 0, -D / 2 + 1.0 * U); g.add(pl); }
   // bornes tactiles (gauche) : écran clair incliné
+  const bornes = [];
   for (let i = 0; i < 2; i++) {
     const b = new THREE.Group(); b.position.set(-W / 2 + 1.0 * U, 0, -0.4 * U + i * 1.5 * U); b.rotation.y = Math.PI / 2; g.add(b);
     b.add(mesh(rbox(0.55 * U, 1.3 * U, 0.3 * U, 0.08 * U), white, { pos: [0, 0.65 * U, 0] }));
     b.add(mesh(rbox(0.5 * U, 0.34 * U, 0.04 * U, 0.02 * U), std('#141416'), { pos: [0, 1.3 * U, 0.12 * U], rot: [-0.4, 0, 0] }));
-    b.add(mesh(new THREE.PlaneGeometry(0.44 * U, 0.28 * U), new THREE.MeshBasicMaterial({ color: '#bfe8ff', toneMapped: false }), { pos: [0, 1.31 * U, 0.146 * U], rot: [-0.4, 0, 0], shadow: false }));
+    const scr = mesh(new THREE.PlaneGeometry(0.44 * U, 0.28 * U), new THREE.MeshBasicMaterial({ color: '#bfe8ff', toneMapped: false }), { pos: [0, 1.31 * U, 0.146 * U], rot: [-0.4, 0, 0], shadow: false }); b.add(scr); bornes.push(scr);
     b.add(mesh(new THREE.CircleGeometry(0.06 * U, 24), new THREE.MeshBasicMaterial({ color: '#e87a9a', toneMapped: false }), { pos: [0, 1.32 * U, 0.15 * U], rot: [-0.4, 0, 0], shadow: false }));
   }
   // rangées de chaises (droite) : chaises coque colorées sur une barre
@@ -94,7 +95,7 @@ export function bureauFamilles() {
       file: [[-3.0, 1.4, 2.8], [-0.2, 0.9, -1.4], 48],
     }),
     spots: spotsOf({ dame: [0, 0, -3.25], noe: [0.15, 0, -1.6], parentA: [-0.9, 0, -1.25], parentB: [1.15, 0, -1.25], file: [-2.6, 0, 0.2], chaises: [2.2, 0.45, 0.6] }),
-    parts: { tampon },
+    parts: { tampon, bornes, desk },
   };
 }
 

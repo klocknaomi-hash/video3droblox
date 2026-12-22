@@ -7,6 +7,8 @@ import words01 from '../../episodes/01-les-compliments/audio/words.json';
 import hab01 from './habillage_ep01.json';
 import words02 from '../../episodes/02-la-telecommande/audio/words.json';
 import hab02 from './habillage_ep02.json';
+import words03 from '../../episodes/03-les-parents-a-lessai/audio/words.json';
+import hab03 from './habillage_ep03.json';
 
 export const Root: React.FC = () => (<>
   <Composition id="Ep01" component={Episode} durationInFrames={3030} fps={30} width={1080} height={1920}
@@ -17,4 +19,6 @@ export const Root: React.FC = () => (<>
     defaultProps={{ words: words02, stickers: hab02.stickers, sfx: hab02.sfx, ambiance: hab02.ambiance, accel: hab02.accel, voice: 'voix_ep02test.wav', frames: 'frames02' }} />
   <Composition id="Ep02" component={Episode} durationInFrames={4155} fps={30} width={1080} height={1920}
     defaultProps={{ words: words02, stickers: hab02.stickers, sfx: hab02.sfx, ambiance: hab02.ambiance, accel: hab02.accel, musique: hab02.musique, noir: hab02.noir, voice: 'voix_ep02.wav', frames: 'frames02' }} />
+  <Composition id="Ep03Test" component={Episode} durationInFrames={675} fps={30} width={1080} height={1920}
+    defaultProps={{ words: words03, stickers: hab03.stickers, sfx: hab03.sfx, ambiance: hab03.ambiance, musique: hab03.musique, voice: 'voix_ep03.wav', frames: 'frames03' }} />
 </>);

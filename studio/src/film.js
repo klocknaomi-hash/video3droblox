@@ -5,10 +5,12 @@ import { DECORS as D1 } from './lib/sets.js';
 import { DECORS_EP02 } from './lib/sets_ep02.js';
 import { SHOTS as S1 } from './episodes/ep01.js';
 import { SHOTS as S2 } from './episodes/ep02.js';
-const DECORS = { ...D1, ...DECORS_EP02 };
+import { SHOTS as S3 } from './episodes/ep03.js';
+import { DECORS_EP03 } from './lib/sets_ep03.js';
+const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03 };
 
 const q = new URLSearchParams(location.search);
-const SHOTS = q.get('ep') === '02' ? S2 : S1;
+const SHOTS = { '02': S2, '03': S3 }[q.get('ep')] || S1;
 const W = +(q.get('w') || 1080), H = Math.round(W * 16 / 9), FPS = 30;
 const r = makeRenderer(W, H);
 document.body.appendChild(r.domElement);
