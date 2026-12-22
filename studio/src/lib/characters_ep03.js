@@ -1,6 +1,6 @@
 // Épisode 03 « Les parents à l'essai » : Noé et les parents parfaits.
 // Réutilisables : noe({ tenue }), parfaiteMere({ led }), parfaitPere({ led }).
-// La version « révélation » des parents n'ajoute qu'un petit voyant bleu sous une mèche (rig.userData.led).
+// La version « révélation » des parents n'ajoute qu'un petit voyant bleu sous une mèche (rig.led).
 import * as THREE from 'three';
 import { buildRig, rbox, mesh, std, GOLD } from './body.js';
 import { fabric, denim, ribbed, cableKnit, canvas, tex, rng } from './textures.js';
@@ -23,15 +23,15 @@ function starsTex(base = '#1d2a52', star = '#f2c94c', { size = 256, n = 9, seed 
   return { map: tex(c, { repeat: [1.5, 1.5] }) };
 }
 
-// Petit voyant bleu (éteint par défaut) : rig.userData.led.set(k) avec k entre 0 et 1.
+// Petit voyant bleu (éteint par défaut) : rig.led.set(k) avec k entre 0 et 1.
 function addLed(rig, pos) {
   const mat = new THREE.MeshStandardMaterial({ color: '#0a1a33', emissive: '#3fb6ff', emissiveIntensity: 0, roughness: 0.3 });
   const led = mesh(new THREE.SphereGeometry(0.045, 16, 12), mat, { pos, shadow: false });
   const glow = new THREE.PointLight('#3fb6ff', 0, 0.9, 2);
   glow.position.set(...pos);
   rig.head.add(led, glow);
-  rig.userData.led = { set: (k) => { mat.emissiveIntensity = 3.5 * k; glow.intensity = 0.6 * k; led.visible = k > 0.001; } };
-  rig.userData.led.set(0);
+  rig.led = { set: (k) => { mat.emissiveIntensity = 3.5 * k; glow.intensity = 0.6 * k; led.visible = k > 0.001; } };
+  rig.led.set(0);
 }
 
 // =========================================================== NOÉ (9 ans)

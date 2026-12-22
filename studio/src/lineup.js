@@ -18,7 +18,7 @@ const scene = studioScene(rr);
 list.forEach((item, i) => {
   const [who, spec = ''] = item.split(':'); const [tenue, ...flags] = spec.split('+');
   const rig = CATALOGUE[who]({ ...(tenue ? { tenue } : {}), sac: flags.includes('sac') });
-  if (flags.includes('led') && rig.userData.led) rig.userData.led.set(1);
+  if (flags.includes('led') && rig.led) rig.led.set(1);
   scene.add(rig.root); rig.root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(rig.root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   rig.setExpression(exprs[i % exprs.length]);
