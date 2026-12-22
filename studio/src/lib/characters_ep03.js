@@ -134,7 +134,7 @@ export function parfaiteMere({ tenue = 'jour' } = {}) {
   rig.head.add(rope([[0, -0.3, -0.98], [0.32, -0.42, -1.05], [0, -0.56, -1.12], [-0.32, -0.42, -1.05]], 0.2, hm, { twists: 4, strands: 3 })); // chignon
   rig.head.add(mesh(new THREE.SphereGeometry(0.3, 20, 14), hm, { pos: [0, -0.43, -1.04], scale: [1.1, 0.8, 0.7] }));
   for (const sx of [-1, 1]) rig.head.add(mesh(new THREE.SphereGeometry(0.05, 14, 10), std('#fbf6ee', { roughness: 0.15, clearcoat: 1 }), { pos: [sx * (d.headW / 2 + 0.02), -0.28, 0.04] }));
-  addLed(rig, [d.headW * 0.5 + 0.005, 0.32, 0.34]); // tempe droite, sous la mèche balayée
+  addLed(rig, [0.8, 0.28, 0.6]); // tempe, juste sous la mèche balayée
   relaxedArms(rig, 0.05);
   return rig;
 }
@@ -176,9 +176,9 @@ export function parfaitPere({ tenue = 'jour' } = {}) {
   const hc = '#8a6038', hm = hairMat(hc, { sheen: '#e8c48a', extra: { side: THREE.DoubleSide } });
   rig.head.add(hairCap(d, std('#7a5230', { roughness: 0.55, sheen: 0.6, sheenColor: new THREE.Color('#e0b880') }), { front: 0.6, side: 0.12, back: -0.62, scale: 1.03, part: -0.35 }));
   rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 20), hm, { pos: [0.05, 0.6, -0.05], scale: [d.headW * 0.53, d.headH * 0.27, d.headD * 0.53] }));
-  for (let i = 0; i < 5; i++) { const x = -0.55 + i * 0.28; rig.head.add(lock([[x - 0.25, 0.86, 0.5], [x, 0.98, 0.3], [x + 0.25, 0.96, -0.1], [x + 0.35, 0.82, -0.5]], 0.2, hm, { flat: 0.35, tip: 0.6 })); }
+  for (let i = 0; i < 5; i++) { const x = -0.55 + i * 0.28; rig.head.add(lock([[x - 0.2, 0.88, 0.5], [x, 0.93, 0.2], [x + 0.15, 0.9, -0.2], [x + 0.2, 0.78, -0.55]], 0.16, hm, { flat: 0.3, tip: 0.6 })); }
   rig.head.add(lock([[-0.45, 0.82, 0.55], [-0.05, 1.0, 0.62], [0.45, 0.95, 0.5], [0.85, 0.72, 0.3]], 0.22, hm, { flat: 0.4, tip: 0.5 })); // houppe
-  addLed(rig, [d.headW * 0.5 + 0.005, 0.32, 0.34]);
+  addLed(rig, [0.8, 0.3, 0.6]);
   relaxedArms(rig);
   return rig;
 }

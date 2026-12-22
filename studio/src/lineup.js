@@ -16,7 +16,7 @@ const g = sheet.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
 const rr = makeRenderer(pw, top);
 const scene = studioScene(rr);
 list.forEach((item, i) => {
-  const [who, spec = ''] = item.split(':'); const [tenue, ...flags] = spec.split('+');
+  const [who, spec = ''] = item.split(':'); const [tenue, ...flags] = spec.split(/[+ ]/);
   const rig = CATALOGUE[who]({ ...(tenue ? { tenue } : {}), sac: flags.includes('sac') });
   if (flags.includes('led') && rig.led) rig.led.set(1);
   scene.add(rig.root); rig.root.updateMatrixWorld(true);

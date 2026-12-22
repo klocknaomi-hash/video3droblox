@@ -10,6 +10,7 @@ export const S = 1024; // taille du canvas du visage
 export const EXPRESSIONS = {
   neutre:     {},
   sourire:    { mouth: 'smile', smile: 0.55 },
+  parfait:    { mouth: 'grin', open: 0.25, smile: 1, eyeOpen: 1.04, browY: -6 }, // sourire figé des parents parfaits (ép. 03)
   rire:       { eyeSmile: 1, mouth: 'grin', open: 1.1, smile: 1, browY: -8 },
   choc:       { eyeOpen: 1.12, browY: -34, browTilt: 8, mouth: 'o', open: 1.1, pupil: 0.8 },
   triste:     { browTilt: 22, browY: -6, eyeOpen: 0.78, mouth: 'sad', smile: -0.5, tears: 1, lookY: 6 },
