@@ -89,9 +89,9 @@ export function bureauFamilles() {
     light: (sc, rr) => interiorLight(sc, rr, 'jour', { center: V(0, U, 0), size: 6 * U, sunDir: V(0.4, 0.8, 0.6) }),
     cams: camsOf({
       large: [[1.6, 2.6, 4.6], [0, 1.1, -2.6], 60],
-      guichet: [[0.4, 1.35, -0.6], [0, 1.4, -3.0], 44],      // face à la dame, par-dessus le comptoir
-      contrechamp: [[-0.2, 1.75, -3.5], [0.1, 0.9, -0.6], 46], // depuis la dame vers Noé et ses parents
-      file: [[3.6, 1.2, 3.0], [0.5, 0.8, -0.5], 50],
+      guichet: [[1.0, 1.55, -1.9], [0, 1.4, -3.25], 42],      // face à la dame, à côté de Noé
+      contrechamp: [[-1.0, 2.0, -3.5], [0.15, 1.1, -1.4], 48], // depuis la dame vers Noé et ses parents
+      file: [[-3.0, 1.4, 2.8], [-0.2, 0.9, -1.4], 48],
     }),
     spots: spotsOf({ dame: [0, 0, -3.25], noe: [0.15, 0, -1.6], parentA: [-0.9, 0, -1.25], parentB: [1.15, 0, -1.25], file: [-2.6, 0, 0.2], chaises: [2.2, 0.45, 0.6] }),
     parts: { tampon },
@@ -158,9 +158,9 @@ export function maisonExterieur({ mode = 'jour' } = {}) {
       if (nuit) { sc.background = skyTexture('#05070f', '#141c33', '#24304e'); L.sun.intensity = 0.25; L.sun.color.set('#7f96d0'); L.hemi.intensity = 0.35; L.hemi.color.set('#4a5a8a'); sc.fog = new THREE.Fog('#141c33', 20 * U, 60 * U); }
     },
     cams: camsOf({
-      large: [[3.5, 2.6, 13.0], [0.8, 2.4, -2.0], 50],
+      large: [[3.5, 3.4, 13.0], [0.5, 1.8, 0], 50],
       allee: [[0.4, 1.0, 8.0], [-0.6, 1.1, 1.5], 46],
-      contreplongee: [[-0.4, 0.4, 3.6], [-0.6, 3.6, -1.0], 60],
+      contreplongee: [[0.5, 0.35, 5.6], [-0.6, 2.8, -1.0], 62],
       garage: [[4.6, 1.2, 4.2], [6.2, 0.9, 0.2], 50],
     }),
     spots: spotsOf({ porte: [-1.2, 0, 1.0], allee: [0, 0, 4.0], allee_loin: [0, 0, 6.0], garage: [6.2, 0, 1.4] }),
@@ -221,9 +221,9 @@ export function maisonCuisine({ mode = 'jour' } = {}) {
     light: (sc, rr) => { interiorLight(sc, rr, nuit ? 'nuit' : 'jour', { center: V(0, U, 0), size: 4 * U, sunDir: V(-1, 0.7, 0.2) }); if (!nuit) sc.background = new THREE.Color('#dfeaf2'); },
     cams: camsOf({
       large: [[1.8, 1.9, 4.6], [-0.5, 0.95, -1.0], 54],
-      ilot: [[-0.3, 1.45, 2.4], [-0.3, 1.0, -0.2], 44],          // Noé au tabouret, parents derrière l'îlot
-      parents: [[-0.2, 1.25, 1.3], [-0.4, 1.35, -1.2], 40],
-      assiettes: [[0.6, 1.65, 1.1], [0.4, 0.95, 0.0], 30],        // insert sur l'îlot
+      ilot: [[1.2, 1.75, 2.6], [-0.6, 1.15, -0.9], 44],          // par-dessus l'épaule de Noé, parents derrière l'îlot
+      parents: [[1.7, 1.4, 1.0], [-0.3, 1.35, -1.0], 40],
+      assiettes: [[0.9, 1.8, 1.4], [0.4, 0.95, 0.0], 32],        // insert sur l'îlot
     }),
     spots: spotsOf({ tabouret: [-0.3, 0.75, 0.95], tabouret_g: [-1.05, 0.75, 0.95], mere: [-0.8, 0, -0.95], pere: [0.4, 0, -0.95], frigo: [2.2, 0, -1.3] }),
     parts,
@@ -281,9 +281,9 @@ export function maisonSejour({ mode = 'jour' } = {}) {
     group: g,
     light: (sc, rr) => interiorLight(sc, rr, nuit ? 'nuit' : 'jour', { center: V(0, U, 0), size: 4 * U, sunDir: V(1, 0.7, 0.2) }),
     cams: camsOf({
-      large: [[1.8, 1.8, 4.4], [-0.2, 1.0, -1.6], 56],
-      dos: [[0.3, 1.5, 2.8], [0, 1.2, -2.4], 50],           // dans le dos du canapé, vers l'écran
-      visages: [[-0.4, 1.2, -1.4], [0, 1.0, 0.9], 46],      // depuis l'écran vers les joueurs
+      large: [[2.4, 2.3, 4.2], [0, 0.9, -0.6], 56],
+      dos: [[0.9, 1.9, 2.8], [0, 1.3, -2.4], 50],           // dans le dos du canapé, vers l'écran
+      visages: [[0, 1.3, -2.0], [0, 1.0, 0.8], 58],         // depuis l'écran vers les joueurs
     }),
     spots: spotsOf({ canape_g: [-0.75, 0.47, 0.75], canape_c: [0, 0.47, 0.75], canape_d: [0.75, 0.47, 0.75], debout: [1.6, 0, -0.6] }),
     parts,
@@ -301,10 +301,9 @@ export function chambreNoe({ mode = 'jour' } = {}) {
   bed.add(mesh(rbox(1.1 * U, 0.16 * U, 1.9 * U, 0.06 * U), std('#ffffff', { roughness: 0.95 }), { pos: [0, 0.42 * U, 0] }));
   bed.add(mesh(rbox(1.16 * U, 0.12 * U, 1.3 * U, 0.06 * U), fabricM('#f4c842'), { pos: [0, 0.54 * U, 0.3 * U] })); // couette jaune
   bed.add(mesh(rbox(0.62 * U, 0.16 * U, 0.36 * U, 0.08 * U), fabricM('#ffffff'), { pos: [0, 0.58 * U, -0.7 * U], rot: [-0.2, 0, 0] }));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) bed.add(mesh(rbox(0.07 * U, 1.7 * U, 0.07 * U, 0.02 * U), bw, { pos: [sx * 0.6 * U, 0.85 * U, sz * 1.0 * U] }));
-  for (const sz of [-1, 1]) { bed.add(mesh(rbox(0.07 * U, 0.07 * U, 0.95 * U, 0.02 * U), bw, { pos: [0, 2.1 * U, sz * 0.5 * U], rot: [sz * 0.95, 0, 0] })); }
-  for (const sx of [-1, 1]) bed.add(mesh(rbox(0.07 * U, 0.07 * U, 2.0 * U, 0.02 * U), bw, { pos: [sx * 0.6 * U, 1.7 * U, 0] }));
-  bed.add(mesh(rbox(0.07 * U, 0.07 * U, 2.0 * U, 0.02 * U), bw, { pos: [0, 2.42 * U, 0] }));
+  // cabane : deux pignons en A et un faîtage
+  for (const sz of [-1, 1]) for (const sx of [-1, 1]) bed.add(mesh(rbox(0.07 * U, 1.75 * U, 0.07 * U, 0.02 * U), bw, { pos: [sx * 0.32 * U, 1.05 * U, sz * 0.98 * U], rot: [0, 0, -sx * 0.36] }));
+  bed.add(mesh(rbox(0.07 * U, 0.07 * U, 2.05 * U, 0.02 * U), bw, { pos: [0, 1.88 * U, 0] }));
   // table de nuit + veilleuse lune + verre d'eau
   const ns = new THREE.Group(); ns.position.set(-0.8 * U + 0.95 * U, 0, -D / 2 + 0.4 * U); g.add(ns);
   ns.add(mesh(rbox(0.5 * U, 0.5 * U, 0.4 * U, 0.04 * U), bw, { pos: [0, 0.25 * U, 0] }));
@@ -334,8 +333,8 @@ export function chambreNoe({ mode = 'jour' } = {}) {
     light: (sc, rr) => interiorLight(sc, rr, nuit ? 'nuit' : 'jour', { center: V(0, U, 0), size: 3 * U, sunDir: V(0.3, 0.6, -1) }),
     cams: camsOf({
       large: [[1.2, 1.8, 3.6], [-0.6, 0.8, -1.0], 56],
-      lit: [[0.5, 1.3, 0.8], [-0.8, 0.7, -1.2], 46],
-      porte: [[-1.0, 1.2, -0.6], [0.8, 1.0, 2.2], 52],
+      lit: [[0.9, 1.4, 1.2], [-0.6, 0.8, -1.0], 48],
+      fenetre: [[-0.6, 1.3, 0.8], [1.0, 1.4, -2.1], 50],
     }),
     spots: spotsOf({ lit: [-0.8, 0.5, -1.0], lit_bord: [-0.15, 0.4, -0.7], milieu: [0.4, 0, 0.6], porte: [0.9, 0, 1.9] }),
     parts,
@@ -355,7 +354,7 @@ export function chambreParents({ mode = 'nuit' } = {}) {
   for (const sx of [-1, 1]) {
     const ns = new THREE.Group(); ns.position.set(sx * 1.45 * U, 0, -D / 2 + 0.35 * U); g.add(ns);
     ns.add(mesh(rbox(0.55 * U, 0.5 * U, 0.42 * U, 0.03 * U), std('#f2ede4', { roughness: 0.5 }), { pos: [0, 0.25 * U, 0] }));
-    const lp = lamp({ h: 0.4 * U, on: !nuit, power: 8 }); lp.position.y = 0.5 * U; ns.add(lp);
+    if (sx < 0) { const lp = lamp({ h: 0.4 * U, on: !nuit, power: 8 }); lp.position.y = 0.5 * U; ns.add(lp); }
     if (sx > 0) { // la fiche, posée sur la table de nuit (révélation)
       const f = new THREE.Group(); f.name = 'fiche'; f.position.set(-0.05 * U, 0.505 * U, 0.05 * U); ns.add(f);
     }
@@ -372,12 +371,12 @@ export function chambreParents({ mode = 'nuit' } = {}) {
     group: g,
     light: (sc, rr) => interiorLight(sc, rr, nuit ? 'nuit' : 'jour', { center: V(0, U, 0), size: 3.5 * U, sunDir: V(-1, 0.6, 0.2) }),
     cams: camsOf({
-      porte: [[0.5, 1.35, 2.6], [0, 0.95, -1.0], 48],        // depuis la porte : le couple assis dans le noir
-      couple: [[0, 1.15, 0.6], [0, 1.05, -1.2], 42],
-      lit_bord: [[1.0, 0.95, 0.2], [-0.2, 1.0, -1.0], 40],
-      table_nuit: [[1.2, 1.1, -0.9], [1.45, 0.55, -1.95], 34], // insert : la fiche
+      porte: [[-0.3, 1.6, 3.6], [0, 1.0, -1.0], 44],        // depuis la porte, par-dessus l'épaule de Noé : le couple assis dans le noir
+      couple: [[0, 1.35, 1.6], [0, 1.15, -1.0], 42],
+      lit_bord: [[1.5, 1.1, 0.9], [-0.2, 1.1, -1.0], 40],
+      table_nuit: [[1.0, 1.25, -0.8], [1.45, 0.55, -1.95], 34], // insert : la fiche
     }),
-    spots: spotsOf({ mere: [-0.45, 0.5, -0.95], pere: [0.45, 0.5, -0.95], bord: [0.75, 0.5, -0.2], porte: [0.4, 0, 1.8] }),
+    spots: spotsOf({ mere: [-0.45, 0.5, -0.95], pere: [0.45, 0.5, -0.95], bord: [0.75, 0.5, -0.2], porte: [0.7, 0, 1.9] }),
     parts,
   };
 }
