@@ -89,7 +89,7 @@ export function bureauFamilles() {
     light: (sc, rr) => interiorLight(sc, rr, 'jour', { center: V(0, U, 0), size: 6 * U, sunDir: V(0.4, 0.8, 0.6) }),
     cams: camsOf({
       large: [[1.6, 2.6, 4.6], [0, 1.1, -2.6], 60],
-      guichet: [[1.0, 1.55, -1.9], [0, 1.4, -3.25], 42],      // face à la dame, à côté de Noé
+      guichet: [[-0.75, 1.55, -1.9], [0, 1.4, -3.25], 42],      // face à la dame, à côté de Noé
       contrechamp: [[-1.0, 2.0, -3.5], [0.15, 1.1, -1.4], 48], // depuis la dame vers Noé et ses parents
       file: [[-3.0, 1.4, 2.8], [-0.2, 0.9, -1.4], 48],
     }),
@@ -302,7 +302,7 @@ export function chambreNoe({ mode = 'jour' } = {}) {
   bed.add(mesh(rbox(1.16 * U, 0.12 * U, 1.3 * U, 0.06 * U), fabricM('#f4c842'), { pos: [0, 0.54 * U, 0.3 * U] })); // couette jaune
   bed.add(mesh(rbox(0.62 * U, 0.16 * U, 0.36 * U, 0.08 * U), fabricM('#ffffff'), { pos: [0, 0.58 * U, -0.7 * U], rot: [-0.2, 0, 0] }));
   // cabane : deux pignons en A et un faîtage
-  for (const sz of [-1, 1]) for (const sx of [-1, 1]) bed.add(mesh(rbox(0.07 * U, 1.75 * U, 0.07 * U, 0.02 * U), bw, { pos: [sx * 0.32 * U, 1.05 * U, sz * 0.98 * U], rot: [0, 0, -sx * 0.36] }));
+  for (const sz of [-1, 1]) for (const sx of [-1, 1]) bed.add(mesh(rbox(0.07 * U, 1.75 * U, 0.07 * U, 0.02 * U), bw, { pos: [sx * 0.32 * U, 1.05 * U, sz * 0.98 * U], rot: [0, 0, sx * 0.36] }));
   bed.add(mesh(rbox(0.07 * U, 0.07 * U, 2.05 * U, 0.02 * U), bw, { pos: [0, 1.88 * U, 0] }));
   // table de nuit + veilleuse lune + verre d'eau
   const ns = new THREE.Group(); ns.position.set(-0.8 * U + 0.95 * U, 0, -D / 2 + 0.4 * U); g.add(ns);
@@ -374,7 +374,7 @@ export function chambreParents({ mode = 'nuit' } = {}) {
       porte: [[-0.3, 1.6, 3.6], [0, 1.0, -1.0], 44],        // depuis la porte, par-dessus l'épaule de Noé : le couple assis dans le noir
       couple: [[0, 1.35, 1.6], [0, 1.15, -1.0], 42],
       lit_bord: [[1.5, 1.1, 0.9], [-0.2, 1.1, -1.0], 40],
-      table_nuit: [[1.0, 1.25, -0.8], [1.45, 0.55, -1.95], 34], // insert : la fiche
+      table_nuit: [[1.2, 1.35, -1.1], [1.45, 0.5, -1.95], 40], // insert : la fiche
     }),
     spots: spotsOf({ mere: [-0.45, 0.5, -0.95], pere: [0.45, 0.5, -0.95], bord: [0.75, 0.5, -0.2], porte: [0.7, 0, 1.9] }),
     parts,
