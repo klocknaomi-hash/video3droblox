@@ -10,17 +10,17 @@ import { hairCap } from './body.js';
 import { hairShell, topBlock, waist, relaxedArms, MAT as M } from './characters.js';
 
 // Pyjama bleu nuit à petites étoiles jaunes.
-function starsTex(base = '#1d2a52', star = '#f2c94c', { size = 256, n = 26, seed = 7 } = {}) {
+function starsTex(base = '#1d2a52', star = '#f2c94c', { size = 256, n = 9, seed = 7 } = {}) {
   const c = canvas(size); const g = c.getContext('2d'); const r = rng(seed);
   g.fillStyle = base; g.fillRect(0, 0, size, size);
   g.fillStyle = star;
   for (let i = 0; i < n; i++) {
-    const x = r() * size, y = r() * size, s = 5 + r() * 5;
+    const x = r() * size, y = r() * size, s = 11 + r() * 6;
     g.beginPath();
     for (let k = 0; k < 10; k++) { const a = (k * Math.PI) / 5 - Math.PI / 2, rr = k % 2 ? s * 0.45 : s; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
     g.closePath(); g.fill();
   }
-  return { map: tex(c, { repeat: [2, 2] }) };
+  return { map: tex(c, { repeat: [1.5, 1.5] }) };
 }
 
 // Petit voyant bleu (éteint par défaut) : rig.userData.led.set(k) avec k entre 0 et 1.
@@ -75,12 +75,12 @@ export function noe({ tenue = 'sweat', sac = false } = {}) {
   }
   // boucles châtain clair, en désordre
   const hc = '#6a3d1c', sheen = '#d79a5a';
-  rig.head.add(hairCap(d, std('#5a3216', { roughness: 0.85 }), { front: 0.55, side: 0.0, back: -0.75, scale: 1.02 }));
+  rig.head.add(hairCap(d, std('#6a3d1c', { roughness: 0.75, sheen: 0.4, sheenColor: new THREE.Color('#d79a5a') }), { front: 0.55, side: 0.2, back: -0.6, scale: 1.02 }));
   const c0 = new THREE.Vector3(0, d.headH * 0.3, -0.06);
-  const keep = (v) => v.y > -0.05 + (v.z > 0.35 ? 0.28 : 0) || (v.z < -0.2 && v.y > -0.55);
-  rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 20), std('#5a3216', { roughness: 0.8 }), { pos: [c0.x, c0.y, c0.z], scale: [d.headW * 0.52, d.headH * 0.32, d.headD * 0.54] }));
-  rig.head.add(curlVolume(onEllipsoid(c0, new THREE.Vector3(d.headW * 0.56, d.headH * 0.4, d.headD * 0.58), keep, 0.2), { count: 700, size: 0.2, tube: 0.45, turns: 1.6, height: 0.6, color: hc, sheen, sheenK: 0.35, seed: 41, variety: 0.45 }));
-  rig.head.add(curlVolume(onEllipsoid(c0, new THREE.Vector3(d.headW * 0.53, d.headH * 0.37, d.headD * 0.55), keep, 0.2), { count: 900, size: 0.13, tube: 0.4, turns: 1.8, height: 0.7, color: '#4e2c12', sheen, sheenK: 0.25, seed: 42 }));
+  const keep = (v) => v.y > 0.05 + (v.z > 0.35 ? 0.25 : 0) || (v.z < -0.2 && v.y > -0.45);
+  rig.head.add(mesh(new THREE.SphereGeometry(1, 32, 20), std('#6a3d1c', { roughness: 0.75 }), { pos: [c0.x, c0.y, c0.z], scale: [d.headW * 0.52, d.headH * 0.32, d.headD * 0.54] }));
+  rig.head.add(curlVolume(onEllipsoid(c0, new THREE.Vector3(d.headW * 0.56, d.headH * 0.4, d.headD * 0.58), keep, 0.2), { count: 900, size: 0.16, tube: 0.36, turns: 1.8, height: 0.55, color: hc, sheen, sheenK: 0.35, seed: 41, variety: 0.35 }));
+  rig.head.add(curlVolume(onEllipsoid(c0, new THREE.Vector3(d.headW * 0.53, d.headH * 0.37, d.headD * 0.55), keep, 0.2), { count: 1200, size: 0.11, tube: 0.34, turns: 2, height: 0.6, color: '#5a3216', sheen, sheenK: 0.25, seed: 42 }));
   const hm = std(hc, { roughness: 0.7, sheen: 0.4, sheenColor: new THREE.Color(sheen) });
   [[-0.45, 0.22, 0.42], [-0.1, 0.26, 0.36], [0.3, 0.18, 0.46]].forEach(([x, sw, tipY]) => rig.head.add(lock([[x - 0.05, 0.84, 0.3], [x + sw * 0.3, 0.72, 0.68], [x + sw * 0.7, 0.56, 0.8], [x + sw, tipY, 0.8]], 0.17, hm, { flat: 0.4, tip: 0.45 })));
   relaxedArms(rig);
