@@ -196,7 +196,7 @@ function buildChambre(ctx) {
   ctx.noe = place(P('noe', { tenue: 'pyjama' }), V(0.75 * U, 0, 1.5 * U), Math.PI + 0.55);
   return [ctx.m, ctx.p, ctx.noe];
 }
-const NOE_PRES = V(0.25 * U, 0, 0.35 * U), NOE_CALIN = V(-0.45 * U, 0, -0.24 * U);
+const NOE_PRES = V(0.25 * U, 0, 0.35 * U), NOE_CALIN = V(-0.45 * U, 0, -0.1 * U);
 function animChambre(t, ctx, set, { couloir = 0, flash = 0, regard = 0, talk = false, noeExpr = 'inquiet', tears = 0, calin = 0, led = 0, eyesOpen = 0, pres = 0, sink = 0 } = {}) {
   set.parts.couloir.intensity = 60 * couloir; set.parts.eclair?.set(Math.min(1, flash));
   // les parents : immobiles, yeux grands ouverts ; ils tournent la tête ensemble (regard 0 = vers la fenêtre, 1 = vers Noé)
@@ -210,7 +210,7 @@ function animChambre(t, ctx, set, { couloir = 0, flash = 0, regard = 0, talk = f
     const k = calin;
     // Noé s'avance entre ses genoux ; elle l'enlace ; il pose la joue contre sa poitrine (visage tourné vers +x)
     ctx.noe.root.position.copy(vlerp(NOE_PRES, NOE_CALIN, k)); ctx.noe.root.rotation.set(0, lerp(Math.PI + 0.55, Math.PI, k), 0);
-    ctx.noe.torso.rotation.x = 0.25 * k; ctx.noe.root.position.y -= sink * U;
+    ctx.noe.torso.rotation.x = 0.25 * k; ctx.noe.root.position.y -= Math.max(sink, 0.3 * k) * U;
     ctx.noe.pose({ armL: [-0.2 - 1.1 * k, 0, 0.55 * k], armR: [-0.2 - 1.1 * k, 0, -0.55 * k], legL: [0, 0, 0], legR: [0, 0, 0], head: [0.05 * k, -1.25 * k, 0.12 * k] });
     ctx.m.torso.rotation.x = 0.12 * k;
     ctx.m.pose({ armL: [-0.75 - 0.2 * k, 0, 0.12 + 0.5 * k], armR: [-0.75 - 0.2 * k, 0, -0.12 - 0.5 * k], head: [0.08 * k, 0, 0] });
@@ -781,7 +781,7 @@ export const SHOTS = [
   // 53 — « Juste un petit bourdonnement. » : son visage qui comprend
   ...[[296, 310, 0], [310, 314, 1]].map(([a, b, k2]) => ({ a, b, set: 'C2p', build: buildChambre, update(t, { cam, u, ctx, set }) {
       animChambre(t, ctx, set, { couloir: 1, regard: 1, calin: 1, noeExpr: k2 || t > w(305) ? 'inquiet' : 'triste', eyesOpen: 1 });
-      const N = headOf(ctx.noe); camMove(cam, u, { pos: N.clone().add(V(1.6 * U, 0.15 * U, 0.45 * U)), target: N, fov: 38 }, { pos: N.clone().add(V(1.4 * U, 0.13 * U, 0.4 * U)), target: N, fov: 38 }, { t, shake: 0.004 });
+      const N = headOf(ctx.noe); camMove(cam, u, { pos: N.clone().add(V(1.3 * U, 0.42 * U, 1.0 * U)), target: N, fov: 38 }, { pos: N.clone().add(V(1.15 * U, 0.38 * U, 0.88 * U)), target: N, fov: 38 }, { t, shake: 0.004 });
   } })),
   // 54 — « Sous ses cheveux, une petite lumière bleue clignotait. » : le voyant bleu sous la mèche
   { a: 314, b: 322, set: 'C2p', build: buildChambre, update(t, { cam, u, ctx, set }) {
@@ -804,7 +804,7 @@ export const SHOTS = [
   // 56 — « Je n'avais jamais coché « m'aimer ». Parce que je croyais que ça venait avec. » : une larme, il ne bouge pas
   { a: 336, b: 349, set: 'C2p', build: buildChambre, update(t, { cam, u, ctx, set }) {
       animChambre(t, ctx, set, { couloir: 1, regard: 1, calin: 1, noeExpr: 'triste', tears: clamp((t - w(338)) / 2), eyesOpen: 1, led: Math.sin(t * 7) > -0.3 ? 1 : 0.15 });
-      const N = headOf(ctx.noe); camMove(cam, u, { pos: N.clone().add(V(1.75 * U, 0.2 * U, 0.55 * U)), target: N, fov: 40 }, { pos: N.clone().add(V(1.5 * U, 0.17 * U, 0.48 * U)), target: N, fov: 40 }, { t, shake: 0.004 });
+      const N = headOf(ctx.noe); camMove(cam, u, { pos: N.clone().add(V(1.45 * U, 0.45 * U, 1.1 * U)), target: N, fov: 40 }, { pos: N.clone().add(V(1.25 * U, 0.4 * U, 0.95 * U)), target: N, fov: 40 }, { t, shake: 0.004 });
   } },
   // 57 — « Et j'ai pensé à papa, endormi sur le canapé… avec mon dessin dans les mains. » : le souvenir, lumière chaude
   { a: 349, b: 364, set: 'A2s', build(ctx, scene) {

@@ -25,12 +25,12 @@ function starsTex(base = '#1d2a52', star = '#f2c94c', { size = 256, n = 9, seed 
 
 // Petit voyant bleu (éteint par défaut) : rig.led.set(k) avec k entre 0 et 1.
 function addLed(rig, pos) {
-  const mat = new THREE.MeshStandardMaterial({ color: '#0a1a33', emissive: '#3fb6ff', emissiveIntensity: 0, roughness: 0.3 });
+  const mat = new THREE.MeshStandardMaterial({ color: '#0a1a33', emissive: '#1e8fff', emissiveIntensity: 0, roughness: 0.3 });
   const led = mesh(new THREE.SphereGeometry(0.045, 16, 12), mat, { pos, shadow: false });
-  const glow = new THREE.PointLight('#3fb6ff', 0, 0.9, 2);
+  const glow = new THREE.PointLight('#3fb6ff', 0, 0.45, 2);
   glow.position.set(...pos);
   rig.head.add(led, glow);
-  rig.led = { set: (k) => { mat.emissiveIntensity = 3.5 * k; glow.intensity = 0.6 * k; led.visible = k > 0.001; } };
+  rig.led = { set: (k) => { mat.emissiveIntensity = 1.8 * k; glow.intensity = 0.12 * k; led.visible = k > 0.001; } };
   rig.led.set(0);
 }
 
