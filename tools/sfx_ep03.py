@@ -4,6 +4,12 @@
 #   friture  : crêpe qui grésille dans la poêle
 #   porte    : porte qui se referme (loquet + choc)
 #   swipe    : glissement de doigt sur l'écran de la borne
+#   sonnerie : réveil électronique (bips rapides)
+#   tonnerre : grondement d'orage (bruit grave qui roule)
+#   bourdon  : bourdonnement électrique, très bas (la poitrine de la mère)
+#   crayon   : coche au crayon sur le papier
+#   chute    : chute à vélo (choc + cliquetis métallique)
+#   aboi     : aboiement court (chien du voisin)
 import numpy as np, wave, pathlib
 from scipy.signal import butter, sosfilt
 SR = 48000
@@ -47,4 +53,24 @@ save('porte', x)
 t = t_(0.3)
 x = bp(rng.standard_normal(len(t)), 900, 5000) * np.sin(np.pi * t / 0.3) ** 2
 save('swipe', x * 0.5)
+
+t = t_(1.6); g = ((t * 8) % 1 < 0.5) & ((t % 0.5) < 0.38)
+save('sonnerie', np.sin(2 * np.pi * 2400 * t) * g * 0.6 + np.sin(2 * np.pi * 4800 * t) * g * 0.15)
+
+t = t_(4.0); n = lp(rng.standard_normal(len(t)), 160) + 0.4 * lp(rng.standard_normal(len(t)), 600)
+env = np.minimum(1, t / 0.08) * np.exp(-t * 0.9) * (1 + 0.5 * np.sin(2 * np.pi * 0.9 * t) * np.exp(-t))
+save('tonnerre', n * env)
+
+t = t_(3.0); h = sum(np.sin(2 * np.pi * f * t) / (k + 1) for k, f in enumerate([100, 200, 300, 400]))
+save('bourdon', h * np.minimum(1, t / 0.4) * np.minimum(1, (3.0 - t) / 0.5) * (1 + 0.15 * np.sin(2 * np.pi * 7 * t)))
+
+t = t_(0.25); save('crayon', bp(rng.standard_normal(len(t)), 2500, 7000) * np.sin(np.pi * t / 0.25) ** 0.7 * (1 + 0.6 * np.sin(2 * np.pi * 40 * t)))
+
+t = t_(0.9); x = np.sin(2 * np.pi * (90 * np.exp(-t * 6) + 50) * t) * np.exp(-t * 9)
+for d in (0.05, 0.11, 0.2, 0.34):
+    k = t >= d; tt = t[k] - d; x[k] += 0.35 * np.sin(2 * np.pi * 3100 * tt) * np.exp(-tt * 40) + 0.25 * np.sin(2 * np.pi * 4700 * tt) * np.exp(-tt * 55)
+save('chute', x + lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 18) * 0.6)
+
+t = t_(0.28); f0 = 520 * (1 - 0.35 * t / 0.28)
+save('aboi', bp(np.sign(np.sin(2 * np.pi * np.cumsum(f0) / SR)) + 0.4 * rng.standard_normal(len(t)), 300, 2600) * np.sin(np.pi * t / 0.28) ** 0.6)
 print('bruitages écrits')

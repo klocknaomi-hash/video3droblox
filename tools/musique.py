@@ -24,7 +24,7 @@ HUMEURS = {
 }
 def lowpass(x, fc): return sosfilt(butter(2, fc / (SR / 2), output='sos'), x)
 def env_ar(n, a, r):
-    e = np.ones(n); ka = int(a * SR); kr = int(r * SR)
+    e = np.ones(n); ka = min(int(a * SR), n // 2); kr = min(int(r * SR), n // 2)
     e[:ka] = np.linspace(0, 1, ka); e[-kr:] *= np.linspace(1, 0, kr); return e
 def add(sig, t0, pan=0.0, g=1.0):
     i = int(t0 * SR); j = min(N, i + len(sig)); s = sig[:j - i] * g

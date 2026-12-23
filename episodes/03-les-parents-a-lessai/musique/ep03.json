@@ -1,0 +1,7 @@
+{"duree": 133.0, "tempo": 66, "reverbe": 4.5, "mix_reverbe": 0.55, "sourdine": 3800,
+ "sections": [
+  {"de": 0, "a": 68.2, "humeur": "reve"},
+  {"de": 68.2, "a": 97.4, "humeur": "reve_froid"},
+  {"de": 97.4, "a": 122.0, "humeur": "reve_froid"},
+  {"de": 122.0, "a": 133.0, "humeur": "reve"}
+ ]}

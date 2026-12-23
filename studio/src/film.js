@@ -7,7 +7,8 @@ import { SHOTS as S1 } from './episodes/ep01.js';
 import { SHOTS as S2 } from './episodes/ep02.js';
 import { SHOTS as S3 } from './episodes/ep03.js';
 import { DECORS_EP03 } from './lib/sets_ep03.js';
-const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03 };
+import { DECORS_EP03B } from './lib/sets_ep03b.js';
+const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03, ...DECORS_EP03B };
 
 const q = new URLSearchParams(location.search);
 const SHOTS = { '02': S2, '03': S3 }[q.get('ep')] || S1;

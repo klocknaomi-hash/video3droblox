@@ -163,3 +163,157 @@ export function borneTexture() {
   const t = texOf(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(0.5, 1);
   return t;
 }
+
+// ------------------------------------------------------------------ accessoires de la suite de l'épisode
+// Réveil carré « 6:00 » (chiffres lumineux), qui tremble quand il sonne : setRing(t).
+export function reveil() {
+  const g = new THREE.Group(); g.name = 'reveil';
+  const body = new THREE.Group(); g.add(body);
+  body.add(mesh(rbox(0.9, 0.6, 0.4, 0.12), std('#f2f0ea', { roughness: 0.4 }), { pos: [0, 0.32, 0] }));
+  const c = cv(256, 128), x = c.getContext('2d'); x.fillStyle = '#101418'; x.fillRect(0, 0, 256, 128);
+  x.fillStyle = '#ff5a4a'; x.font = 'bold 96px Montserrat, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('6:00', 128, 68);
+  body.add(mesh(new THREE.PlaneGeometry(0.72, 0.36), new THREE.MeshBasicMaterial({ map: texOf(c), toneMapped: false }), { pos: [0, 0.34, 0.205], shadow: false }));
+  for (const sx of [-1, 1]) body.add(mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.06, 20), SILVER(), { pos: [sx * 0.28, 0.68, 0], rot: [Math.PI / 2, 0, 0] }));
+  g.userData.setRing = (t) => { body.rotation.z = Math.sin(t * 70) * 0.06; body.position.x = Math.sin(t * 53) * 0.02; };
+  return g;
+}
+// Verre de smoothie vert (paille rayée).
+export function smoothie() {
+  const g = new THREE.Group(); g.name = 'smoothie';
+  g.add(mesh(new THREE.CylinderGeometry(0.2, 0.16, 0.6, 24, 1, true), new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.3, roughness: 0.05, side: THREE.DoubleSide }), { pos: [0, 0.3, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.185, 0.15, 0.52, 24), std('#6a9a2a', { roughness: 0.7 }), { pos: [0, 0.27, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.6, 8), std('#ffffff'), { pos: [0.06, 0.62, 0], rot: [0, 0, -0.25] }));
+  return g;
+}
+// Saladier géant + céréales arc-en-ciel (anneaux colorés) ; boîte qui verse : pour(k) fait tomber des anneaux.
+export function cereales() {
+  const g = new THREE.Group(); g.name = 'cereales';
+  g.add(mesh(new THREE.SphereGeometry(0.75, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), std('#e8f0ff', { roughness: 0.2, side: THREE.DoubleSide }), { pos: [0, 0.75, 0] }));
+  const cols = ['#e8483c', '#f4c842', '#7ab83a', '#3a8ae8', '#b05ae0', '#ff8a3c'], r = Math.random;
+  const pile = new THREE.Group(); pile.position.y = 0.35; g.add(pile);
+  let seed = 3; const rr = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 70; i++) { const a = rr() * 6.28, d = rr() * 0.55; pile.add(mesh(new THREE.TorusGeometry(0.05, 0.022, 6, 12), std(cols[i % 6], { roughness: 0.6 }), { pos: [Math.cos(a) * d, rr() * 0.15, Math.sin(a) * d], rot: [rr() * 3, rr() * 3, 0], shadow: false })); }
+  const falling = []; for (let i = 0; i < 14; i++) { const m = mesh(new THREE.TorusGeometry(0.05, 0.022, 6, 12), std(cols[i % 6], { roughness: 0.6 }), { shadow: false }); g.add(m); falling.push(m); }
+  const box = new THREE.Group(); box.position.set(0.35, 1.6, 0); g.add(box);
+  box.add(mesh(rbox(0.5, 0.75, 0.2, 0.03), std('#ff5aa8', { roughness: 0.5 }), { pos: [0, 0, 0] }));
+  box.add(mesh(new THREE.CircleGeometry(0.15, 20), std('#ffe24a'), { pos: [0, 0.05, 0.105], shadow: false }));
+  g.userData.pour = (k, t) => { box.rotation.z = 1.9 * Math.min(1, k * 3); pile.scale.setScalar(0.6 + 0.4 * k); falling.forEach((m, i) => { const p = (t * 1.6 + i / falling.length) % 1; m.visible = k > 0.15 && k < 0.98; m.position.set(0.05 + Math.sin(i) * 0.06, 1.35 - p * 0.9, Math.cos(i * 2) * 0.06); m.rotation.set(t * 5 + i, i, 0); }); };
+  g.userData.pour(0, 0);
+  return g;
+}
+// Bougie (flamme vacillante + lumière chaude).
+export function bougie() {
+  const g = new THREE.Group(); g.name = 'bougie';
+  g.add(mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.4, 16), std('#fff4dc', { roughness: 0.6 }), { pos: [0, 0.2, 0] }));
+  const f = mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffd27a', toneMapped: false }), { pos: [0, 0.48, 0], shadow: false }); f.scale.set(1, 1.8, 1); g.add(f);
+  const L = new THREE.PointLight('#ffb766', 2.5, 6, 1.6); L.position.set(0, 0.7, 0); g.add(L);
+  g.userData.flick = (t) => { f.scale.set(1 + Math.sin(t * 23) * 0.12, 1.8 + Math.sin(t * 17) * 0.3, 1); L.intensity = 2.5 + Math.sin(t * 13) * 0.4; };
+  return g;
+}
+// Ukulélé.
+export function ukulele() {
+  const g = new THREE.Group(); g.name = 'ukulele'; const w = std('#c8864a', { roughness: 0.4, clearcoat: 0.6 });
+  g.add(mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 24), w, { pos: [0, 0, 0], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1.25] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 24), w, { pos: [0, 0.3, 0], rot: [Math.PI / 2, 0, 0] }));
+  g.add(mesh(new THREE.CircleGeometry(0.07, 16), std('#2a1a10'), { pos: [0, 0.18, 0.062], shadow: false }));
+  g.add(mesh(rbox(0.08, 0.7, 0.05, 0.02), std('#5a3a20'), { pos: [0, 0.75, 0.03] }));
+  g.add(mesh(rbox(0.14, 0.18, 0.05, 0.02), std('#5a3a20'), { pos: [0, 1.15, 0.03] }));
+  return g;
+}
+// Rouleau de peinture (manche + manchon coloré).
+export function rouleau(col = '#e8483c') {
+  const g = new THREE.Group(); g.name = 'rouleau';
+  g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 8), std('#2a2a2c'), { pos: [0, -0.3, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.42, 16), std(col, { roughness: 0.9 }), { pos: [0, -0.62, 0], rot: [0, 0, Math.PI / 2] }));
+  return g;
+}
+// Toile sur chevalet (motif peint abstrait, sans texte).
+export function toile(seed = 1, w = 1.6, h = 1.2) {
+  const g = new THREE.Group(); g.name = 'toile';
+  const c = cv(256, 192), x = c.getContext('2d'); let s = seed * 97; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  x.fillStyle = ['#fff4e0', '#e0f0ff', '#ffe6f0'][seed % 3]; x.fillRect(0, 0, 256, 192);
+  for (let i = 0; i < 9; i++) { x.fillStyle = ['#e8483c', '#f4c842', '#3a8ae8', '#7ab83a', '#b05ae0', '#ff8a3c'][Math.floor(r() * 6)]; x.globalAlpha = 0.8; x.beginPath(); x.ellipse(r() * 256, r() * 192, 20 + r() * 60, 10 + r() * 40, r() * 3, 0, 7); x.fill(); }
+  g.add(mesh(rbox(w, h, 0.06, 0.01), new THREE.MeshStandardMaterial({ map: texOf(c), roughness: 0.9 }), { pos: [0, h / 2 + 1.3, 0] }));
+  const wd = std('#8a5a34', { roughness: 0.6 });
+  for (const sx of [-1, 1]) g.add(mesh(rbox(0.07, 3.0, 0.07, 0.02), wd, { pos: [sx * w * 0.35, 1.5, -0.15], rot: [0.12, 0, -sx * 0.1] }));
+  g.add(mesh(rbox(0.07, 2.8, 0.07, 0.02), wd, { pos: [0, 1.4, -0.55], rot: [-0.3, 0, 0] }));
+  g.add(mesh(rbox(w * 0.9, 0.08, 0.2, 0.02), wd, { pos: [0, 1.27, 0.02] }));
+  return g;
+}
+// Pot de peinture.
+export function potPeinture(col = '#3a8ae8') {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.36, 20), SILVER(), { pos: [0, 0.18, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 20), std(col, { roughness: 0.3 }), { pos: [0, 0.36, 0], shadow: false }));
+  g.add(mesh(rbox(0.1, 0.2, 0.01, 0.01), std(col), { pos: [0.1, 0.28, 0.215], shadow: false }));
+  return g;
+}
+// Pile de crêpes parfaites, identiques, cœur de chocolat dessus.
+export function crepesParfaites() {
+  const g = new THREE.Group(); g.name = 'crepes';
+  g.add(mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.04, 40), std('#ffffff', { roughness: 0.2 }), { pos: [0, 0.02, 0] }));
+  const m = std('#e8b878', { roughness: 0.7 });
+  for (let i = 0; i < 7; i++) g.add(mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.06, 40), m, { pos: [0, 0.07 + i * 0.065, 0] }));
+  const hs = new THREE.Shape(); hs.moveTo(0, -0.12); hs.bezierCurveTo(-0.24, 0.04, -0.1, 0.2, 0, 0.08); hs.bezierCurveTo(0.1, 0.2, 0.24, 0.04, 0, -0.12);
+  g.add(mesh(new THREE.ExtrudeGeometry(hs, { depth: 0.03, bevelEnabled: false }), std('#4a2414', { roughness: 0.3 }), { pos: [0, 0.53, 0], rot: [-Math.PI / 2, 0, 0], shadow: false }));
+  return g;
+}
+// Vélo rouge (cadre, roues, guidon, selle) avec un gros nœud. userData.roll(d) fait tourner les roues ; userData.noeud.
+export function velo() {
+  const g = new THREE.Group(); g.name = 'velo';
+  const red = std('#d8302a', { roughness: 0.3, clearcoat: 0.8 }), blk = std('#1a1a1a', { roughness: 0.6 });
+  const wheels = [];
+  for (const z of [-0.95, 0.95]) {
+    const wg = new THREE.Group(); wg.position.set(0, 0.62, z); g.add(wg); wheels.push(wg);
+    wg.add(mesh(new THREE.TorusGeometry(0.58, 0.07, 10, 32), blk, { rot: [0, Math.PI / 2, 0] }));
+    for (let k = 0; k < 6; k++) wg.add(mesh(rbox(0.02, 1.1, 0.02, 0.005), SILVER(), { rot: [k * Math.PI / 6, 0, 0], shadow: false }));
+  }
+  const bar = (a, b, r = 0.055) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A); const m = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), red); m.position.copy(A).add(B).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(m); };
+  bar([0, 0.62, -0.95], [0, 0.72, 0]); bar([0, 0.72, 0], [0, 1.3, -0.15]); bar([0, 1.3, -0.15], [0, 1.25, 0.75]); bar([0, 0.72, 0], [0, 1.25, 0.75]); bar([0, 1.25, 0.75], [0, 0.62, 0.95]); bar([0, 0.62, -0.95], [0, 1.3, -0.15]);
+  bar([0, 1.25, 0.75], [0, 1.55, 0.7], 0.045);
+  g.add(mesh(rbox(0.9, 0.07, 0.07, 0.03), blk, { pos: [0, 1.58, 0.7] }));
+  g.add(mesh(rbox(0.26, 0.1, 0.45, 0.05), blk, { pos: [0, 1.38, -0.2] }));
+  const noeud = new THREE.Group(); noeud.position.set(0, 1.68, 0.7); g.add(noeud);
+  const rib = std('#ffd84a', { roughness: 0.4 });
+  for (const sx of [-1, 1]) noeud.add(mesh(new THREE.SphereGeometry(0.2, 14, 10), rib, { pos: [sx * 0.2, 0.05, 0], scale: [1.2, 0.7, 0.4] }));
+  noeud.add(mesh(new THREE.SphereGeometry(0.09, 12, 10), rib));
+  g.userData = { roll: (d) => wheels.forEach((w) => { w.rotation.x = d / 0.6; }), noeud };
+  return g;
+}
+// Pansement (bleu ou rouge).
+export function pansement(col = '#3a8ae8') {
+  const g = new THREE.Group();
+  g.add(mesh(rbox(0.5, 0.17, 0.02, 0.06), std(col, { roughness: 0.5 })));
+  g.add(mesh(rbox(0.16, 0.12, 0.025, 0.03), std('#ffffff', { roughness: 0.8 })));
+  return g;
+}
+// Poubelle à roulettes.
+export function poubelle() {
+  const g = new THREE.Group();
+  g.add(mesh(rbox(0.8, 1.3, 0.8, 0.06), std('#3a5a44', { roughness: 0.6 }), { pos: [0, 0.75, 0] }));
+  g.add(mesh(rbox(0.86, 0.08, 0.86, 0.03), std('#2e4a38', { roughness: 0.6 }), { pos: [0, 1.44, 0] }));
+  for (const sx of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 14), std('#1a1a1a'), { pos: [sx * 0.3, 0.12, -0.4], rot: [0, 0, Math.PI / 2] }));
+  return g;
+}
+// Brosse à dents.
+export function brosse(col = '#6cc3b5') {
+  const g = new THREE.Group();
+  g.add(mesh(rbox(0.05, 0.55, 0.05, 0.02), std(col, { roughness: 0.3 }), { pos: [0, 0.27, 0] }));
+  g.add(mesh(rbox(0.06, 0.12, 0.05, 0.01), std('#ffffff'), { pos: [0, 0.6, 0.03] }));
+  return g;
+}
+// Crayon (pour cocher la fiche).
+export function crayon() {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.8, 6), std('#f4c842', { roughness: 0.5 }), { pos: [0, 0.4, 0] }));
+  g.add(mesh(new THREE.ConeGeometry(0.04, 0.12, 6), std('#e8c8a0'), { pos: [0, -0.06, 0], rot: [Math.PI, 0, 0] }));
+  g.add(mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.08, 6), std('#e88a9a'), { pos: [0, 0.84, 0] }));
+  return g;
+}
+// Assiette (vide et propre, ou avec de la purée).
+export function assiette({ pleine = false } = {}) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.38, 0.3, 0.05, 32), std('#ffffff', { roughness: 0.15, clearcoat: 1 }), { pos: [0, 0.025, 0] }));
+  if (pleine) { g.add(mesh(new THREE.SphereGeometry(0.16, 16, 10, 0, 6.3, 0, 1.6), std('#f4e2a0', { roughness: 0.8 }), { pos: [-0.08, 0.05, 0], scale: [1, 0.6, 1] })); g.add(mesh(new THREE.SphereGeometry(0.08, 12, 8), std('#7ab83a'), { pos: [0.14, 0.08, 0.05] })); }
+  return g;
+}
