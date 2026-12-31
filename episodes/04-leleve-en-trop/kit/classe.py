@@ -33,15 +33,18 @@ def chaise(B, x, y, col, metal):
         B.box((x + sx, y - 0.95, 1.2), (0.16, 0.16, 2.4), metal)
 
 
-def build(rng, lk):
-    rng = random.Random(24)
+def build(rng, lk, autre=False):
+    """autre=True : la deuxième classe (couleurs différentes, cadre photo vide, pas de tache au plafond)."""
+    rng = random.Random(24 if not autre else 7)
+    nuit = bool(lk.get("night"))
+    kl = 0.42 if nuit else 1.0
     bois = mat("cl_floor", "#c08a56", 0.45)
     plane("cl_floor", X0 - 1, Y0 - 1, X1 + 1, Y1 + 1, 0.0, bois)
     J = Batch("cl_joints")
     for i in range(24):
         J.box((X0 + 0.6 + i * 1.2, (Y0 + Y1) / 2, 0.004), (0.05, Y1 - Y0, 0.01), mat("cl_joint", "#9a6a3e", 0.6))
     J.build(shadows=False)
-    mur, bas, plinthe = mat("cl_wall", "#fff1d6", 0.9), mat("cl_low", "#58b8ae", 0.7), mat("cl_trim", "#ffffff", 0.6)
+    mur, bas, plinthe = mat("cl_wall", "#fff1d6", 0.9), mat("cl_low", "#58b8ae" if not autre else "#f2a65a", 0.7), mat("cl_trim", "#ffffff", 0.6)
 
     def wall(name, c, size, p, n, deco=None):
         B = Batch(name)
@@ -63,12 +66,15 @@ def build(rng, lk):
         B.box((0, y - 0.24, 6.0), (12.8, 0.1, 4.8), mat("cl_board", "#1f5c46", 0.85))
         B.box((0, y - 0.45, 3.3), (12.8, 0.5, 0.15), cadre)
         craie = emit_mat("cl_craie", "#f4fff8", 0.85)
-        o = [text("24 + 1 = ?", (0, y - 0.31, 6.75), (90, 0, 0), 1.35, craie),
+        o = [text("24 + 1 = ?" if not autre else "Bienvenue !", (0, y - 0.31, 6.75), (90, 0, 0), 1.35, craie),
              text("Lundi 13 octobre", (0, y - 0.31, 7.95), (90, 0, 0), 0.6, craie)]
         # horloge ronde : 10 h 20
         for r, m, dy in ((1.05, noir, 0.1), (0.92, blanc, 0.2)):
             for k in range(12):
                 B.box((-9.6, y - dy, 8.6), (2 * r * math.cos(math.radians(k * 15)) + 0.02, 0.1, 2 * r * math.sin(math.radians(k * 15)) + 0.02), m)
+        # les aiguilles : la sonnerie approche
+        B.box((-9.6, y - 0.27, 8.9), (0.1, 0.05, 0.65), noir)
+        B.box((-9.35, y - 0.27, 8.6), (0.5, 0.05, 0.1), noir)
         return o
 
     def fond(B):                       # the class photo: 24 small figures, and bright drawings
@@ -77,7 +83,7 @@ def build(rng, lk):
         B.box((0, y + 0.22, 7.6), (8.7, 0.1, 4.5), mat("cl_photo", "#a9d6ee", 0.8))
         peau = [mat("cl_p%d" % i, c, 0.8) for i, c in enumerate(("#f2c9a5", "#b9794e", "#7a4a2e", "#e0ac86"))]
         habits = [mat("cl_h%d" % i, c, 0.8) for i, c in enumerate(("#2f6fe0", "#f5b52e", "#2fae5a", "#8a4fd0", "#ff8fb4", "#f07a2a", "#22a7a0", "#6b7280"))]
-        for i in range(24):
+        for i in range(24 if not autre else 0):
             r, k = divmod(i, 8)
             x, z = -3.6 + k * 1.03 + (0.25 if r == 1 else 0), 8.55 - r * 1.15
             yy = y + 0.3 + r * 0.05
@@ -92,10 +98,17 @@ def build(rng, lk):
     def porte(B):                      # +x wall: door with a lock near the board, coat hooks behind
         x = X1
         B.box((x - 0.06, 10.5, 4.1), (0.2, 5.0, 8.2), blanc)
-        B.box((x - 0.18, 10.5, 3.9), (0.2, 4.3, 7.7), mat("cl_door", "#e0603a", 0.55))
+        B.box((x - 0.18, 10.5, 3.9), (0.2, 4.3, 7.7), mat("cl_door", "#e0603a", 0.55) if not nuit else emit_mat("cl_trou", "#020308", 1.0))
+        if nuit:                       # ouverte sur le noir
+            B.box((x - 2.0, 13.0, 3.9), (4.0, 0.25, 7.7), mat("cl_door", "#e0603a", 0.55))
+            return manteaux(B)
         B.box((x - 0.3, 10.5, 5.9), (0.06, 1.8, 2.2), mat("cl_vitre", "#0d1420", 0.15))
         B.box((x - 0.33, 8.8, 3.9), (0.1, 0.55, 1.5), metal)
         B.box((x - 0.55, 9.05, 4.25), (0.35, 0.9, 0.18), metal)
+        manteaux(B)
+
+    def manteaux(B):
+        x = X1
         B.box((x - 0.16, -8.5, 5.4), (0.2, 27.0, 0.5), cadre)
         for i in range(24):
             y = 4.4 - i * 1.13
@@ -111,7 +124,7 @@ def build(rng, lk):
         for y in (-19, -11, -3, 5):
             B.box((x + 0.06, y, 7.0), (0.2, 5.4, 5.2), blanc)
             for dy in (-1.25, 1.25):
-                B.box((x + 0.2, y + dy, 7.0), (0.06, 2.3, 4.6), emit_mat("cl_ciel", "#aee0ff", 1.15))
+                B.box((x + 0.2, y + dy, 7.0), (0.06, 2.3, 4.6), emit_mat("cl_ciel", "#aee0ff" if not nuit else "#26345e", 1.15 if not nuit else 0.7))
 
     wall("cl_front", (0, Y1 + 0.25), (X1 - X0, 0.5), (0, Y1, 0), (0, -1, 0), tableau)
     wall("cl_back", (0, Y0 - 0.25), (X1 - X0, 0.5), (0, Y0, 0), (0, 1, 0), fond)
@@ -137,11 +150,19 @@ def build(rng, lk):
     C.box((0, (Y0 + Y1) / 2, H + 0.2), (X1 - X0 + 2, Y1 - Y0 + 2, 0.4), mat("cl_ceil", "#ffffff", 0.9))
     for x in (-6, 6):
         for y in (-18, -8, 2, 11):
-            C.box((x, y, H - 0.05), (4.4, 1.6, 0.12), emit_mat("cl_neon", "#fffaf0", 1.6))
+            C.box((x, y, H - 0.05), (4.4, 1.6, 0.12), emit_mat("cl_neon", "#fffaf0", 1.6 * kl * kl))
+    if autre:
+        cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
+        return lumieres(kl, nuit)
     orange = mat("cl_volcan", "#ff7a1a", 0.5)
     C.cone((0, 0, H - 0.09), 2.3, 2.3, 0.06, orange, sides=13)
     for (x, y, q) in ((2.6, 0.8, 0.7), (-2.5, 1.2, 0.6), (1.4, -2.6, 0.5), (-1.6, -2.4, 0.75), (3.6, -1.1, 0.3), (-3.6, -0.5, 0.3)):
         C.cone((x, y, H - 0.08), q, q, 0.05, orange, sides=11)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
-    K.area_light((0, 6.0, H - 0.5), (20.0, 12.0), 900.0, "#fff1dc", shadow=True, square=True)
-    K.area_light((0, -14.0, H - 0.5), (20.0, 12.0), 900.0, "#fff1dc", shadow=False, square=True)
+    lumieres(kl, nuit)
+
+
+def lumieres(kl, nuit):
+    c = "#fff1dc" if not nuit else "#b9c8ff"
+    K.area_light((0, 6.0, H - 0.5), (20.0, 12.0), 900.0 * kl, c, shadow=True, square=True)
+    K.area_light((0, -14.0, H - 0.5), (20.0, 12.0), 900.0 * kl, c, shadow=False, square=True)

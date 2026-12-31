@@ -3,8 +3,8 @@
     python3 tools/kit_installer_ep04.py story-kit
 
 Ajoute : la salle de classe, les places assises, le mode RAPIDE (ombres allégées, pour machine sans carte graphique)
-et le clip « eleve_en_trop ». Rendu ensuite, depuis le dossier du kit :
-    RAPIDE=1 python3 bounce/tools/story_render.py bounce/clips/eleve_en_trop --res 1080x1920 --samples 4 --quality preview --jobs 2
+et le clip « eleve_en_trop_complet ». Rendu ensuite, depuis le dossier du kit :
+    RAPIDE=1 python3 bounce/tools/story_render.py bounce/clips/eleve_en_trop_complet --res 1080x1920 --samples 4 --quality preview --jobs 2
 Sous Linux, avant un long rendu : sysctl -w vm.max_map_count=4000000 (sinon Blender plante après une dizaine d'images).
 """
 import os
@@ -27,7 +27,7 @@ def patch(path, marker, edits):
     open(p, "w", encoding="utf8").write(s)
 
 
-for f in ("classe.py", "classe.json"):
+for f in ("classe.py", "classe.json", "classe2.py", "classe2.json"):
     shutil.copy(os.path.join(D, f), os.path.join(K, "bounce/render/setlib", f))
 seat = '    "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},\n'
 patch("bounce/core/propinfo.py", '"classe"', [(seat, seat + '''    "classe": dict({"p%d" % i: ((-9.6, -4.4, 4.4, 9.6)[i % 4], 6.0 - (i // 4) * 4.7, 0.0, 1.58) for i in range(24)},
@@ -42,12 +42,18 @@ patch("bounce/render/blender_render.py", "RAPIDE", [
             _o.data.shadow_maximum_resolution = 0.1
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath""")])
-c = os.path.join(K, "bounce/clips/eleve_en_trop")
+acc = open(os.path.join(D, "accessoires.py"), encoding="utf8").read()
+patch("bounce/render/proplib.py", "def manteau", [("def puddle(k):", acc[acc.index("def manteau"):] + "def puddle(k):"),
+                                                  ('    "statue_broken puddle ', '    "manteau vomi statue_broken puddle ')])
+patch("bounce/core/propinfo.py", "classe2", [("SWING_SEATS = (", 'SEATS["classe2"] = SEATS["classe"]\nSWING_SEATS = ('),
+      ('    "milk_carton":', '    "manteau":      dict(size=(1.8, 0.7, 2.3), hand=True),\n    "vomi":         dict(size=(3.6, 3.0, 0.15)),\n    "milk_carton":')])
+patch("bounce/render/sets.py", "classe_froide", [('LOOKS["room"] = dict(', 'LOOKS["classe_froide"] = dict(LOOKS["hall_night"], sat=0.95, ambient=dict(color="#8f9ab8", strength=0.75))   # épisode 04\nLOOKS["room"] = dict(')])
+c = os.path.join(K, "bounce/clips/eleve_en_trop_complet")
 os.makedirs(os.path.join(c, "audio"), exist_ok=True)
 for f in ("plan.json", "script.txt", "timings.json"):
-    shutil.copy(os.path.join(D, f), c)
+    shutil.copy(os.path.join(D, "complet", f), c)
 for f in ("vo.wav", "vo_raw.wav"):
-    shutil.copy(os.path.join(D, "voix_test.wav"), os.path.join(c, "audio", f))
+    shutil.copy(os.path.join(D, "complet", "vo.wav"), os.path.join(c, "audio", f))
 open(os.path.join(c, "story.py"), "w", encoding="utf8").write("""import os
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
