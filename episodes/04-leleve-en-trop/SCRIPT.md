@@ -1,7 +1,7 @@
-# Épisode 04 — « L'élève en trop » · Script ElevenLabs (à valider)
+# Épisode 04 — « L'élève en trop » · Script (version 1, validée)
 
-VOIX 1 — Sacha, 11 ans (voix d'enfant naturelle ; sûr de lui au début, de plus en plus inquiet, presque chuchoté à la fin)
-VOIX 2 — La maîtresse (voix féminine calme, un peu froide)
+VOIX 1 — Sacha, 11 ans, Edge TTS « Yves » fr-FR (voix d'enfant naturelle ; sûr de lui au début, de plus en plus inquiet, presque chuchoté à la fin)
+VOIX 2 — La maîtresse, Edge TTS « Yvette » fr-FR (voix féminine calme, un peu froide)
 
 Les « … » sont des pauses voulues : ne pas les supprimer.
 
