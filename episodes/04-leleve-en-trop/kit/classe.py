@@ -5,6 +5,7 @@ Seat "trop": one RED chair alone at the back, with no desk, under the class phot
 Door with its lock on the +x wall near the board, 24 coat hooks on the same wall.
 """
 import math
+import os
 import random
 
 import sets as S
@@ -37,7 +38,10 @@ def build(rng, lk, autre=False):
     """autre=True : la deuxième classe (couleurs différentes, cadre photo vide, pas de tache au plafond)."""
     rng = random.Random(24 if not autre else 7)
     nuit = bool(lk.get("night"))
-    kl = 0.42 if nuit else 1.0
+    kl = lk.get("kl", 0.42 if nuit else 1.0)
+    # version 3 : lk["textes"] = [[texte, z, taille, couleur], ...] au tableau ; "porte" : fermee | vide | ouverte ;
+    # "photo" : vraie photo de classe ; "seul" : False = pas de chaise rouge ; "minute" : l'horloge est presque sur l'heure
+    porte_etat = lk.get("porte", "ouverte" if nuit else "fermee")
     bois = mat("cl_floor", "#c08a56", 0.45)
     plane("cl_floor", X0 - 1, Y0 - 1, X1 + 1, Y1 + 1, 0.0, bois)
     J = Batch("cl_joints")
@@ -66,16 +70,47 @@ def build(rng, lk, autre=False):
         B.box((0, y - 0.24, 6.0), (12.8, 0.1, 4.8), mat("cl_board", "#1f5c46", 0.85))
         B.box((0, y - 0.45, 3.3), (12.8, 0.5, 0.15), cadre)
         craie = emit_mat("cl_craie", "#f4fff8", 0.85)
-        o = [text("24 + 1 = ?" if not autre else "Bienvenue !", (0, y - 0.31, 6.75), (90, 0, 0), 1.35, craie),
+        if lk.get("textes") is not None:
+            o = [text(t, (0, y - 0.31, z), (90, 0, 0), q, emit_mat("cl_txt" + c, c, lk.get("craie", 0.9))) for t, z, q, c in lk["textes"]]
+        else:
+          o = [text("24 + 1 = ?" if not autre else "Bienvenue !", (0, y - 0.31, 6.75), (90, 0, 0), 1.35, craie),
              text("Lundi 13 octobre", (0, y - 0.31, 7.95), (90, 0, 0), 0.6, craie)]
         # horloge ronde : 10 h 20
         for r, m, dy in ((1.05, noir, 0.1), (0.92, blanc, 0.2)):
             for k in range(12):
                 B.box((-9.6, y - dy, 8.6), (2 * r * math.cos(math.radians(k * 15)) + 0.02, 0.1, 2 * r * math.sin(math.radians(k * 15)) + 0.02), m)
         # les aiguilles : la sonnerie approche
-        B.box((-9.6, y - 0.27, 8.9), (0.1, 0.05, 0.65), noir)
-        B.box((-9.35, y - 0.27, 8.6), (0.5, 0.05, 0.1), noir)
+        if lk.get("minute"):
+            rg = emit_mat("cl_rg", "#ff2a1a", 1.0)
+            B.box((-9.6, y - 0.27, 8.9), (0.12, 0.05, 0.7), noir)
+            for k in range(8):
+                B.box((-9.6 + 0.012 * k * 1.2, y - 0.33, 8.62 + k * 0.1), (0.07, 0.05, 0.12), rg)
+            B.box((-9.6, y - 0.36, 8.6), (0.2, 0.05, 0.2), rg)
+        else:
+            B.box((-9.6, y - 0.27, 8.9), (0.1, 0.05, 0.65), noir)
+            B.box((-9.35, y - 0.27, 8.6), (0.5, 0.05, 0.1), noir)
         return o
+
+    obs_photo = []
+
+    def photo(y):                      # la vraie photo de classe (photo_classe.jpg), collée dans le cadre
+        import bpy
+        m = bpy.data.materials.new("cl_vraie_photo")
+        m.use_nodes = True
+        im = m.node_tree.nodes.new("ShaderNodeTexImage")
+        im.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photo_classe.jpg"))
+        b = m.node_tree.nodes["Principled BSDF"]
+        m.node_tree.links.new(im.outputs[0], b.inputs["Base Color"])
+        m.node_tree.links.new(im.outputs[0], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 0.35
+        b.inputs["Roughness"].default_value = 0.9
+        me = bpy.data.meshes.new("photo")
+        me.from_pydata([(4.35, y, 5.35), (-4.35, y, 5.35), (-4.35, y, 9.85), (4.35, y, 9.85)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new()
+        for k, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[k].uv = c
+        me.materials.append(m)
+        return S._link(bpy.data.objects.new("photo", me))
 
     def fond(B):                       # the class photo: 24 small figures, and bright drawings
         y = Y0
@@ -83,7 +118,9 @@ def build(rng, lk, autre=False):
         B.box((0, y + 0.22, 7.6), (8.7, 0.1, 4.5), mat("cl_photo", "#a9d6ee", 0.8))
         peau = [mat("cl_p%d" % i, c, 0.8) for i, c in enumerate(("#f2c9a5", "#b9794e", "#7a4a2e", "#e0ac86"))]
         habits = [mat("cl_h%d" % i, c, 0.8) for i, c in enumerate(("#2f6fe0", "#f5b52e", "#2fae5a", "#8a4fd0", "#ff8fb4", "#f07a2a", "#22a7a0", "#6b7280"))]
-        for i in range(24 if not autre else 0):
+        if lk.get("photo"):
+            obs_photo.append(photo(y + 0.32))
+        for i in range(24 if not autre and not lk.get("photo") else 0):
             r, k = divmod(i, 8)
             x, z = -3.6 + k * 1.03 + (0.25 if r == 1 else 0), 8.55 - r * 1.15
             yy = y + 0.3 + r * 0.05
@@ -94,12 +131,15 @@ def build(rng, lk, autre=False):
             for z in (6.4, 8.8):
                 B.box((x, y + 0.06, z), (1.9, 0.08, 1.6), blanc)
                 B.box((x, y + 0.12, z), (1.5, 0.05, 1.2), papier[(i + int(z)) % 5])
+        return obs_photo
 
     def porte(B):                      # +x wall: door with a lock near the board, coat hooks behind
         x = X1
         B.box((x - 0.06, 10.5, 4.1), (0.2, 5.0, 8.2), blanc)
-        B.box((x - 0.18, 10.5, 3.9), (0.2, 4.3, 7.7), mat("cl_door", "#e0603a", 0.55) if not nuit else emit_mat("cl_trou", "#020308", 1.0))
-        if nuit:                       # ouverte sur le noir
+        B.box((x - 0.18, 10.5, 3.9), (0.2, 4.3, 7.7), mat("cl_door", "#e0603a", 0.55) if porte_etat == "fermee" else emit_mat("cl_trou", "#020308", 1.0))
+        if porte_etat == "vide":
+            return manteaux(B)
+        if porte_etat == "ouverte":                       # ouverte sur le noir
             B.box((x - 2.0, 13.0, 3.9), (4.0, 0.25, 7.7), mat("cl_door", "#e0603a", 0.55))
             return manteaux(B)
         B.box((x - 0.3, 10.5, 5.9), (0.06, 1.8, 2.2), mat("cl_vitre", "#0d1420", 0.15))
@@ -143,8 +183,9 @@ def build(rng, lk, autre=False):
             chaise(D, x, y, bleu, metal)
             D.box((x + rng.uniform(-0.8, 0.8), y + 2.1, 2.85), (0.9, 0.7, 0.08), papier[(r * 4 + c * 3) % 5], rng.uniform(-15, 15))
             D.box((x + 2.0, y + 0.2, 0.75), (0.7, 1.2, 1.4), habit[(r * 3 + c) % len(habit)])          # school bag
-    chaise(D, 0, -21.6, rouge, metal)
-    D.box((12.0, -7.5, 0.18), (1.7, 2.3, 0.3), rouge, 24)                                              # the coat with no hook
+    if lk.get("seul", True):
+        chaise(D, 0, -21.6, rouge, metal)
+        D.box((12.0, -7.5, 0.18), (1.7, 2.3, 0.3), rouge, 24)                                              # the coat with no hook
     D.build()
     C = Batch("cl_ceiling")
     C.box((0, (Y0 + Y1) / 2, H + 0.2), (X1 - X0 + 2, Y1 - Y0 + 2, 0.4), mat("cl_ceil", "#ffffff", 0.9))

@@ -1,0 +1,13370 @@
+{
+ "style": 2,
+ "main_character": "",
+ "cast": {
+  "sacha": "jules",
+  "prof": "alma",
+  "prof2": "bea",
+  "frere": "pip",
+  "e0": "hana",
+  "e2": "mina",
+  "e3": "soren",
+  "e4": "celia",
+  "e5": "felix",
+  "e6": "naya",
+  "e7": "enzo",
+  "e8": "cass",
+  "e9": "liv",
+  "e10": "teo",
+  "e11": "malik",
+  "e12": "fig2",
+  "e13": "fig3",
+  "e14": "aya",
+  "e15": "imani",
+  "e16": "fig4",
+  "e17": "fig5",
+  "e18": "fig6",
+  "e19": "fig7",
+  "e20": "fig8",
+  "e21": "fig1",
+  "e22": "fig9",
+  "e23": "sam"
+ },
+ "beats": [
+  {
+   "text": "On est vingt-quatre dans ma classe.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "wave",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 0,
+        "y": -3,
+        "w": 11,
+        "h": 6,
+        "z": 0
+       },
+       "size": 0.4,
+       "az": 0,
+       "world_az": true,
+       "el": 16
+      },
+      {
+       "at": "w2",
+       "on": "sacha",
+       "size": 0.36,
+       "az": 4,
+       "world_az": true,
+       "height": "shoulder"
+      },
+      {
+       "at": "w4",
+       "on": "sacha",
+       "size": 0.6,
+       "az": 6,
+       "world_az": true,
+       "height": "shoulder",
+       "el": 4,
+       "face_y": 0.38
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      -3,
+      -4,
+      5
+     ],
+     "path": [
+      [
+       0,
+       -8,
+       4,
+       0,
+       4.5,
+       0
+      ],
+      [
+       0.35,
+       0,
+       1,
+       200,
+       7.5,
+       200
+      ],
+      [
+       0.8,
+       8,
+       -2,
+       400,
+       4.6,
+       400
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ce matin, la maîtresse a compté vingt-cinq.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "point",
+     "at": "w0",
+     "xy": [
+      -8,
+      0
+     ]
+    },
+    {
+     "who": "prof",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      8,
+      0
+     ]
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": "w6",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 0.5,
+     "az": 168,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "prof",
+     "size": 0.8,
+     "az": 180,
+     "world_az": true,
+     "height": "chest",
+     "face_y": 0.4
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error_0",
+     "w6",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Et la porte s'est fermée toute seule.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": "w3",
+     "turn": -70
+    },
+    {
+     "who": "e2",
+     "do": "look",
+     "at": "w3",
+     "turn": -70
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": "w3",
+     "turn": -70
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": "w3",
+     "turn": -70
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 13,
+      "y": 10.5,
+      "w": 1,
+      "h": 7.6,
+      "z": 0
+     },
+     "size": 0.62,
+     "az": 100,
+     "world_az": true,
+     "el": 8
+    },
+    {
+     "at": "w6",
+     "on": "sacha",
+     "size": 0.6,
+     "az": 6,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 4,
+     "face_y": 0.38,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "vide",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "porte_classe",
+     "pos": [
+      13.75,
+      12.65,
+      0
+     ],
+     "yaw": 180,
+     "path": [
+      [
+       0,
+       13.75,
+       12.65,
+       172
+      ],
+      [
+       "w3",
+       13.75,
+       12.65,
+       180
+      ],
+      [
+       "w4+0.12",
+       13.75,
+       12.65,
+       270
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "door_close_1",
+     "w4+0.1",
+     1.2
+    ],
+    [
+     "thud",
+     "w4+0.12",
+     1.1
+    ],
+    [
+     "metal_heavy_1",
+     "w6",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Au tableau, une phrase",
+   "set": "classe",
+   "place": {
+    "prof": [
+     -4.8,
+     12.6,
+     160
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 14.8,
+      "w": 9.6,
+      "h": 5.2,
+      "z": 3.4
+     },
+     "size": 0.36,
+     "az": 180,
+     "world_az": true,
+     "el": 2,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch_1",
+     0.1,
+     0.9
+    ],
+    [
+     "ui_scratch_3",
+     "w3",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "s'est écrite L'un de vous n'est pas humain.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     -4.8,
+     12.6,
+     160
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 14.8,
+      "w": 9.6,
+      "h": 5.2,
+      "z": 3.4
+     },
+     "size": 0.37,
+     "az": 180,
+     "world_az": true,
+     "el": 2
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch_2",
+     0.05,
+     0.9
+    ],
+    [
+     "thud",
+     "w7",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Trouvez-le avant la sonnerie…",
+   "set": "classe",
+   "place": {
+    "prof": [
+     -4.8,
+     12.6,
+     160
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 14.8,
+      "w": 9.6,
+      "h": 5.2,
+      "z": 3.4
+     },
+     "size": 0.37,
+     "az": 180,
+     "world_az": true,
+     "el": 2
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch_4",
+     0.05,
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "ou il vous garde tous.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "tremble",
+     "at": 0.1,
+     "until": "w4"
+    },
+    {
+     "who": "e2",
+     "do": "tremble",
+     "at": 0.1,
+     "until": "w4"
+    },
+    {
+     "who": "e5",
+     "do": "tremble",
+     "at": 0.1,
+     "until": "w4"
+    },
+    {
+     "who": "e6",
+     "do": "tremble",
+     "at": 0.1,
+     "until": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 0,
+        "y": 2,
+        "w": 13,
+        "h": 6,
+        "z": 0
+       },
+       "size": 0.5,
+       "az": 0,
+       "world_az": true,
+       "el": 18
+      },
+      {
+       "at": "w3",
+       "on": "sacha",
+       "size": 0.5,
+       "az": 5,
+       "world_az": true,
+       "height": "shoulder",
+       "el": 5,
+       "face_y": 0.4
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w4",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "La maîtresse a souri.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": "w3",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 0.62,
+     "az": 176,
+     "world_az": true,
+     "height": "chest",
+     "face_y": 0.38,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Chacun raconte un souvenir avec un autre.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e3",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "turn",
+     "at": 0.05,
+     "yaw": -35
+    },
+    {
+     "who": "e3",
+     "do": "turn",
+     "at": 0.05,
+     "yaw": 35
+    },
+    {
+     "who": "e2",
+     "do": "talk",
+     "at": "w1",
+     "until": "w4"
+    },
+    {
+     "who": "e3",
+     "do": "talk",
+     "at": "w4",
+     "until": "w6"
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": "e2",
+       "size": 0.5,
+       "az": -8,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.38
+      },
+      {
+       "at": "w3",
+       "on": "e2",
+       "size": 0.54,
+       "az": -4,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.38
+      },
+      {
+       "at": "w5",
+       "on": "e3",
+       "size": 0.54,
+       "az": 10,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.38
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Le monstre, lui, n'en a aucun.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "talk",
+     "at": 0,
+     "until": "w3"
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": "w5",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 0.85,
+     "az": 190,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.4,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Basile tremblait. Il ne se rappelait de rien.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "tremble",
+     "at": 0.05,
+     "until": "w4"
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "teary",
+     "at": "w3",
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "terror",
+     "at": "w6",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "e10",
+     "size": 0.62,
+     "az": 58,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 3,
+     "face_y": 0.4
+    },
+    {
+     "at": "w2",
+     "on": "e10",
+     "size": 0.76,
+     "az": 26,
+     "world_az": true,
+     "height": "shoulder",
+     "el": -2,
+     "face_y": 0.42,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Alors on l'a accusé.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e9",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e11",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.05,
+     "turn": -123.87853980510967
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.09,
+     "turn": -136.88818800674093
+    },
+    {
+     "who": "e2",
+     "do": "look",
+     "at": 0.13,
+     "turn": -150
+    },
+    {
+     "who": "e3",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": 150
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": -108.5576376707611
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.05,
+     "turn": -118.10626982080187
+    },
+    {
+     "who": "e7",
+     "do": "look",
+     "at": 0.13,
+     "turn": 132.10873040377945
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -90.0
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.13,
+     "turn": -71.4423623292389
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -61.89373017919812
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": -0.0
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.05,
+     "turn": 47.89126959622055
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.09,
+     "turn": -56.12146019489035
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.13,
+     "turn": -43.111811993259074
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -0.0
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": 28.950995207466804
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.05,
+     "turn": -44.796101289533205
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.09,
+     "turn": -31.968842537327706
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.13,
+     "turn": -0.0
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": 20.243688145414076
+    },
+    {
+     "who": "e6",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      4.4,
+      -3.4000000000000004
+     ]
+    },
+    {
+     "who": "e9",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      4.4,
+      -3.4000000000000004
+     ]
+    },
+    {
+     "who": "e11",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      4.4,
+      -3.4000000000000004
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "e10",
+     "size": 0.34,
+     "az": 24,
+     "world_az": true,
+     "height": "chest",
+     "el": 28,
+     "move": "pull",
+     "amount": 0.4
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "La lumière",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e2",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e3",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e7",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e9",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e10",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e11",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.05,
+     "nod": -18
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 1,
+      "w": 12,
+      "h": 6,
+      "z": 0
+     },
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "el": 10
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch_1",
+     0.1,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "s'est éteinte.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 1,
+      "w": 12,
+      "h": 6,
+      "z": 0
+     },
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "el": 10
+    }
+   ],
+   "look": {
+    "base": "classe_noire",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#141c38",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.6,
+     "haut": 4.2
+    },
+    "craie": 0.5
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy_2",
+     0.02,
+     1.1
+    ],
+    [
+     "thud",
+     0.05,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Quand elle est revenue… sa chaise était vide.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "terror",
+     "at": 0.1,
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.15,
+     "turn": -123.87853980510967
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.19,
+     "turn": -136.88818800674093
+    },
+    {
+     "who": "e2",
+     "do": "look",
+     "at": 0.22999999999999998,
+     "turn": -150
+    },
+    {
+     "who": "e3",
+     "do": "look",
+     "at": 0.27,
+     "turn": 150
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.31,
+     "turn": -108.5576376707611
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.15,
+     "turn": -118.10626982080187
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": 0.19,
+     "turn": -150
+    },
+    {
+     "who": "e7",
+     "do": "look",
+     "at": 0.22999999999999998,
+     "turn": 132.10873040377945
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.27,
+     "turn": -90.0
+    },
+    {
+     "who": "e9",
+     "do": "look",
+     "at": 0.31,
+     "turn": -90.0
+    },
+    {
+     "who": "e11",
+     "do": "look",
+     "at": 0.19,
+     "turn": 90.0
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.22999999999999998,
+     "turn": -71.4423623292389
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.27,
+     "turn": -61.89373017919812
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.31,
+     "turn": -0.0
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.15,
+     "turn": 47.89126959622055
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.19,
+     "turn": -56.12146019489035
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.22999999999999998,
+     "turn": -43.111811993259074
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.27,
+     "turn": -0.0
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.31,
+     "turn": 28.950995207466804
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.15,
+     "turn": -44.796101289533205
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.19,
+     "turn": -31.968842537327706
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.22999999999999998,
+     "turn": -0.0
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.27,
+     "turn": 20.243688145414076
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 4.4,
+      "y": -3.4000000000000004,
+      "w": 5,
+      "h": 5,
+      "z": 0
+     },
+     "size": 0.42,
+     "az": 62,
+     "world_az": true,
+     "el": 22
+    },
+    {
+     "at": "w4",
+     "on": {
+      "x": 4.4,
+      "y": -3.4000000000000004,
+      "w": 3.0,
+      "h": 3.6,
+      "z": 0
+     },
+     "size": 0.46,
+     "az": 50,
+     "world_az": true,
+     "el": 26,
+     "move": "pull",
+     "amount": 0.4
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "L'un de vous",
+      7.75,
+      1.15,
+      "#ff5a48"
+     ],
+     [
+      "n'est pas humain",
+      6.65,
+      1.0,
+      "#ff5a48"
+     ],
+     [
+      "Trouvez-le",
+      5.4,
+      0.95,
+      "#f4fff8"
+     ],
+     [
+      "avant la sonnerie",
+      4.45,
+      0.95,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch_1",
+     0.02,
+     0.6
+    ],
+    [
+     "thud",
+     "w7",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Au tableau Perdu.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     -5.0,
+     12.4,
+     170
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 14.8,
+      "w": 9.6,
+      "h": 5.2,
+      "z": 3.4
+     },
+     "size": 0.36,
+     "az": 180,
+     "world_az": true,
+     "el": 2,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      6.0,
+      2.3,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch_2",
+     0.05,
+     0.9
+    ],
+    [
+     "ui_error_4",
+     "w2",
+     0.8
+    ],
+    [
+     "thud",
+     "w2",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Ensuite, on a accusé Inès.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e3",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e2",
+     "do": "stand",
+     "at": 0
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "tremble",
+     "at": "w1",
+     "until": "w4"
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.05,
+     "turn": -90.0
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.09,
+     "turn": -90.0
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": -71.4423623292389
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.05,
+     "turn": -61.89373017919814
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": 0.09,
+     "turn": -0.0
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -56.12146019489035
+    },
+    {
+     "who": "e9",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": -43.111811993259074
+    },
+    {
+     "who": "e11",
+     "do": "look",
+     "at": 0.09,
+     "turn": 28.950995207466804
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.13,
+     "turn": -44.7961012895332
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -31.968842537327703
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": -0.0
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.05,
+     "turn": 20.243688145414072
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.09,
+     "turn": -36.67434966957316
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.13,
+     "turn": -25.083594006190918
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": -0.0
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.21000000000000002,
+     "turn": 15.461217740441901
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.05,
+     "turn": -30.784146526326445
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.09,
+     "turn": -20.52932144376338
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.13,
+     "turn": -0.0
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.16999999999999998,
+     "turn": 12.477166642005706
+    },
+    {
+     "who": "e7",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      4.4,
+      6.0
+     ]
+    },
+    {
+     "who": "e3",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      4.4,
+      6.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "e2",
+     "size": 0.42,
+     "az": 14,
+     "world_az": true,
+     "height": "chest",
+     "el": 18,
+     "move": "orbit",
+     "amount": 0.5
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      6.0,
+      2.3,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Noir.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "e2",
+     "size": 0.42,
+     "az": 4,
+     "world_az": true,
+     "height": "chest",
+     "el": 12
+    }
+   ],
+   "look": {
+    "base": "classe_noire",
+    "textes": [
+     [
+      "PERDU",
+      6.0,
+      2.3,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#141c38",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.6,
+     "haut": 4.2
+    },
+    "craie": 0.5
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy_2",
+     0.02,
+     1.1
+    ],
+    [
+     "thud",
+     0.05,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Chaise vide.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.02,
+     "turn": -90.0
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.06,
+     "turn": -90.0
+    },
+    {
+     "who": "e3",
+     "do": "look",
+     "at": 0.13999999999999999,
+     "turn": 90.0
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.18,
+     "turn": -71.4423623292389
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.02,
+     "turn": -61.89373017919814
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": 0.06,
+     "turn": -0.0
+    },
+    {
+     "who": "e7",
+     "do": "look",
+     "at": 0.1,
+     "turn": 47.89126959622056
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.13999999999999999,
+     "turn": -56.12146019489035
+    },
+    {
+     "who": "e9",
+     "do": "look",
+     "at": 0.18,
+     "turn": -43.111811993259074
+    },
+    {
+     "who": "e11",
+     "do": "look",
+     "at": 0.06,
+     "turn": 28.950995207466804
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.1,
+     "turn": -44.7961012895332
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.13999999999999999,
+     "turn": -31.968842537327703
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.18,
+     "turn": -0.0
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.02,
+     "turn": 20.243688145414072
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.06,
+     "turn": -36.67434966957316
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.1,
+     "turn": -25.083594006190918
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.13999999999999999,
+     "turn": -0.0
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.18,
+     "turn": 15.461217740441901
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.02,
+     "turn": -30.784146526326445
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.06,
+     "turn": -20.52932144376338
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.1,
+     "turn": -0.0
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.13999999999999999,
+     "turn": 12.477166642005706
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 4.4,
+      "y": 6.0,
+      "w": 4.2,
+      "h": 4,
+      "z": 0
+     },
+     "size": 0.4,
+     "az": 8,
+     "world_az": true,
+     "el": 22,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      6.0,
+      2.3,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.05,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Perdu.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     -5.0,
+     12.4,
+     170
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": 0,
+      "y": 14.8,
+      "w": 9.6,
+      "h": 5.2,
+      "z": 3.4
+     },
+     "size": 0.36,
+     "az": 180,
+     "world_az": true,
+     "el": 2,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error_4",
+     0.05,
+     0.8
+    ],
+    [
+     "thud",
+     0.05,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Plus qu'une minute.",
+   "set": "classe",
+   "place": {},
+   "life": [
+    0,
+    0
+   ],
+   "do": [],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": -9.6,
+        "y": 14.7,
+        "w": 2.3,
+        "h": 2.3,
+        "z": 7.45
+       },
+       "size": 0.36,
+       "az": 180,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w2",
+       "on": {
+        "x": -9.6,
+        "y": 14.7,
+        "w": 2.3,
+        "h": 2.3,
+        "z": 7.45
+       },
+       "size": 0.5,
+       "az": 180,
+       "world_az": true,
+       "el": 0
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle_0",
+     0.05,
+     0.9
+    ],
+    [
+     "ui_toggle_1",
+     0.45,
+     0.9
+    ],
+    [
+     "ui_toggle_0",
+     0.85,
+     0.9
+    ],
+    [
+     "ui_toggle_1",
+     1.2,
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "Et là, j'ai entendu gratter.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "sus",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": "w1",
+     "turn": 35
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "terror",
+     "at": "w4",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.78,
+     "az": -14,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 4,
+     "face_y": 0.4,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch_0",
+     "w1",
+     1.0
+    ],
+    [
+     "ui_scratch_4",
+     "w3",
+     1.1
+    ],
+    [
+     "wood_knock_1",
+     "w4+0.3",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Dans le placard.",
+   "set": "classe",
+   "place": {},
+   "life": [
+    0,
+    0
+   ],
+   "do": [],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -10.6,
+      "y": 13.0,
+      "w": 4.8,
+      "h": 7.0,
+      "z": 0
+     },
+     "size": 0.5,
+     "az": 172,
+     "world_az": true,
+     "el": 4,
+     "move": "push",
+     "amount": 0.5
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180,
+     "path": [
+      [
+       0,
+       -10.6,
+       13.95,
+       180
+      ],
+      [
+       0.15,
+       -10.6,
+       13.95,
+       180
+      ],
+      [
+       0.2,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       0.25,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       0.30000000000000004,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       0.35000000000000003,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       0.4,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       0.47000000000000003,
+       -10.6,
+       13.95,
+       180
+      ],
+      [
+       0.75,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       0.8,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       0.85,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       0.9,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       0.95,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       1.02,
+       -10.6,
+       13.95,
+       180
+      ],
+      [
+       1.3,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       1.35,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       1.4000000000000001,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       1.4500000000000002,
+       -10.5,
+       13.95,
+       181.6
+      ],
+      [
+       1.5,
+       -10.7,
+       13.95,
+       178.4
+      ],
+      [
+       1.57,
+       -10.6,
+       13.95,
+       180
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock_0",
+     0.2,
+     1.3
+    ],
+    [
+     "wood_knock_2",
+     0.75,
+     1.4
+    ],
+    [
+     "ui_scratch_3",
+     1.0,
+     1.0
+    ],
+    [
+     "wood_knock_3",
+     1.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "text": "J'ai regardé la photo de classe.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ],
+    "sacha": [
+     0,
+     -13,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "walk",
+     "at": -0.25,
+     "to": [
+      0,
+      -18.5
+     ]
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.42,
+     "az": 176,
+     "world_az": true,
+     "height": "chest",
+     "el": 6,
+     "follow": true,
+     "face_y": 0.4
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Vingt-quatre élèves. Personne en trop. Et à côté de nous, la maîtresse.",
+   "set": "classe",
+   "place": {},
+   "life": [
+    0,
+    0
+   ],
+   "do": [],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 1.9,
+        "y": -25.1,
+        "w": 4.4,
+        "h": 3.8,
+        "z": 5.8
+       },
+       "size": 0.5,
+       "az": 0,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w4",
+       "on": {
+        "x": 0.7,
+        "y": -25.1,
+        "w": 4.4,
+        "h": 3.8,
+        "z": 5.8
+       },
+       "size": 0.5,
+       "az": 0,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w9",
+       "on": {
+        "x": -3.5,
+        "y": -25.1,
+        "w": 1.9,
+        "h": 2.6,
+        "z": 5.4
+       },
+       "size": 0.5,
+       "az": 0,
+       "world_az": true,
+       "el": 0
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Sauf que… ce n'était pas elle.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     9.5,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": -3.5,
+        "y": -25.1,
+        "w": 1.9,
+        "h": 2.6,
+        "z": 5.4
+       },
+       "size": 0.5,
+       "az": 0,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w1",
+       "on": {
+        "x": -3.4,
+        "y": -25.1,
+        "w": 1.3,
+        "h": 1.5,
+        "z": 5.9
+       },
+       "size": 0.55,
+       "az": 0,
+       "world_az": true,
+       "el": 0
+      }
+     ]
+    },
+    {
+     "at": "w2",
+     "on": "prof",
+     "size": 0.4,
+     "az": 180,
+     "world_az": true,
+     "height": "chest",
+     "el": 3,
+     "move": "push",
+     "amount": 0.8
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true,
+    "craie": 0.7,
+    "kl": 0.16,
+    "exposure": -0.35,
+    "ambient": {
+     "color": "#6a7cc0",
+     "strength": 0.4
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     1.2
+    ],
+    [
+     "thud",
+     "w5",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Elle avait compté vingt-cinq, parce qu'elle s'était comptée.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "point",
+     "at": "w0",
+     "xy": [
+      -8,
+      0
+     ]
+    },
+    {
+     "who": "prof",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      8,
+      0
+     ]
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": 78,
+      "arms.twist": 62,
+      "arms.raise": 0
+     }
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": "w7",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 0.5,
+     "az": 172,
+     "world_az": true,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "prof",
+     "size": 0.85,
+     "az": 182,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.4,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "24 + 1",
+      6.6,
+      1.9,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w7",
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Je me suis levé.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "stand",
+     "at": 0.15
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e0",
+     "do": "look",
+     "at": 0.3,
+     "turn": -90.0
+    },
+    {
+     "who": "e3",
+     "do": "look",
+     "at": 0.42,
+     "turn": 90.0
+    },
+    {
+     "who": "e4",
+     "do": "look",
+     "at": 0.45999999999999996,
+     "turn": -47.89126959622056
+    },
+    {
+     "who": "e5",
+     "do": "look",
+     "at": 0.3,
+     "turn": -0.0
+    },
+    {
+     "who": "e6",
+     "do": "look",
+     "at": 0.33999999999999997,
+     "turn": 61.89373017919814
+    },
+    {
+     "who": "e7",
+     "do": "look",
+     "at": 0.38,
+     "turn": 71.4423623292389
+    },
+    {
+     "who": "e8",
+     "do": "look",
+     "at": 0.42,
+     "turn": -28.950995207466804
+    },
+    {
+     "who": "e9",
+     "do": "look",
+     "at": 0.45999999999999996,
+     "turn": -0.0
+    },
+    {
+     "who": "e11",
+     "do": "look",
+     "at": 0.33999999999999997,
+     "turn": 56.12146019489035
+    },
+    {
+     "who": "e12",
+     "do": "look",
+     "at": 0.38,
+     "turn": -20.243688145414072
+    },
+    {
+     "who": "e13",
+     "do": "look",
+     "at": 0.42,
+     "turn": -0.0
+    },
+    {
+     "who": "e14",
+     "do": "look",
+     "at": 0.45999999999999996,
+     "turn": 31.968842537327703
+    },
+    {
+     "who": "e15",
+     "do": "look",
+     "at": 0.3,
+     "turn": 44.7961012895332
+    },
+    {
+     "who": "e16",
+     "do": "look",
+     "at": 0.33999999999999997,
+     "turn": -15.461217740441901
+    },
+    {
+     "who": "e17",
+     "do": "look",
+     "at": 0.38,
+     "turn": -0.0
+    },
+    {
+     "who": "e18",
+     "do": "look",
+     "at": 0.42,
+     "turn": 25.083594006190918
+    },
+    {
+     "who": "e19",
+     "do": "look",
+     "at": 0.45999999999999996,
+     "turn": 36.67434966957316
+    },
+    {
+     "who": "e20",
+     "do": "look",
+     "at": 0.3,
+     "turn": -12.477166642005706
+    },
+    {
+     "who": "e21",
+     "do": "look",
+     "at": 0.33999999999999997,
+     "turn": -0.0
+    },
+    {
+     "who": "e22",
+     "do": "look",
+     "at": 0.38,
+     "turn": 20.52932144376338
+    },
+    {
+     "who": "e23",
+     "do": "look",
+     "at": 0.42,
+     "turn": 30.784146526326445
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.5,
+     "az": -14,
+     "world_az": true,
+     "height": "chest",
+     "el": -2,
+     "face_y": 0.38,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Et vous, maîtresse C'est quoi, votre souvenir avec nous",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ],
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "worried",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "angry",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "point",
+     "at": 0.05,
+     "xy": [
+      0,
+      11.4
+     ]
+    },
+    {
+     "who": "sacha",
+     "do": "talk",
+     "at": "w3",
+     "until": "w5",
+     "mood": "angry"
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "blank",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.62,
+     "az": 10,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 2,
+     "face_y": 0.38
+    },
+    {
+     "at": "w5",
+     "on": "prof",
+     "size": 0.62,
+     "az": 178,
+     "world_az": true,
+     "height": "chest",
+     "face_y": 0.38,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Son sourire s'est agrandi.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "smug",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "grin",
+     "at": "w1",
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": "w3",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 1.0,
+     "az": 180,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.42,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true,
+    "kl": 0.25
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch_2",
+     "w3",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Trop agrandi.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "grow",
+     "at": 0.08,
+     "to": 1.7,
+     "dur": 0.9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 0,
+        "y": 11.4,
+        "w": 4,
+        "h": 6,
+        "z": 0
+       },
+       "size": 0.62,
+       "az": 176,
+       "world_az": true,
+       "el": -2
+      },
+      {
+       "at": 0.9,
+       "on": {
+        "x": 0,
+        "y": 11.4,
+        "w": 4,
+        "h": 9.6,
+        "z": 0
+       },
+       "size": 0.72,
+       "az": 176,
+       "world_az": true,
+       "el": -2
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true,
+    "kl": 0.16
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.1,
+     1.2
+    ],
+    [
+     "metal_heavy_3",
+     0.4,
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Bien joué, Sacha.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "grow",
+     "at": -1.5,
+     "to": 1.7,
+     "dur": 0.1
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "look",
+     "at": 0.1,
+     "turn": 14,
+     "nod": 8
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof",
+     "size": 1.05,
+     "az": 186,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.42,
+     "el": -4,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true,
+    "kl": 0.12,
+    "craie": 0.7,
+    "exposure": -0.3,
+    "ambient": {
+     "color": "#6a7cc0",
+     "strength": 0.4
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "La sonnerie a retenti.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "terror",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.1,
+     "nod": -15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": -9.6,
+        "y": 14.7,
+        "w": 2.3,
+        "h": 2.3,
+        "z": 7.45
+       },
+       "size": 0.3,
+       "az": 180,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w3",
+       "on": {
+        "x": -9.6,
+        "y": 14.7,
+        "w": 2.3,
+        "h": 2.3,
+        "z": 7.45
+       },
+       "size": 0.5,
+       "az": 180,
+       "world_az": true,
+       "el": 0
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    },
+    "minute": true
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "fire_alarm",
+     0.05,
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Elle a hurlé, et elle a disparu.",
+   "set": "classe",
+   "place": {
+    "prof": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof",
+     "do": "grow",
+     "at": -1.5,
+     "to": 1.7,
+     "dur": 0.1
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "scream",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "scream",
+     "at": 0.3,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "tremble",
+     "at": 0,
+     "until": "w3"
+    },
+    {
+     "who": "prof",
+     "do": "grow",
+     "at": "w4",
+     "to": 0.05,
+     "dur": 0.7
+    },
+    {
+     "who": "prof",
+     "do": "vanish",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 0,
+        "y": 11.4,
+        "w": 4,
+        "h": 9.8,
+        "z": 0
+       },
+       "size": 0.74,
+       "az": 176,
+       "world_az": true,
+       "el": 0
+      },
+      {
+       "at": "w3",
+       "on": {
+        "x": 0,
+        "y": 11.4,
+        "w": 4,
+        "h": 9.8,
+        "z": 0
+       },
+       "size": 0.8,
+       "az": 180,
+       "world_az": true,
+       "el": 0
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "classe_froide",
+    "textes": [
+     [
+      "PERDU",
+      7.0,
+      1.9,
+      "#ff3a2a"
+     ],
+     [
+      "PERDU",
+      5.1,
+      1.9,
+      "#ff3a2a"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": {
+     "color": "#a9b6da",
+     "start": 16.0,
+     "scale": 34.0,
+     "max": 0.6,
+     "sol": 0.92,
+     "haut": 4.2
+    }
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch_3",
+     "w0",
+     0.9
+    ],
+    [
+     "whoosh_2",
+     "w4",
+     1.2
+    ],
+    [
+     "thud",
+     "w6",
+     1.1
+    ]
+   ]
+  },
+  {
+   "text": "Basile et Inès étaient de retour.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "dizzy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "dizzy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "joy",
+     "at": "w3",
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "joy",
+     "at": "w3",
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "cheer",
+     "at": "w4",
+     "n": 1
+    },
+    {
+     "who": "e10",
+     "do": "cheer",
+     "at": "w4",
+     "n": 1
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "e2",
+     "size": 0.5,
+     "az": 12,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 6,
+     "face_y": 0.38
+    },
+    {
+     "at": "w2",
+     "on": "e10",
+     "size": 0.56,
+     "az": 34,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 8,
+     "face_y": 0.38
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.05,
+     0.8
+    ],
+    [
+     "sparkle",
+     "w2",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Et dans le placard, il y avait notre vraie maîtresse.",
+   "set": "classe",
+   "place": {
+    "prof2": [
+     -10.6,
+     13.6,
+     180
+    ],
+    "sacha": [
+     -6.4,
+     8.6,
+     40
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "dizzy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof2",
+     "do": "tremble",
+     "at": 0,
+     "until": "w4"
+    },
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "worried",
+     "at": "w4",
+     "body": false
+    },
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "happy",
+     "at": "w9",
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "joy",
+     "at": "w9",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": {
+      "x": -10.6,
+      "y": 13.0,
+      "w": 4.8,
+      "h": 7.0,
+      "z": 0
+     },
+     "size": 0.52,
+     "az": 166,
+     "world_az": true,
+     "el": 4
+    },
+    {
+     "at": "w6",
+     "on": "prof2",
+     "size": 0.85,
+     "az": 168,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 10,
+     "face_y": 0.4
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard_ouvert",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180,
+     "soft": true
+    }
+   ],
+   "sfx": [
+    [
+     "door_open_0",
+     0.05,
+     1.0
+    ]
+   ]
+  },
+  {
+   "text": "Vivante.",
+   "set": "classe",
+   "place": {
+    "prof2": [
+     0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof2",
+     "do": "cheer",
+     "at": 0,
+     "n": 1
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prof2",
+     "size": 0.66,
+     "az": 176,
+     "world_az": true,
+     "height": "chest",
+     "face_y": 0.38
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard_ouvert",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180,
+     "soft": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.05,
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "On était sauvés.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "stand",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "sacha",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e2",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e3",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e4",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "e5",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e6",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e7",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e8",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "e9",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e10",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e11",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e12",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "e13",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e14",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e15",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e16",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "e17",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e18",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e19",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e20",
+     "do": "cheer",
+     "at": 0.0,
+     "n": 2
+    },
+    {
+     "who": "e21",
+     "do": "cheer",
+     "at": 0.05,
+     "n": 2
+    },
+    {
+     "who": "e22",
+     "do": "cheer",
+     "at": 0.1,
+     "n": 2
+    },
+    {
+     "who": "e23",
+     "do": "cheer",
+     "at": 0.15000000000000002,
+     "n": 2
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.4,
+     "az": -8,
+     "world_az": true,
+     "height": "chest",
+     "el": 9
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Le lendemain, elle a recompté vingt-quatre.",
+   "set": "classe",
+   "place": {
+    "prof2": [
+     2.0,
+     11.4,
+     180
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof2",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      -8,
+      0
+     ]
+    },
+    {
+     "who": "prof2",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      8,
+      0
+     ]
+    },
+    {
+     "who": "prof2",
+     "do": "face",
+     "face": "joy",
+     "at": "w5",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": {
+        "x": 0.2,
+        "y": 11.4,
+        "w": 6.4,
+        "h": 8.2,
+        "z": 0
+       },
+       "size": 0.62,
+       "az": 180,
+       "world_az": true,
+       "el": 2
+      },
+      {
+       "at": "w5",
+       "on": {
+        "x": 0.2,
+        "y": 11.4,
+        "w": 6.4,
+        "h": 8.2,
+        "z": 0
+       },
+       "size": 0.66,
+       "az": 180,
+       "world_az": true,
+       "el": 2
+      }
+     ]
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Mardi 14 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ],
+     [
+      "24      ",
+      6.2,
+      1.7,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Ouf.",
+   "set": "classe",
+   "place": {
+    "e0": [
+     -9.6,
+     6.0,
+     0
+    ],
+    "sacha": [
+     -4.4,
+     6.0,
+     0
+    ],
+    "e2": [
+     4.4,
+     6.0,
+     0
+    ],
+    "e3": [
+     9.6,
+     6.0,
+     0
+    ],
+    "e4": [
+     -9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e5": [
+     -4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e6": [
+     4.4,
+     1.2999999999999998,
+     0
+    ],
+    "e7": [
+     9.6,
+     1.2999999999999998,
+     0
+    ],
+    "e8": [
+     -9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e9": [
+     -4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e10": [
+     4.4,
+     -3.4000000000000004,
+     0
+    ],
+    "e11": [
+     9.6,
+     -3.4000000000000004,
+     0
+    ],
+    "e12": [
+     -9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e13": [
+     -4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e14": [
+     4.4,
+     -8.100000000000001,
+     0
+    ],
+    "e15": [
+     9.6,
+     -8.100000000000001,
+     0
+    ],
+    "e16": [
+     -9.6,
+     -12.8,
+     0
+    ],
+    "e17": [
+     -4.4,
+     -12.8,
+     0
+    ],
+    "e18": [
+     4.4,
+     -12.8,
+     0
+    ],
+    "e19": [
+     9.6,
+     -12.8,
+     0
+    ],
+    "e20": [
+     -9.6,
+     -17.5,
+     0
+    ],
+    "e21": [
+     -4.4,
+     -17.5,
+     0
+    ],
+    "e22": [
+     4.4,
+     -17.5,
+     0
+    ],
+    "e23": [
+     9.6,
+     -17.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "e0",
+     "do": "sit",
+     "on": "p0",
+     "at": -0.25
+    },
+    {
+     "who": "sacha",
+     "do": "sit",
+     "on": "p1",
+     "at": -0.25
+    },
+    {
+     "who": "e2",
+     "do": "sit",
+     "on": "p2",
+     "at": -0.25
+    },
+    {
+     "who": "e3",
+     "do": "sit",
+     "on": "p3",
+     "at": -0.25
+    },
+    {
+     "who": "e4",
+     "do": "sit",
+     "on": "p4",
+     "at": -0.25
+    },
+    {
+     "who": "e5",
+     "do": "sit",
+     "on": "p5",
+     "at": -0.25
+    },
+    {
+     "who": "e6",
+     "do": "sit",
+     "on": "p6",
+     "at": -0.25
+    },
+    {
+     "who": "e7",
+     "do": "sit",
+     "on": "p7",
+     "at": -0.25
+    },
+    {
+     "who": "e8",
+     "do": "sit",
+     "on": "p8",
+     "at": -0.25
+    },
+    {
+     "who": "e9",
+     "do": "sit",
+     "on": "p9",
+     "at": -0.25
+    },
+    {
+     "who": "e10",
+     "do": "sit",
+     "on": "p10",
+     "at": -0.25
+    },
+    {
+     "who": "e11",
+     "do": "sit",
+     "on": "p11",
+     "at": -0.25
+    },
+    {
+     "who": "e12",
+     "do": "sit",
+     "on": "p12",
+     "at": -0.25
+    },
+    {
+     "who": "e13",
+     "do": "sit",
+     "on": "p13",
+     "at": -0.25
+    },
+    {
+     "who": "e14",
+     "do": "sit",
+     "on": "p14",
+     "at": -0.25
+    },
+    {
+     "who": "e15",
+     "do": "sit",
+     "on": "p15",
+     "at": -0.25
+    },
+    {
+     "who": "e16",
+     "do": "sit",
+     "on": "p16",
+     "at": -0.25
+    },
+    {
+     "who": "e17",
+     "do": "sit",
+     "on": "p17",
+     "at": -0.25
+    },
+    {
+     "who": "e18",
+     "do": "sit",
+     "on": "p18",
+     "at": -0.25
+    },
+    {
+     "who": "e19",
+     "do": "sit",
+     "on": "p19",
+     "at": -0.25
+    },
+    {
+     "who": "e20",
+     "do": "sit",
+     "on": "p20",
+     "at": -0.25
+    },
+    {
+     "who": "e21",
+     "do": "sit",
+     "on": "p21",
+     "at": -0.25
+    },
+    {
+     "who": "e22",
+     "do": "sit",
+     "on": "p22",
+     "at": -0.25
+    },
+    {
+     "who": "e23",
+     "do": "sit",
+     "on": "p23",
+     "at": -0.25
+    },
+    {
+     "who": "e0",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e2",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e3",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e4",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e5",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e6",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e7",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e8",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e9",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e10",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e11",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e12",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e13",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e14",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e15",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e16",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e17",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e18",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e19",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e20",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e21",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e22",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "e23",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "look",
+     "at": 0.3,
+     "nod": -10
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.6,
+     "az": 6,
+     "world_az": true,
+     "height": "shoulder",
+     "el": 4,
+     "face_y": 0.38
+    }
+   ],
+   "look": {
+    "base": "hall",
+    "textes": [
+     [
+      "Lundi 13 octobre",
+      7.95,
+      0.6,
+      "#f4fff8"
+     ]
+    ],
+    "porte": "fermee",
+    "photo": true,
+    "seul": false,
+    "haze": null
+   },
+   "props": [
+    {
+     "prop": "placard",
+     "pos": [
+      -10.6,
+      13.95,
+      0
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "text": "Puis mon petit frère est rentré de l'école.",
+   "set": "dining_room",
+   "place": {
+    "sacha": [
+     2.0,
+     3.5,
+     40
+    ],
+    "frere": [
+     -9,
+     3.5,
+     -90
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "frere",
+     "do": "grow",
+     "at": -1.5,
+     "to": 0.74,
+     "dur": 0.1
+    },
+    {
+     "who": "frere",
+     "do": "scurry",
+     "at": -0.25,
+     "to": [
+      -1.9,
+      3.5
+     ]
+    },
+    {
+     "who": "frere",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "wave",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "sacha",
+     "size": 0.5,
+     "az": -4,
+     "world_az": true,
+     "height": "chest",
+     "el": 5,
+     "side": 0.0
+    },
+    {
+     "at": "w3",
+     "on": {
+      "x": 0.1,
+      "y": 3.5,
+      "w": 6,
+      "h": 5.4,
+      "z": 0
+     },
+     "size": 0.5,
+     "az": 0,
+     "world_az": true,
+     "el": 4
+    }
+   ],
+   "look": {
+    "exposure": -0.55,
+    "bloom": 0.12,
+    "sat": 0.95
+   },
+   "props": []
+  },
+  {
+   "text": "Sacha, on a une nouvelle maîtresse.",
+   "set": "dining_room",
+   "place": {
+    "sacha": [
+     2.0,
+     3.5,
+     28
+    ],
+    "frere": [
+     -1.9,
+     3.5,
+     -22
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "frere",
+     "do": "grow",
+     "at": -1.5,
+     "to": 0.74,
+     "dur": 0.1
+    },
+    {
+     "who": "frere",
+     "do": "face",
+     "face": "joy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "frere",
+     "do": "talk",
+     "at": 0,
+     "until": "w4",
+     "mood": "happy"
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "sacha",
+     "do": "face",
+     "face": "shock",
+     "at": "w4",
+     "body": false
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "frere",
+     "size": 0.66,
+     "az": -14,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.38
+    },
+    {
+     "at": "w4",
+     "on": "sacha",
+     "size": 0.8,
+     "az": 16,
+     "world_az": true,
+     "height": "shoulder",
+     "face_y": 0.4,
+     "move": "push"
+    }
+   ],
+   "look": {
+    "exposure": -0.55,
+    "bloom": 0.12,
+    "sat": 0.95
+   },
+   "props": []
+  },
+  {
+   "text": "Elle te dit bonjour.",
+   "set": "dining_room",
+   "place": {
+    "frere": [
+     2.6,
+     3.4,
+     0
+    ],
+    "prof": [
+     -1.6,
+     -1.6,
+     -8
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "frere",
+     "do": "grow",
+     "at": -1.5,
+     "to": 0.74,
+     "dur": 0.1
+    },
+    {
+     "who": "frere",
+     "do": "face",
+     "face": "happy",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "face",
+     "face": "sourire",
+     "at": 0,
+     "body": false
+    },
+    {
+     "who": "prof",
+     "do": "grow",
+     "at": -1.5,
+     "to": 1.25,
+     "dur": 0.1
+    },
+    {
+     "who": "prof",
+     "do": "wave",
+     "at": "w2",
+     "face": "sourire"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "ride": [
+      {
+       "at": 0,
+       "on": "frere",
+       "size": 0.42,
+       "az": 4,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.4
+      },
+      {
+       "at": "w2",
+       "on": "prof",
+       "size": 0.55,
+       "az": 0,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.4
+      },
+      {
+       "at": "w3+0.7",
+       "on": "prof",
+       "size": 1.0,
+       "az": 0,
+       "world_az": true,
+       "height": "shoulder",
+       "face_y": 0.42
+      }
+     ]
+    }
+   ],
+   "look": {
+    "exposure": -1.5,
+    "bloom": 0.1,
+    "sat": 0.8,
+    "ambient": {
+     "color": "#4a5cb0",
+     "strength": 0.5
+    }
+   },
+   "props": [],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     1.2
+    ],
+    [
+     "thud",
+     "w3+0.7",
+     1.2
+    ]
+   ]
+  }
+ ]
+}

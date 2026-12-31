@@ -744,7 +744,7 @@ def visage(expr, c):
 
     ex, ey = 118, 480
     grands = {"shock": (76, 82, 23), "terror": (80, 90, 14), "scream": (76, 84, 16), "worried": (64, 70, 25), "sad": (58, 60, 25), "teary": (64, 68, 28),
-              "angry": (66, 58, 23), "furious": (68, 56, 18), "sus": (64, 38, 23), "evil": (62, 42, 20), "peek": (62, 66, 24), "blank": (60, 66, 9)}
+              "angry": (66, 58, 23), "furious": (68, 56, 18), "sus": (64, 38, 23), "evil": (62, 42, 20), "peek": (62, 66, 24), "blank": (60, 66, 9), "sourire": (74, 80, 11)}
     for s in (-1, 1):
         x, y = 512 + s * ex, ey
         if expr in grands:
@@ -817,6 +817,20 @@ def visage(expr, c):
         ouverte(512, my - 30, 84, 92, True, True)
     elif expr in ("grin", "evil"):
         ouverte(512, my - 16, 88, 56, True, True)
+    elif expr == "sourire":                             # le sourire du monstre : beaucoup trop large, plein de dents
+        m = Image.new("L", im.size, 0)
+        haut = [(512 + x, my - 62 + 92 * (1 - (x / 262) ** 2)) for x in range(-262, 263, 6)]
+        basl = [(512 + x, my - 62 + 214 * (1 - (x / 262) ** 2)) for x in range(262, -263, -6)]
+        ImageDraw.Draw(m).polygon(P(*[q for p in haut + basl for q in p]), fill=255)
+        q = Image.new("RGBA", im.size, (246, 240, 226, 255))
+        e = ImageDraw.Draw(q)
+        for x in range(-240, 241, 40):
+            e.line(P(512 + x, my - 80, 512 + x * .93, my + 170), fill=(70, 40, 44), width=6 * S)
+        mil = [(512 + x, my - 62 + 153 * (1 - (x / 262) ** 2)) for x in range(-262, 263, 6)]
+        e.line(P(*[v for p in mil for v in p]), fill=(70, 40, 44), width=7 * S)
+        im.paste(q, (0, 0), m)
+        trait(haut, 13)
+        trait(basl, 13)
     elif expr == "talk":
         ouverte(512, my - 6, 54, 54, True, True)
     elif expr in ("shock", "peek"):
@@ -843,7 +857,7 @@ def visage(expr, c):
     return im.resize((1024, 1024), L)
 
 
-EXPR = "angry blank blushing cry dizzy evil furious grin happy joy love neutral pain peek sad scream shock sleep smug sob sus talk teary terror worried".split()
+EXPR = "angry blank blushing cry dizzy evil furious grin happy joy love neutral pain peek sad scream shock sleep smug sob sourire sus talk teary terror worried".split()
 
 
 # ------------------------------------------------------------------ assemblage

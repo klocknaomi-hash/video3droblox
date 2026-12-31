@@ -32,4 +32,5 @@ c.ortho_scale = max(W, H); o.location = (0, 60, H / 2 - .55); o.rotation_euler =
 px = int(os.environ.get("PX", "300"))
 sc.render.resolution_x, sc.render.resolution_y = int(col * px), int(lig * px * 1.32)
 sc.render.filepath = out
+sc.render.film_transparent = bool(os.environ.get("TRANSPARENT"))
 bpy.ops.render.render(write_still=True)
