@@ -2,13 +2,14 @@
 
     python3 tools/kit_installer_ep04.py story-kit
 
-Ajoute : la salle de classe, les places assises, le mode RAPIDE (ombres allégées, pour machine sans carte graphique)
+Ajoute : la salle de classe, les places assises, nos personnages (personnages/), le mode RAPIDE (ombres allégées, pour machine sans carte graphique)
 et le clip « eleve_en_trop_complet ». Rendu ensuite, depuis le dossier du kit :
     RAPIDE=1 python3 bounce/tools/story_render.py bounce/clips/eleve_en_trop_complet --res 1080x1920 --samples 4 --quality preview --jobs 2
 Sous Linux, avant un long rendu : sysctl -w vm.max_map_count=4000000 (sinon Blender plante après une dizaine d'images).
 """
 import os
 import shutil
+import subprocess
 import sys
 
 K = sys.argv[1]
@@ -42,6 +43,17 @@ patch("bounce/render/blender_render.py", "RAPIDE", [
             _o.data.shadow_maximum_resolution = 0.1
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath""")])
+patch("bounce/render/blender_render.py", "nos personnages", [
+    ("def face_image(fname):\n    if fname not in face_imgs:\n        p = os.path.join(FACES, ", """def face_image(fname, orig=None):
+    d = os.path.join(os.path.dirname(bpy.path.abspath(orig.filepath)), "faces") if orig else ""   # nos personnages ont leurs visages
+    if not os.path.isdir(d):
+        d = FACES
+    if (d, fname) not in face_imgs:
+        p = os.path.join(d, """),
+    ("        face_imgs[fname] = bpy", "        face_imgs[d, fname] = bpy"),
+    ("    return face_imgs[fname]", "    return face_imgs[d, fname]"),
+    ("(face_image(fn) if fn else None) or orig", "(face_image(fn, orig) if fn else None) or orig")])
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "personnages", "creer.py"), K], check=True)
 acc = open(os.path.join(D, "accessoires.py"), encoding="utf8").read()
 patch("bounce/render/proplib.py", "def manteau", [("def puddle(k):", acc[acc.index("def manteau"):] + "def puddle(k):"),
                                                   ('    "statue_broken puddle ', '    "manteau vomi statue_broken puddle ')])
