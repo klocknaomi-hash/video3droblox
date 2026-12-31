@@ -6,12 +6,14 @@ import { DECORS_EP02 } from './lib/sets_ep02.js';
 import { SHOTS as S1 } from './episodes/ep01.js';
 import { SHOTS as S2 } from './episodes/ep02.js';
 import { SHOTS as S3 } from './episodes/ep03.js';
+import { SHOTS as S4 } from './episodes/ep04.js';
+import { DECORS_EP04, photoPrete } from './lib/sets_ep04.js';
 import { DECORS_EP03 } from './lib/sets_ep03.js';
 import { DECORS_EP03B } from './lib/sets_ep03b.js';
-const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03, ...DECORS_EP03B };
+const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03, ...DECORS_EP03B, ...DECORS_EP04 };
 
 const q = new URLSearchParams(location.search);
-const SHOTS = { '02': S2, '03': S3 }[q.get('ep')] || S1;
+const SHOTS = { '02': S2, '03': S3, '04': S4 }[q.get('ep')] || S1;
 const W = +(q.get('w') || 1080), H = Math.round(W * 16 / 9), FPS = 30;
 const r = makeRenderer(W, H);
 document.body.appendChild(r.domElement);
@@ -26,7 +28,7 @@ function enter(shot) {
   scene.add(set.group); set.light(scene, r);
   const ctx = {};
   ctx.scene = scene;
-  const cast = shot.build(ctx, scene) || [];
+  const cast = shot.build(ctx, scene, set) || [];
   cast.forEach((c) => { scene.add(c.root); if (c.root.scale.x < 0.5) c.root.traverse((o) => { o.receiveShadow = false; o.castShadow = false; }); });
   cur = { shot, scene, set, ctx };
 }
@@ -53,4 +55,5 @@ window.renderFrame = (n) => {
   draw(t);
   return blurCanvas.toDataURL('image/jpeg', 0.92);
 };
+await photoPrete;   // photo de classe de l'épisode 04, décodée avant le premier rendu
 window.READY = true;

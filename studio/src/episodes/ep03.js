@@ -828,3 +828,5 @@ export const SHOTS = [
   } },
 ];
 for (const s of SHOTS) { s.t0 = s.a === 0 ? 0 : w(s.a); s.t1 = s.b === 'fin' ? DURATION : w(s.b); }
+// Aides reprises par les épisodes suivants
+export { place, headOf, handOf, fwd, camMove, closeUp, hold, sitOn };

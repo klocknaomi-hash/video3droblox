@@ -1,4 +1,4 @@
-# Épisode 04 — « L'élève en trop » · Découpage plan par plan (à valider)
+# Épisode 04 — « L'élève en trop » · Découpage plan par plan (validé)
 
 **Durée :** 1 min 55, 58 plans, soit un plan toutes les 2,0 s. Les temps sont calés au mot près sur la voix off.
 
