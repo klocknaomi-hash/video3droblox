@@ -13,10 +13,13 @@ import random
 import sys
 
 import numpy as np
+from scipy.ndimage import gaussian_filter
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-PX = 220                       # pixels par unité
+PX = 256                       # pixels par unité
 L = Image.LANCZOS
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cheveux as CH  # noqa: E402
 
 
 def rgb(c, k=1.0):
@@ -159,314 +162,46 @@ def anneau(g, c, R, r, axe="z", n=22, m=8):
     g.add(vs, ns, us, fs)
 
 
-# ------------------------------------------------------------------ cheveux (tête : 1.24 x 1.2 x 1.16)
-
-TX, TY, TZ = 1.24, 1.2, 1.16
+TX, TY, TZ = 1.24, 1.2, 1.24               # la tête
 
 
-def cheveux(style, rng):
-    g = Geo()
-    hx, hy, hz = TX / 2, TY / 2, TZ / 2
+def tour_rond(g, prof, rx, rz, e=2.8, m=36, uv=None, c=(0, 0, 0), garde=None):
+    """Forme tournée : prof = [(rayon 0..1, hauteur)], contour entre cercle et carré."""
+    vs, ns, us, fs, ok = [], [], [], [], []
+    for i, (r, y) in enumerate(prof):
+        r0, y0 = prof[max(0, i - 1)]
+        r1, y1 = prof[min(len(prof) - 1, i + 1)]
+        nr, ny = -(y1 - y0), (r1 - r0) * rx
+        for j in range(m + 1):
+            a = 2 * math.pi * j / m
+            q, z = math.sin(a), math.cos(a)
+            f = (abs(q) ** e + abs(z) ** e) ** (-1 / e)
+            p = np.array((q * f * rx * r, y, z * f * rz * r))
+            n = np.array((math.copysign(abs(q * f) ** (e - 1), q) * nr, ny, math.copysign(abs(z * f) ** (e - 1), z) * nr))
+            vs.append(p + np.array(c))
+            ns.append(n / (np.linalg.norm(n) + 1e-9))
+            us.append(uv(p, j / m, i / (len(prof) - 1)) if uv else (.5, .5))
+            ok.append(garde is None or garde(p))
+    for i in range(len(prof) - 1):
+        for j in range(m):
+            a = i * (m + 1) + j
+            q = (a, a + m + 1, a + m + 2, a + 1)
+            if all(ok[k] for k in q):
+                fs += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+    g.add(vs, ns, us, fs)
 
-    def coque(bas_cote, bas_dos, front=0.30, ep=0.07):
-        def keep(p, f):
-            if p[2] < -hz * 0.62:
-                return p[1] > front
-            lim = bas_cote + (bas_dos - bas_cote) * (p[2] + hz * 0.62) / (hz * 1.62)
-            return p[1] > lim
-        a = bloc((TX + 2 * ep, TY + 2 * ep, TZ + 2 * ep), 0.36, 9, keep=keep,
-                 uvmap=lambda f, s, t, p: (0.05 + 0.9 * ((s * 2.0) % 1.0), 0.05 + 0.5 * max(0, min(1, (0.7 - p[1]) / 1.3))))
-        g.add(a.v, a.n, a.u, a.f)
 
-    def frange(n, bas, w, dev=0.0, bruit=0.05, xs=(-0.52, 0.52)):
-        i0 = len(g.u)
-        for i in range(n):
-            x = xs[0] + (xs[1] - xs[0]) * (i + 0.5) / n
-            b = bas + rng.uniform(-bruit, bruit)
-            meche(g, [(x * 0.75, hy + 0.05, -0.18), (x * 0.95 + dev * 0.4, hy + 0.16, -hz - 0.12), (x + dev, b, -hz - 0.09)], w, w * 0.45, 0.42, up=(x * 0.3, 0.4, -1))
-        for q in g.u[i0:]:
-            q[1] *= 0.5
-
-    def tour(bas, w, n=7, bas_dos=None, ecart=0.05, z0=-0.42, bruit=0.05):
-        """Mèches tout autour : côtés puis dos."""
-        bd = bas if bas_dos is None else bas_dos
-        for s in (-1, 1):
-            for i in range(n):
-                z = z0 + (hz - 0.02 - z0) * i / (n - 1)
-                b = bas + (bd - bas) * i / (n - 1) + rng.uniform(-bruit, bruit)
-                meche(g, [(s * 0.35, hy + 0.02, z * 0.7), (s * (hx + 0.17), hy * 0.9, z), (s * (hx + 0.1), 0.0, z * 1.02), (s * (hx + ecart), b, z)], w, w * 0.6, 0.5, up=(s, 0.1, 0))
-        for i in range(n):
-            x = -hx + 0.06 + (2 * hx - 0.12) * i / (n - 1)
-            meche(g, [(x * 0.6, hy + 0.02, 0.2), (x, hy * 0.95, hz + 0.17), (x, 0.0, hz + 0.1), (x, bd + rng.uniform(-bruit, bruit), hz + ecart)], w, w * 0.6, 0.5, up=(0, 0.1, 1))
-
-    if style == "ebouriffe":                       # Sacha : court, en bataille
-        coque(-0.02, -0.25)
-        tour(-0.02, 0.17, 6, -0.3)
-        frange(6, 0.24, 0.17, 0.10, 0.07)
-        for i in range(17):
-            a = rng.uniform(0, 2 * math.pi)
-            q = rng.uniform(0.1, 0.42)
-            x, z = q * math.cos(a), q * math.sin(a)
-            meche(g, [(x, hy - 0.02, z), (x * 1.5, hy + 0.24, z * 1.4), (x * 2.3 + rng.uniform(-.1, .1), hy + rng.uniform(0.12, 0.34), z * 2.1)], 0.17, 0.03, 0.6, up=(0.1, 1, 0.1))
-    elif style == "long":                          # Inès : longs, frange droite
-        coque(-0.5, -0.55)
-        tour(-1.05, 0.17, 8, -1.45, 0.06, -0.46)
-        frange(7, 0.21, 0.125, 0.0, 0.015)
-    elif style == "cote":                          # Tom : raie sur le côté
-        coque(0.02, -0.2)
-        tour(0.05, 0.16, 6, -0.25)
-        for i in range(7):
-            z = -hz - 0.02 + i * 0.13
-            meche(g, [(-0.42, hy + 0.04, z), (0.1, hy + 0.34 - i * 0.02, z - 0.06), (0.62, hy + 0.02 - 0.05 * (i < 2), z - 0.02)], 0.17, 0.09, 0.55, up=(0, 1, -0.3))
-        frange(5, 0.34, 0.15, 0.16, 0.03, (-0.35, 0.45))
-    elif style == "boucles":                       # Malo : boucles serrées
-        coque(0.12, -0.2, 0.36)
-        for i in range(210):
-            a, b = rng.uniform(0, 2 * math.pi), math.acos(rng.uniform(-0.25, 1))
-            d = np.array((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a)))
-            p = d * np.array((hx + 0.1, hy + 0.14, hz + 0.1)) * (1 + 0.12 * max(0, d[1]))
-            p = np.sign(p) * np.minimum(abs(p) * 1.18, np.array((hx + 0.12, hy + 0.2, hz + 0.12)))
-            if p[1] < 0.1 or (p[2] < -0.35 and p[1] < 0.42):
-                continue
-            boule(g, p, rng.uniform(0.11, 0.17), n=5)
-    elif style == "afro":
-        for i in range(300):
-            a, b = rng.uniform(0, 2 * math.pi), math.acos(rng.uniform(-0.5, 1))
-            d = np.array((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a)))
-            p = d * np.array((0.88, 0.86, 0.84)) + np.array((0, 0.22, 0.06))
-            if p[2] < -0.36 and p[1] < 0.44:
-                continue
-            boule(g, p, rng.uniform(0.15, 0.21), n=5)
-        coque(-0.1, -0.35, 0.34)
-    elif style == "chignons":                      # Jade : deux chignons, mèches fines
-        coque(-0.1, -0.35, 0.34)
-        tour(0.0, 0.15, 6, -0.4)
-        frange(3, 0.27, 0.16, -0.12, 0.02, (-0.55, -0.05))
-        frange(3, 0.27, 0.16, 0.12, 0.02, (0.05, 0.55))
-        for s in (-1, 1):
-            c = np.array((s * 0.46, hy + 0.27, 0.08))
-            boule(g, c, 0.27)
-            for k in range(5):
-                a = k / 5 * 2 * math.pi
-                meche(g, [c + np.array((math.cos(a) * .26, -0.1, math.sin(a) * .26)), c + np.array((math.cos(a + 1) * .36, 0.12, math.sin(a + 1) * .36)), c + np.array((math.cos(a + 2) * .1, 0.29, math.sin(a + 2) * .1))], 0.09, 0.05, 0.6, up=(math.cos(a), 0.4, math.sin(a)))
-            meche(g, [(s * 0.6, 0.45, -0.52), (s * 0.78, 0.2, -0.6), (s * 0.68, -0.38, -0.55)], 0.09, 0.03, 0.6)
-    elif style == "bol":                           # Basile : coupe au bol
-        coque(-0.05, -0.25, 0.3)
-        tour(-0.08, 0.17, 7, -0.28, 0.12, -0.5, 0.015)
-        frange(7, 0.2, 0.13, 0.0, 0.01)
-    elif style == "chignon":                       # la maîtresse : chignon serré
-        coque(-0.12, -0.42, 0.33, 0.06)
-        for i in range(9):
-            x = -0.5 + i * 0.125
-            meche(g, [(x, 0.36, -hz - 0.05), (x * 0.95, hy + 0.2, -0.3), (x * 0.4, hy + 0.12, 0.42)], 0.11, 0.09, 0.45, up=(0, 1, -0.4))
-        for s in (-1, 1):
-            for i in range(5):
-                y = 0.38 - i * 0.14
-                meche(g, [(s * (hx + 0.05), y, -0.5 + i * 0.06), (s * (hx + 0.12), y + 0.05, 0.1), (s * 0.2, 0.3, hz + 0.12)], 0.11, 0.08, 0.45, up=(s, 0, 0.2))
-        c = np.array((0, 0.52, hz + 0.2))
-        boule(g, c, 0.3)
-        for k in range(7):
-            a = k / 7 * 2 * math.pi
-            e = lambda q, r, z: c + np.array((math.cos(a + q) * r, math.sin(a + q) * r, z))
-            meche(g, [e(0, .28, -0.05), e(.9, .36, .2), e(1.9, .06, .33)], 0.1, 0.05, 0.6, up=e(0.9, 1, 0.6) - c)
-    elif style == "carre":                         # maîtresse 2 : carré ondulé
-        coque(-0.35, -0.45, 0.33)
-        tour(-0.72, 0.18, 7, -0.78, 0.16, -0.46, 0.03)
-        for i in range(6):
-            z = -hz - 0.02 + i * 0.13
-            meche(g, [(0.3, hy + 0.05, z), (-0.2, hy + 0.3, z - 0.08), (-0.66, hy - 0.1, z - 0.02)], 0.17, 0.1, 0.5, up=(0, 1, -0.3))
-        frange(4, 0.3, 0.17, -0.18, 0.03, (-0.4, 0.3))
-        meche(g, [(0.3, hy, -0.5), (0.62, 0.45, -0.68), (0.62, 0.0, -0.56)], 0.15, 0.05, 0.5)
-    elif style == "queue":                         # queue de cheval haute
-        coque(-0.1, -0.4, 0.33)
-        frange(6, 0.25, 0.14, 0.06, 0.03)
-        for s in (-1, 1):
-            meche(g, [(s * 0.55, 0.45, -0.5), (s * 0.76, 0.2, -0.56), (s * 0.68, -0.42, -0.5)], 0.1, 0.03, 0.6)
-        for i in range(9):
-            a = i / 9 * 2 * math.pi
-            o = np.array((math.cos(a) * 0.13, math.sin(a) * 0.1, 0))
-            meche(g, [np.array((0, 0.55, hz)) + o * 0.5, np.array((0, 0.9, hz + 0.5)) + o, np.array((0, 0.1, hz + 0.6)) + o * 2, np.array((0, -0.75, hz + 0.3)) + o], 0.14, 0.05, 0.7, up=(math.cos(a), 0.2, math.sin(a) + 0.8))
-        tour(-0.05, 0.14, 6, -0.4, 0.03)
-    elif style == "couettes":
-        coque(-0.1, -0.4, 0.33)
-        tour(-0.05, 0.14, 6, -0.4, 0.03)
-        frange(7, 0.22, 0.125, 0.0, 0.02)
-        for s in (-1, 1):
-            for i in range(7):
-                a = i / 7 * 2 * math.pi
-                o = np.array((math.cos(a) * 0.09, 0, math.sin(a) * 0.12))
-                meche(g, [np.array((s * 0.6, 0.35, 0.1)) + o, np.array((s * 1.05, 0.4, 0.12)) + o, np.array((s * 0.98, -0.2, 0.1)) + o * 1.6, np.array((s * 0.86, -0.85, 0.05)) + o], 0.14, 0.05, 0.7, up=(math.cos(a) + s * 0.4, 0, math.sin(a)))
-    elif style == "court":                         # très court
-        coque(0.05, -0.25, 0.38, 0.05)
-        for i in range(9):
-            x = -0.5 + i * 0.125
-            meche(g, [(x, 0.4, -hz - 0.04), (x, hy + 0.16, -0.35), (x, hy + 0.08, 0.3)], 0.1, 0.08, 0.5, up=(0, 1, -0.3))
-    elif style == "ondule":                        # mi-long ondulé
-        coque(-0.3, -0.5, 0.33)
-        for q in range(2):
-            tour(-0.55 - 0.2 * q, 0.19 - 0.03 * q, 6, -0.75 - 0.2 * q, 0.18 + 0.07 * q, -0.4, 0.1)
-        frange(5, 0.26, 0.18, 0.14, 0.05)
-    elif style == "tresses":                       # tresses collées et perles
-        coque(-0.1, -0.35, 0.34, 0.05)
-        for i in range(8):
-            x = -0.53 + i * 0.151
-            for k in range(9):
-                t = k / 8
-                a = -0.1 + t * 2.5
-                boule(g, (x, 0.18 + 0.52 * math.sin(a) + 0.02, -math.cos(a) * 0.66), 0.095, n=5)
-            for k in range(8):
-                boule(g, (x * 1.05, -0.1 - k * 0.12, hz + 0.1), 0.08, n=5)
-    elif style == "deux_chignons":                 # Naya
-        coque(-0.1, -0.35, 0.34, .05)
-        for s in (-1, 1):
-            for i in range(5):
-                meche(g, [(s * .03, .5 - i * .02, -hz - .05 + i * .2), (s * .3, hy + .12, -.4 + i * .18), (s * .5, hy + .1, -.05 + i * .06)], .12, .09, .5, up=(0, 1, -.4))
-            c = np.array((s * .66, hy + .22, .05))
-            for _ in range(46):
-                a, b = rng.uniform(0, 6.28), math.acos(rng.uniform(-1, 1))
-                boule(g, c + .27 * np.array((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a))), rng.uniform(.11, .15), n=5)
-            for k in range(9):
-                boule(g, (s * (.6 + .03 * math.sin(k)), .28 - k * .12, -hz + .02 - .03 * (k % 2)), .085 - .002 * k, (1, 1.1, 1), 5)
-    elif style in ("vague", "arriere", "pixie"):   # courts et coiffés
-        coque(0.0, -0.25, .33)
-        tour(0.02, .15, 6, -.28, .05, -.42, .03)
-        dev = {"vague": 1, "arriere": 0, "pixie": -1}[style]
-        for i in range(9):
-            q = i / 8
-            z = -hz - .04 + q * .75
-            if dev:
-                meche(g, [(-dev * .4, hy - .02, z), (dev * (.02 + .1 * q), hy + .42 - .12 * q, z - .1), (dev * (.66 + .05 * math.sin(i)), hy - .02 - .1 * (i < 3), z - .04)], .19, .08, .6, up=(0, 1, -.35))
-            else:
-                x = -.52 + q * 1.04
-                h = .5 - .75 * x * x + .05 * math.sin(i * 2.1)
-                meche(g, [(x * .86 - .06, .36, -hz - .03), (x * .95 + .1, hy + h, -hz + .02), (x * .9 + .12, hy + .06, .45)], .19 + .03 * math.sin(i * 1.7), .07, .7, 12, up=(x * .6, 1, -.6))
-                meche(g, [(x * .9, hy, -.2), (x + .1, hy + h * .8, .05), (x + .16, hy - .02, .58)], .16, .05, .7, up=(x * .6, 1, 0))
-        if dev:
-            frange(5, .31, .17, dev * .17, .04, (-.45, .4))
-    elif style == "longues_tresses":               # Imani
-        coque(-0.35, -0.5, .34, .05)
-        for i in range(17):
-            a = math.radians(-152 + i * 304 / 16)
-            x, z = math.sin(a) * (hx + .1), -math.cos(a) * (hz + .1)
-            x = max(-hx - .1, min(hx + .1, x * 1.25))
-            z = max(-hz - .02, min(hz + .1, z * 1.25))
-            z = -z if False else z
-            meche(g, [(x * .15, hy + .04, z * .15), (x * .8, hy + .15, z * .8), (x, .35, z)], .1, .09, .6, 7, 7)
-            av = z < -.35
-            if av and abs(x) < .5:
-                continue
-            bas = -.95 if av else -1.35
-            n = int((.35 - bas) / .115)
-            for k in range(n):
-                boule(g, (x * (1 + .012 * k) + .014 * (-1) ** k, .33 - k * .115, z), .088, (1, 1.05, 1), 5)
-    elif style == "boucles_souples":               # Jules, Félix, Noor, Sam : boucles volumineuses
-        coque(0.05, -0.25, .34)
-        for i in range(120):
-            a, b = rng.uniform(0, 6.28), math.acos(rng.uniform(-.15, 1))
-            e = np.array((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a)))
-            p = e * 1.25 * np.array((hx, hy, hz))
-            p = np.sign(p) * np.minimum(abs(p), np.array((hx + .04, hy + .06, hz + .03)))
-            if p[1] < .02 or (p[2] < -.3 and p[1] < .5):
-                continue
-            t = np.cross(e, (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1)))
-            t /= np.linalg.norm(t) + 1e-6
-            r = rng.uniform(.17, .25)
-            if p[2] < -.25:                        # devant : la boucle remonte, jamais sur le visage
-                t = np.array((t[0], abs(t[1]) * .5, min(t[2], 0)))
-            meche(g, [p, p + e * r + t * r * .4, p + e * r * .9 + t * r * 1.5, p + e * .02 + t * r * 1.25], .115, .05, .75, 8, 7, up=e)
-    elif style == "carre_frange":                  # Mina, Cass
-        coque(-0.5, -0.55, .3)
-        tour(-.72, .17, 9, -.74, .13, -.5, .012)
-        frange(9, .22, .105, 0, .008, (-.6, .6))
-    elif style == "ras":                           # Omar
-        g2 = bloc((TX + .08, TY + .1, TZ + .08), .3, 9, keep=lambda p, f: p[1] > (.36 if p[2] < -.35 else .12 if p[2] < 0 else -.2), uvmap=lambda f, s, t, p: (.3 + .2 * s, .7))
-        g.add(g2.v, g2.n, g2.u, g2.f)
-    elif style == "chignon_doux":                  # Alma
-        coque(-0.1, -0.4, .34)
-        for s in (-1, 1):
-            for i in range(7):
-                z = -hz - .02 + i * .12
-                meche(g, [(-s * .02 + .12, hy + .02, z), (s * .5, hy + .3, z - .02), (s * .72, .25 - .05 * i, z + .2)], .15, .1, .6, up=(s * .4, 1, -.3))
-            tour(-.12, .13, 5, -.38, .05)
-            break
-        for i in range(7):
-            z = -hz - .02 + i * .12
-            meche(g, [(.1, hy + .02, z), (-.4, hy + .3, z - .02), (-.72, .25 - .05 * i, z + .2)], .15, .1, .6, up=(-.4, 1, -.3))
-        c = np.array((0, hy + .28, .18))
-        boule(g, c, .24)
-        for k in range(8):
-            a = k / 8 * 6.28
-            e = lambda q, r, y: c + np.array((math.cos(a + q) * r, y, math.sin(a + q) * r))
-            meche(g, [e(0, .27, -.12), e(.9, .36, .1), e(1.9, .07, .27)], .1, .05, .6, up=e(.9, 1, .5) - c)
-    elif style == "couronne":                      # Célia : tresse en couronne
-        coque(-0.1, -0.4, .34, .05)
-        for i in range(7):
-            x = -.48 + i * .16
-            meche(g, [(x, .4, -hz - .03), (x, hy + .14, -.3), (x * .7, hy + .08, .4)], .13, .1, .5, up=(0, 1, -.4))
-        for i in range(34):
-            a = i / 34 * 2 * math.pi
-            x, z = math.sin(a) * (hx + .05), -math.cos(a) * (hz + .02)
-            y = .42 + .1 * math.cos(a)
-            q = .07 * (-1) ** i
-            boule(g, (x * 1.04, y + q, z * 1.04), .135, (1, .9, 1), 6)
-        for s in (-1, 1):
-            meche(g, [(s * .5, .4, -hz - .02), (s * .72, .1, -hz), (s * .62, -.32, -hz + .04)], .06, .02, .7)
-    elif style == "vague_mi":                      # Hana : volume sur le côté
-        coque(-.3, -.45, .33)
-        tour(-.5, .21, 7, -.6, .3, -.45, .06)
-        for i in range(8):
-            z = -hz - .05 + i * .13
-            meche(g, [(.42, hy, z), (-.05, hy + .44, z - .08), (-.86, hy - .02, z - .08), (-.98, -.34 - .07 * (i % 2), z - .02)], .22, .1, .7, up=(-.4, 1, -.3))
-            meche(g, [(.36, hy, z), (.62, hy + .16, z), (.88, .1, z), (.86, -.42, z)], .18, .08, .7)
-    elif style == "twists":                        # Malik
-        coque(0.05, -0.2, .38, .04)
-        for i in range(80):
-            x, z = rng.uniform(-.56, .56), rng.uniform(-.58, .54)
-            dome = .3 * (1 - (x / .62) ** 2 * .7) * (1 - (z / .62) ** 2 * .5) * rng.uniform(.7, 1.15)
-            lx, lz = x * 1.15 + rng.uniform(-.14, .14), z * 1.12 + rng.uniform(-.14, .1)
-            meche(g, [(x, hy - .06, z), (x * 1.1, hy + dome, z * 1.08), (lx, hy + dome * 1.05, lz)], .1, .075, .95, 7, 8, up=(.3, .3, -1))
-    elif style == "boucles_longues":               # Rosa
-        coque(-.4, -.5, .33)
-        for i in range(150):
-            a = rng.uniform(math.radians(38), math.radians(322))
-            y = rng.uniform(-.62, .62)
-            x, z = math.sin(a) * (hx + .22), -math.cos(a) * (hz + .16)
-            x, z = max(-hx - .2, min(hx + .2, x * 1.25)), max(-hz - .04, min(hz + .18, z * 1.25))
-            e = np.array((x, 0, z)) / math.hypot(x, z)
-            p = np.array((x, y, z))
-            r = rng.uniform(.16, .23)
-            meche(g, [p, p + e * r + np.array((0, .06, 0)), p + e * r + np.array((0, -.22, 0)), p + e * .03 + np.array((0, -.24, 0))], .17, .09, .75, 8, 7, up=e)
-        for s in (-1, 1):
-            for i in range(7):
-                z = -hz - .03 + i * .15
-                meche(g, [(.14, hy + .02, z), (.14 + s * .4, hy + .32, z - .05), (s * .86, .1, z)], .2, .15, .7, up=(s * .4, 1, -.3))
-    elif style == "roux_bonnet":                   # Pip : mèches qui dépassent du bonnet
-        coque(-.1, -.4, .2)
-        for s in (-1, 1):
-            for i in range(6):
-                z = -.52 + i * .17
-                meche(g, [(s * .6, .3, z), (s * .82, .1, z - .03), (s * .8, -.22 + .04 * (i % 2), z - .08)], .14, .04, .7)
-        for i in range(6):
-            x = -.5 + i * .2
-            meche(g, [(x, .36, -hz - .02), (x + .05, .3, -hz - .16), (x + .12, .12 + .05 * (i % 2), -hz - .08)], .13, .05, .6)
-    elif style == "afro_haut":                     # Bea
-        coque(-.05, -.35, .33, .05)
-        for i in range(150):
-            a, b = rng.uniform(0, 6.28), math.acos(rng.uniform(-.1, 1))
-            boule(g, np.array((math.sin(b) * math.cos(a) * .62, .62 + math.cos(b) * .5, .06 + math.sin(b) * math.sin(a) * .56)), rng.uniform(.13, .18), n=5)
-    elif style == "queue_haute":                   # Aya
-        coque(-.05, -.35, .33, .06)
-        for i in range(8):
-            x = -.52 + i * .149
-            meche(g, [(x, .37, -hz - .04), (x * .95, hy + .22, -.3), (x * .25, hy + .1, .48)], .12, .09, .5, up=(0, 1, -.4))
-        frange(3, .3, .13, -.12, .02, (-.5, -.05))
-        for s in (-1, 1):
-            meche(g, [(s * .52, .42, -hz), (s * .74, .1, -hz - .02), (s * .64, -.4, -hz + .05)], .08, .02, .7)
-        for i in range(12):
-            a = i / 12 * 6.28
-            o = np.array((math.cos(a) * .14, math.sin(a) * .1, 0))
-            meche(g, [np.array((.0, .62, hz)) + o * .5, np.array((.3, 1.1, hz + .45)) + o * 1.4, np.array((.95, .4, hz + .45)) + o * 2, np.array((.85, -.75, hz + .1)) + o], .15, .05, .75, 12, up=(math.cos(a), .2, math.sin(a) + .6))
-    return g
+def profil(h, r, n=5, haut=True, bas=True, k=1.):
+    """Profil d'un cylindre arrondi, de haut en bas. r = arrondi, en part du rayon et en hauteur."""
+    p = []
+    if haut:
+        p += [(0, h / 2)] + [(1 - r * (1 - math.sin(a)), h / 2 - r * .62 * (1 - math.cos(a))) for a in (math.pi / 2 * i / n for i in range(n + 1))]
+    else:
+        p += [(1, h / 2)]
+    p += [(k, y) for y in np.linspace(p[-1][1], -h / 2 + (r * .62 if bas else 0), 6)[1:]]
+    if bas:
+        p += [(k * (1 - r * (1 - math.cos(a))), -h / 2 + r * .62 * (1 - math.sin(a))) for a in (math.pi / 2 * i / n for i in range(1, n + 1))] + [(0, -h / 2)]
+    return p
 
 
 # ------------------------------------------------------------------ images
@@ -486,19 +221,80 @@ def ombre(im, forme, force, flou, clair=False):
 
 
 def tissu(w, h, col, seed, plis=5, grain=0.05):
-    im = Image.new("RGB", (w, h), rgb(col))
-    r = random.Random(seed)
-    for k in range(plis):
-        x, y = r.uniform(0, w), r.uniform(h * 0.15, h)
-        dx, dy = r.uniform(-0.5, 0.5) * w, r.uniform(0.05, 0.3) * h
-        ombre(im, lambda d: d.line([(x, y), (x + dx * .5, y + dy * .3), (x + dx, y + dy)], 255, 9, "curve"), 0.22, 7)
-        ombre(im, lambda d: d.line([(x + 6, y - 12), (x + dx * .5, y + dy * .3 - 12), (x + dx, y + dy - 12)], 255, 6, "curve"), 0.16, 6, True)
-    # dégradé doux et grain
-    g = np.asarray(im, np.float32)
-    yy = np.linspace(1.05, 0.88, h)[:, None, None]
-    n = (np.asarray(bruit(w, h, seed), np.float32)[..., None] / 255 - 0.5) * grain
-    n2 = (np.asarray(bruit(w, h, seed + 1, 24), np.float32)[..., None] / 255 - 0.5) * 0.07
-    return Image.fromarray(np.clip(g * (yy + n + n2), 0, 255).astype(np.uint8))
+    g = np.zeros((h, w, 3), np.float32) + np.array(rgb(col), np.float32)
+    n = (np.asarray(bruit(w, h, seed), np.float32)[..., None] / 255 - .5) * grain * 1.6
+    n2 = (np.asarray(bruit(w, h, seed + 1, 26), np.float32)[..., None] / 255 - .5) * .09
+    yy, xx = np.mgrid[0:h, 0:w]
+    tr = (((xx + yy) % 4 < 2) * .035 - .0175)[..., None]                 # trame fine
+    return Image.fromarray(np.clip(g * (1 + n + n2 + tr), 0, 255).astype(np.uint8))
+
+
+def relief(im, seed, genre="torse", force=1.):
+    """Peint les plis comme un tailleur : crêtes éclairées, creux sombres, tension depuis les coutures."""
+    w, h = im.size
+    r = random.Random(seed * 7 + 3)
+    m = Image.new("F", (w, h), 0)
+    H = np.zeros((h, w), np.float32)
+    def pli(pts, ep, v):
+        q = Image.new("L", (w, h), 0)
+        P = [np.array(p, float) for p in pts]
+        n = 14
+        prev = None
+        d = ImageDraw.Draw(q)
+        for i in range(n + 1):
+            t = i / n
+            p = (1 - t) ** 2 * P[0] + 2 * t * (1 - t) * P[1] + t * t * P[2]
+            e = max(1, ep * math.sin(math.pi * (.12 + .86 * t)))
+            if prev is not None:
+                d.line([tuple(prev), tuple(p)], 255, int(e) + 1)
+                d.ellipse([p[0] - e / 2, p[1] - e / 2, p[0] + e / 2, p[1] + e / 2], fill=255)
+            prev = p
+        return gaussian_filter(np.asarray(q, np.float32) / 255, max(3.2, ep * .62)) * v
+    if genre == "torse":
+        for s in (0, 1):
+            for i in range(5):                                          # tension sous les bras
+                x0 = w * (.02 if s == 0 else .98)
+                y0 = h * r.uniform(.12, .5)
+                dx = w * r.uniform(.2, .42) * (1 if s == 0 else -1)
+                H += pli([(x0, y0), (x0 + dx * .5, y0 + h * r.uniform(-.02, .05)), (x0 + dx, y0 + h * r.uniform(.05, .22))], r.uniform(9, 20), r.uniform(.6, 1.1))
+        for i in range(7):                                              # tissu qui casse à la taille
+            x, y = w * r.uniform(.05, .8), h * r.uniform(.66, .92)
+            H += pli([(x, y), (x + w * .1, y + h * r.uniform(.02, .06)), (x + w * r.uniform(.16, .34), y + h * r.uniform(-.05, .03))], r.uniform(9, 19), r.uniform(.5, 1.))
+    elif genre == "manche":
+        for i in range(9):
+            y = h * (r.uniform(.38, .62) if i < 5 else r.uniform(.1, .92))
+            a, b = (0, 1) if r.random() < .5 else (1, 0)
+            H += pli([(w * a, y), (w * .5, y + h * r.uniform(-.03, .06)), (w * (a + (b - a) * r.uniform(.55, .95)), y + h * r.uniform(-.13, .13))], r.uniform(9, 22), r.uniform(.5, 1.1))
+    elif genre == "jambe":
+        for i in range(4):                                              # moustaches en haut
+            y = h * (.05 + .05 * i)
+            H += pli([(w * (.98 if i % 2 else .02), y), (w * .5, y + h * .04), (w * (.25 if i % 2 else .75), y + h * r.uniform(.03, .08))], r.uniform(8, 15), .8)
+        for i in range(8):                                              # genou et bas qui tasse
+            y = h * (r.uniform(.4, .54) if i < 3 else r.uniform(.68, .86))
+            a = i % 2
+            H += pli([(w * a, y), (w * .5, y + h * r.uniform(.0, .05)), (w * (.15 + .7 * (1 - a)), y + h * r.uniform(-.06, .07))], r.uniform(9, 19), r.uniform(.6, 1.1))
+        H += pli([(w * .5, h * .1), (w * r.uniform(.42, .58), h * .4), (w * .5, h * .8)], 26, .4)
+    lum = H - np.roll(np.roll(H, 5, 0), 3, 1)                            # lumière venue du haut
+    occ = gaussian_filter(H, 13) - H
+    k = 1 + np.clip(np.where(lum > 0, lum * .62, lum * 1.0) - occ * .34 - gaussian_filter(np.abs(lum), 8) * .45, -.38, .15) * force
+    k = k * np.linspace(1.05, .90, h)[:, None]
+    a = np.asarray(im, np.float32)
+    a = a * k[..., None] + np.clip(k - 1, 0, 1)[..., None] * 25
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def contour(im, f=.36):
+    """Assombrit le pourtour de chaque face : c'est ce qui donne le volume."""
+    w, h = im.size
+    x = np.minimum(np.arange(w), np.arange(w)[::-1])[None, :]
+    y = np.minimum(np.arange(h), np.arange(h)[::-1])[:, None]
+    e = min(w, h)
+    k = (1 - f * np.exp(-x / (e * .035)) - f * .45 * np.exp(-x / (e * .13))) * (1 - f * .7 * np.exp(-y / (e * .03)))
+    a = np.asarray(im, np.float32)
+    lum = a.mean(-1, keepdims=True)
+    t = a * k[..., None]
+    t += (a - lum) * (1 - k[..., None]) * .25                             # ombres colorées, pas grises
+    return Image.fromarray(np.clip(t, 0, 255).astype(np.uint8))
 
 
 def bord_cote(im, y0, y1, col, pas=9):
@@ -543,6 +339,22 @@ def matiere(w, h, col, seed, tex):
                 for y in range(0, h, 13):
                     ombre(im, lambda e: e.line([(x + 8, y), (x + 17, y + 8), (x + 26, y)], 255, 3), .3, 1)
             ombre(im, lambda e: e.line([(x - 6, 0), (x - 6, h)], 255, 5), .32, 3)
+    if tex in ("maille", "laine", "tricot"):
+        yy, xx = np.mgrid[0:h, 0:w]
+        p = 9 if tex != "laine" else 6
+        v = np.abs((xx % p) - p / 2) / (p / 2)
+        z = ((yy + v * p * .55) % p) / p
+        k = 1 + (.5 - np.abs(z - .45) * 2) * .20 - (v > .82) * .13
+        im = Image.fromarray(np.clip(np.asarray(im, np.float32) * k[..., None], 0, 255).astype(np.uint8))
+    if tex == "jean":
+        yy, xx = np.mgrid[0:h, 0:w]
+        a = np.asarray(im, np.float32)
+        rr = np.random.default_rng(seed)
+        fil = np.asarray(bruit(w, h, seed + 4, 2), np.float32) / 255 - .5
+        k = 1 + (((xx + 2 * yy) % 6) < 2) * .10 + fil * .26
+        us = np.exp(-((xx / w - .5) / .24) ** 2) * (np.exp(-((yy / h - .30) / .22) ** 2)) * .55
+        a = a * k[..., None] + us[..., None] * (np.array((190, 208, 228)) - a) * .62
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     if tex == "carreaux":
         d = ImageDraw.Draw(im, "RGBA")
         for q in range(0, max(w, h), 34):
@@ -751,10 +563,9 @@ def torse(face, w, h, c, seed):
         if av:
             for s in (-1, 1):
                 d.line([(cx + s * w * .16, 0), (cx + s * 20, h)], rgb(c["c2"], .7), 9)
+    im = relief(im, seed, "torse" if face in ("front", "back") else "manche", {"costume": .55}.get(t, 1.))
     if face in ("front", "back"):
-        ombre(im, lambda q: q.ellipse([w * .26, -h * .09, w * .74, h * .06], fill=255), .4, 12)
-        for x in (0, w):
-            ombre(im, lambda q: q.line([(x, h * .1), (x, h)], 255, 18), .38, 10)
+        ombre(im, lambda q: q.ellipse([w * .24, -h * .1, w * .76, h * .07], fill=255), .5, 12)
     return im
 
 
@@ -784,9 +595,6 @@ def manche(face, w, h, c, seed):
     if c.get("bande_cote") and face in ("left", "right"):
         for x in (.36, .56):
             d.rectangle([w * x, 0, w * (x + .09), h], fill=rgb("#ffffff"))
-    for k in range(3):
-        y = h * (.3 + .2 * k)
-        ombre(im, lambda e: e.arc([-w * .3, y - 26, w * 1.1, y + 22], 20, 150, 255, 9), .24, 5)
     lon = c.get("manche", .8)
     if lon > .6:
         if c.get("bandes") is not None or c["haut"] in ("pull", "hoodie", "survet"):
@@ -796,60 +604,122 @@ def manche(face, w, h, c, seed):
     if c.get("revers"):
         d.rectangle([0, h * .8, w, h], fill=rgb(c["revers"]))
         ombre(im, lambda e: e.line([(0, h * .8), (w, h * .8)], 255, 9), .45, 5)
-    ombre(im, lambda e: e.line([(0, h), (w, h)], 255, 16), .4, 8)
-    return im
+    return relief(im, seed + ord(face[0]), "manche", {"costume": .6}.get(c["haut"], 1.))
 
 
 def bras(face, w, h, c, seed):
-    if c.get("sous_manche") and face not in ("top", "bottom"):
-        im = tissu(w, h, c["sous_manche"], seed, 4)
-        im.paste(peau_im(w, h, c).crop((0, int(h * .84), w, h)), (0, int(h * .84)))
-        bord_cote(im, int(h * .79), int(h * .84), c["sous_manche"])
+    im = peau_im(w, h, c)
+    if face == "bottom":
         return im
-    return peau_im(w, h, c)
+    lon = c.get("manche", .9)
+    if face == "top":
+        return manche(face, w, h, c, seed)
+    if c.get("sous_manche"):
+        q = relief(tissu(w, h, c["sous_manche"], seed, 4), seed + 5, "manche")
+        bord_cote(q, int(h * .84), int(h * .9), c["sous_manche"])
+        im.paste(q.crop((0, 0, w, int(h * .9))), (0, 0))
+    hc = int(h * lon)
+    im.paste(manche(face, w, hc, c, seed), (0, 0))
+    ombre(im, lambda d: d.line([(0, hc + 4), (w, hc + 4)], 255, 9), .5, 5)
+    if c.get("sous_manche"):
+        ombre(im, lambda d: d.line([(0, h * .9 + 4), (w, h * .9 + 4)], 255, 7), .4, 4)
+    if face == "front":                                                   # doigts
+        for x in (.27, .5, .73):
+            ombre(im, lambda d: d.line([(w * x, h * .955), (w * x, h)], 255, 4), .3, 2)
+    return im
+
+
+def chaussure(im, face, c, seed):
+    """Une basket (ou une chaussure de ville) peinte sur le bas de la jambe."""
+    w, h = im.size
+    cs = c.get("cs", "#f3efe7")
+    b = c.get("bottes")
+    y0 = int(h * (.70 if b else .835 if c.get("lacets", True) else .86))
+    q = tissu(w, h, cs, seed + 3, 2)
+    clair = sum(rgb(cs)) > 520
+    d = ImageDraw.Draw(q)
+    ds = rgb(cs, .74)
+    hs = h * .955
+    if face == "front":
+        d.rounded_rectangle([w * .08, h * .905, w * .92, h * 1.02], 30, fill=rgb(cs, 1.12 if not clair else 1), outline=ds, width=4)
+        ombre(q, lambda e: e.arc([w * .06, h * .895, w * .94, h * .99], 180, 360, 255, 7), .45, 4)
+        if c.get("lacets", True):
+            d = ImageDraw.Draw(q)
+            d.polygon([(w * .3, y0), (w * .7, y0), (w * .64, h * .915), (w * .36, h * .915)], fill=rgb(cs, .86))
+            for i, y in enumerate(np.linspace(y0 + 10, h * .905, 5 if b else 4)):
+                for s in (-1, 1):
+                    ombre(q, lambda e: e.line([(w * (.5 - s * .17), y + 4), (w * (.5 + s * .17), y + 16)], 255, 8), .4, 2)
+                    ImageDraw.Draw(q).line([(w * (.5 - s * .17), y), (w * (.5 + s * .17), y + 12)], rgb("#ffffff" if not clair else "#f8f6f1"), 6)
+    elif face in ("left", "right"):
+        av = (lambda t: 1 - t) if face == "right" else (lambda t: t)       # l'avant est du côté -z
+        av = av if face == "left" else av
+        X = lambda t: w * (1 - t if face == "left" else t)
+        d.line([(X(.45), y0 + 4), (X(.62), h * .90), (X(1), h * .905)], ds, 5, "curve")
+        for i in range(3):
+            d.line([(X(.30 + .09 * i), hs - 4), (X(.42 + .09 * i), h * .885)], rgb(c["c1"], .95) if c.get("lacets", True) else ds, 9)
+        couture(d, [(X(.05), h * .9), (X(.3), h * .9)], cs, .7)
+    else:
+        d.rectangle([w * .36, y0, w * .64, h * .90], fill=rgb(c["c1"]) if c.get("lacets", True) else ds)
+    d = ImageDraw.Draw(q)
+    d.rectangle([0, hs, w, h], fill=rgb(c.get("semelle", "#e9e5dc")))
+    d.line([(0, hs), (w, hs)], rgb(cs, .55), 5)
+    d.line([(0, h * .975), (w, h * .975)], rgb(c.get("semelle", "#e9e5dc"), .78), 3)
+    im.paste(q.crop((0, y0, w, h)), (0, y0))
+    ombre(im, lambda e: e.line([(0, y0 + 3), (w, y0 + 3)], 255, 10), .6, 5)
+    return im
 
 
 def jambe(face, w, h, c, seed):
     b, cb = c["bas"], c["cb"]
-    if face in ("top", "bottom"):
+    if face == "bottom":
+        im = Image.new("RGB", (w, h), rgb(c.get("semelle", "#cfc8ba"), .8))
+        d = ImageDraw.Draw(im)
+        for y in range(10, h, 22):
+            d.line([(10, y), (w * .5, y + 12), (w - 10, y)], rgb(c.get("semelle", "#cfc8ba"), .6), 6)
+        return im
+    if face == "top":
         return tissu(w, h, cb if b != "jupe" else c["peau"], seed, 1)
     if b == "jupe":
         im = peau_im(w, h, c)
-        ch = tissu(w, h, c.get("collant", "#f5efe2"), seed, 2)
-        z = 0 if c.get("collant") else int(h * .56)
+        ch = relief(tissu(w, h, c.get("collant", "#f5efe2"), seed, 2), seed, "jambe", .35)
+        z = 0 if c.get("collant") else int(h * .52)
         im.paste(ch.crop((0, z, w, h)), (0, z))
-        return im
+        if z:
+            bord_cote(im, z, z + int(h * .05), "#f5efe2")
+        return chaussure(im, face, c, seed)
     im = matiere(w, h, cb, seed, c.get("tex_b", "jean" if b == "jean" else "toile"))
     d = ImageDraw.Draw(im)
-    if b == "jean":
-        m = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(m).ellipse([w * .22, h * .2, w * .78, h * .56], fill=60)
-        im.paste(Image.new("RGB", (w, h), rgb(cb, 1.55)), (0, 0), m.filter(ImageFilter.GaussianBlur(24)))
-        d = ImageDraw.Draw(im)
+    fil = "#d9a45a" if b == "jean" else rgbhex(cb, .66)
     if face == "front":
-        d.arc([-w * .45, -h * .13, w * .4, h * .14], 0, 95, rgb(cb, .66), 5)
-        ombre(im, lambda e: e.line([(w * .5, h * .1), (w * .52, h * .9)], 255, 4), .16, 4, True)
+        d.arc([-w * .45, -h * .13, w * .42, h * .14], 0, 95, rgb(cb, .55), 6)
+        d.arc([-w * .45, -h * .15, w * .39, h * .125], 0, 95, rgb(fil), 3)
     if face in ("left", "right"):
-        d.line([(w * .5, 0), (w * .5, h)], rgb(cb, .72), 4)
+        d.line([(w * .5, 0), (w * .5, h)], rgb(cb, .6), 5)
+        couture(d, [(w * .5 + 8, 0), (w * .5 + 8, h * .85)], fil, 1)
         if c.get("bande_cote"):
             for x in (.36, .56):
                 d.rectangle([w * x, 0, w * (x + .09), h], fill=rgb("#ffffff"))
     if face == "back":
-        poche(im, w * .26, h * .1, w * .76, h * .32, rgbhex(cb, 1.05), False)
+        poche(im, w * .24, h * .1, w * .76, h * .33, rgbhex(cb, 1.05), False)
+        d = ImageDraw.Draw(im)
+        couture(d, [(w * .28, h * .12), (w * .72, h * .12)], fil, 1)
+    if b == "cargo" and face in ("front", "left", "right"):
+        x0, x1 = (.2, .8) if face != "front" else (.12, .62)
+        poche(im, w * x0, h * .34, w * x1, h * .62, rgbhex(cb, 1.04))
         d = ImageDraw.Draw(im)
     if c.get("taches_p"):
         r = random.Random(seed)
         for _ in range(16):
             x, y, q = r.uniform(0, w), r.uniform(h * .1, h * .8), r.uniform(3, 9)
             d.ellipse([x - q, y - q, x + q, y + q], fill=rgb(r.choice(("#f3c64b", "#f08a6c", "#f7f1e3", "#8fd0c8"))))
-    for y in (.45, .72, .8):
-        ombre(im, lambda e: e.arc([-w * .2, h * y - 24, w * 1.2, h * y + 18], 25, 155, 255, 8), .26, 5)
-    d.line([(0, h * .865), (w, h * .865)], rgb(cb, .7), 4)
+    im = relief(im, seed + ord(face[0]), "jambe", .6 if b == "pantalon" and c["haut"] == "costume" else 1.)
     if c.get("revers_p"):
-        d.rectangle([0, h * .78, w, h * .92], fill=rgb(cb, 1.45))
-        ombre(im, lambda e: e.line([(0, h * .78), (w, h * .78)], 255, 9), .4, 4)
-    ombre(im, lambda e: e.line([(w * (1 if face == "front" else 0), 0), (w * (1 if face == "front" else 0), h)], 255, 14), .2, 8)
-    return im
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, h * .74, w, h * .84], fill=rgb(cb, 1.5))
+        ombre(im, lambda e: e.line([(0, h * .74), (w, h * .74)], 255, 9), .5, 4)
+    else:
+        couture(ImageDraw.Draw(im), [(0, h * .805), (w, h * .805)], fil, 1)
+    return chaussure(im, face, c, seed)
 
 
 # ------------------------------------------------------------------ visages (dessinés ici)
@@ -905,8 +775,8 @@ def visage(expr, c):
             d.ellipse(P(x - 21, y - 16, x + 21, y + 40), fill=noir)
             trait([(x - 40, y - 16), (x + 40, y - 16)], 15)
         else:
-            d.ellipse(P(x - 21, y - 44, x + 21, y + 44), fill=noir)
-            d.ellipse(P(x - 11, y - 31, x + 3, y - 13), fill=(255, 255, 255, 235))
+            d.ellipse(P(x - 24, y - 54, x + 24, y + 50), fill=noir)
+            d.ellipse(P(x - 13, y - 39, x + 4, y - 17), fill=(255, 255, 255, 235))
             if c.get("cils"):
                 for a in (0, 1):
                     trait([(x + s * (17 + a * 2), y - 30 + a * 17), (x + s * (37 + a * 2), y - 43 + a * 19)], 8)
@@ -962,7 +832,7 @@ def visage(expr, c):
     elif expr == "smug":
         arc(522, my - 40, 66, 56, 35, 125, 15)
     else:
-        arc(512, my - 62, 88, 76, 28, 152, 15)
+        arc(512, my - 84, 118, 104, 24, 156, 19)
     if c.get("barbe") == "naissante":
         r = random.Random(3)
         for _ in range(420):
@@ -978,7 +848,7 @@ EXPR = "angry blank blushing cry dizzy evil furious grin happy joy love neutral 
 
 # ------------------------------------------------------------------ assemblage
 
-PARTS = {"Torso": ((2, 2, 1), (0, 0, 0), (0, 0, 0), None, torse), "Left Arm": ((.9, 1.96, .9), (-1.5, 0, 0), (-1, .5, 0), "Torso", bras), "Right Arm": ((.9, 1.96, .9), (1.5, 0, 0), (1, .5, 0), "Torso", bras),
+PARTS = {"Torso": ((2, 2, 1), (0, 0, 0), (0, 0, 0), None, torse), "Left Arm": ((.99, 1.99, .99), (-1.5, 0, 0), (-1, .5, 0), "Torso", bras), "Right Arm": ((.99, 1.99, .99), (1.5, 0, 0), (1, .5, 0), "Torso", bras),
          "Left Leg": ((.985, 2, .985), (-.5, -2, 0), (-.5, -1, 0), "Torso", jambe), "Right Leg": ((.985, 2, .985), (.5, -2, 0), (.5, -1, 0), "Torso", jambe)}
 
 
@@ -1003,7 +873,7 @@ def planche(size, peindre):
     for f, (au, av, _) in FACES.items():
         w = max(8, int(sum(abs(a) * s for a, s in zip(au, size)) * PX))
         h = max(8, int(sum(abs(a) * s for a, s in zip(av, size)) * PX))
-        ims[f] = peindre(f, w, h)
+        ims[f] = contour(peindre(f, w, h))
         cel[f] = (x + 4, 4, w, h)
         x, H = x + w + 8, max(H, h + 8)
     im = Image.new("RGB", (x, H))
@@ -1041,54 +911,23 @@ def creer(kit, nom, c):
         im, uv = planche(size, lambda f, w, h: fn(f, w, h, c, sd))
         t = "limb_%s.png" % pn.lower().replace(" ", "_")
         im.save(os.path.join(out, t))
-        g = bloc(size, .15 if pn == "Torso" else .2 if "Arm" in pn else .14, 6, uvmap=uv, taper=evase if pn == "Torso" else None)
+        g = bloc(size, .05, 4, uvmap=uv)
         parts[pn] = dict(center=center, pivot=pivot, parent=parent, texture=t, **g.dict())
 
-    # la tête : un cube très arrondi
-    def uvt(f, s, t, p):
-        return (0.5 - p[0] * 0.60, 0.545 - (p[1] + 0.03) * 0.62) if f == "front" else (0.001, 0.001)
-    parts["Head"] = dict(center=[0, 1.58, 0], pivot=[0, 1, 0], parent="Torso", texture="face.png", color=[q / 255 for q in rgb(c["peau"])],
-                         **bloc((TX, TY, TZ), 0.3, 9, uvmap=uvt).dict())
+    # la tête : entre cylindre et cube
+    def uvt(p, s, t):
+        return (.5 - p[0] * .52, .555 - (p[1] + .02) * .52) if p[2] < 0 else (.02, .02)
+    g = Geo()
+    tour_rond(g, profil(TY, .34, 6), TX / 2, TZ / 2, 2.9, 40, uvt)
+    parts["Head"] = dict(center=[0, 1.58, 0], pivot=[0, 1, 0], parent="Torso", texture="face.png", color=[q / 255 for q in rgb(c["peau"])], **g.dict())
     visage("neutral", c).save(os.path.join(out, "face.png"))
     for e in EXPR:
         visage(e, c).save(os.path.join(out, "faces", e + ".png"))
 
-    # vêtements en volume : manches, bas de veste, chaussures, poches
-    lon = c.get("manche", .8) * 2
-    bouffe = lambda p: (p[0] * (1 + .05 * math.cos(p[1] / lon * math.pi)), p[1], p[2] * (1 + .05 * math.cos(p[1] / lon * math.pi)))
-    for s, pn in ((-1, "Left Arm"), (1, "Right Arm")):
-        piece("manche_" + ("g" if s < 0 else "d"), pn, (1.04, lon, 1.06), .19, (0, 1.0 - lon / 2 + .01, 0), lambda f, w, h: manche(f, w, h, c, seed + s * 9), taper=bouffe)
-    for s, pn in ((-1, "Left Leg"), (1, "Right Leg")):
-        k = "g" if s < 0 else "d"
-        bott = c.get("bottes")
-        g = bloc((.94, .34 if not bott else .62, 1.2), .15, 6, (0, -.79 if not bott else -.67, -.1))
-        ajoute("chaussure_" + k, pn, g, c.get("cs", "#ece7dc"))
-        ajoute("semelle_" + k, pn, bloc((.98, .13, 1.26), .05, 5, (0, -.95, -.1)), c.get("semelle", "#bdb6a8"))
-        if c.get("lacets", True):
-            g = Geo()
-            for q in range(3):
-                b = bloc((.44, .05, .06), .02, 3, (0, -.66 + (.09 if bott else 0) - q * .035 + .04, -.36 - q * .11))
-                g.add(b.v, b.n, b.u, b.f)
-            ajoute("lacets_" + k, pn, g, "#cfd3da" if sum(rgb(c.get("cs", "#ece7dc"))) > 500 else "#e8e4da")
-        if c["bas"] == "cargo":
-            piece("cargo_" + k, pn, (.2, .62, .6), .06, (s * .5, .02, -.02), lambda f, w, h: tissu(w, h, rgbhex(c["cb"], 1.05), seed, 1))
-            piece("rabat_" + k, pn, (.24, .18, .64), .05, (s * .5, .3, -.02), uni(rgbhex(c["cb"], .92)))
-            piece("cargof_" + k, pn, (.44, .52, .1), .04, (s * .22, .02, -.5), uni(rgbhex(c["cb"], 1.05)))
-            piece("rabatf_" + k, pn, (.48, .16, .13), .04, (s * .22, .25, -.5), uni(rgbhex(c["cb"], .92)))
-    if c["haut"] in ("pull", "hoodie") or (c["haut"] == "ouvert" and c.get("ourlet", True)):
-        def bas_v(f, w, h):
-            im = Image.new("RGB", (w, h), rgb(c.get("c_bas", c["c1"])))
-            if f not in ("top", "bottom"):
-                bord_cote(im, 0, h, c.get("c_bas", c["c1"]))
-                for i, st in enumerate(c.get("bandes") or []):
-                    ImageDraw.Draw(im).rectangle([0, h * (.2 + i * .33), w, h * (.38 + i * .33)], fill=rgb(st))
-            return im
-        lg = c.get("ouverture", .17) * 2 if c["haut"] == "ouvert" else 0
-        piece("ourlet", "Torso", (2.04, .3, 1.1), .11, (0, -.88, 0), bas_v, keep=(lambda p, f: not (f == "front" and abs(p[0]) < lg)) if lg else None)
     if c.get("manteau"):                               # long manteau : descend sur les jambes, ouvert devant
         L2 = c["manteau"]
         ev = lambda p: (p[0] * (1 + .05 * (L2 / 2 - p[1])), p[1], p[2] * (1 + .1 * (L2 / 2 - p[1])))
-        piece("manteau", "Torso", (2.06, L2, 1.1), .06, (0, -.78 - L2 / 2, 0), lambda f, w, h: matiere(w, h, c["c1"], seed, c.get("tex", "toile")), taper=ev,
+        piece("manteau", "Torso", (2.06, L2, 1.1), .06, (0, -.78 - L2 / 2, 0), lambda f, w, h: relief(matiere(w, h, c["c1"], seed, c.get("tex", "toile")), seed, "jambe", .7), taper=ev,
               keep=lambda p, f: f != "bottom" and f != "top" and not (f == "front" and abs(p[0]) < .3))
     if c["bas"] == "jupe":
         def jp(f, w, h):
@@ -1107,14 +946,14 @@ def creer(kit, nom, c):
     if c["haut"] == "tablier" and c.get("long"):
         piece("tablier", "Torso", (1.9, .85, .12), .05, (0, -1.35, -.58), lambda f, w, h: matiere(w, h, c["c2"], seed, "toile"))
     if c["haut"] == "hoodie" or c.get("capuche"):
-        g = bloc((1.5, .36, .62), .17, 5, (0, .98, .42))
-        for q in (bloc((1.4, .24, 1.12), .11, 5, (0, 1.0, 0)), bloc((1.0, .8, .32), .15, 5, (0, .7, .62))):
+        g = bloc((1.5, .34, .5), .16, 5, (0, .98, .42))
+        for q in (bloc((1.0, .8, .3), .14, 5, (0, .7, .6)),):
             g.add(q.v, q.n, q.u, q.f)
         ajoute("capuche", "Torso", g, rgbhex(c["c1"], .92))
     elif c["haut"] in ("pull", "salopette", "tablier") and not c.get("chemise"):
-        ajoute("col", "Torso", bloc((1.12, .2, .98), .09, 5, (0, 1.02, 0)), rgbhex(c["c1"], .86))
+        ajoute("col", "Torso", bloc((1.0, .14, .92), .06, 5, (0, 1.0, 0)), rgbhex(c["c1"], .86))
     elif c["haut"] == "ouvert":
-        ajoute("col", "Torso", bloc((1.22, .22, 1.04), .1, 5, (0, 1.0, .04)), rgbhex(c.get("c_col", c["c1"]), .95))
+        ajoute("col", "Torso", bloc((1.05, .16, .9), .07, 5, (0, 1.0, .08)), rgbhex(c.get("c_col", c["c1"]), .95))
         if c.get("fourrure"):
             g = Geo()
             for i in range(60):
@@ -1127,7 +966,10 @@ def creer(kit, nom, c):
 
     # cheveux et accessoires
     if c["cheveux"]:
-        ajoute("cheveux", "Head", cheveux(c["cheveux"], rng), c["cheveux_c"], True, pointe=c.get("pointes"))
+        g = Geo()
+        CH.coiffer(g, c["cheveux"], rng)
+        CH.image_cheveux(os.path.join(out, "acc_cheveux.png"), rgb(c["cheveux_c"]), seed, rgb(c["pointes"]) if c.get("pointes") else None)
+        acc.append(dict(id=1, name="cheveux", part="Head", texture="acc_cheveux.png", tint=[1, 1, 1], **g.dict()))
     a = c.get("extra", {})
     hz = TZ / 2
     if c["cheveux"] in ("vague", "ras", "twists", "arriere", "pixie", "chignon_doux", "queue_haute", "boucles_souples", "couronne", "deux_chignons"):
@@ -1138,18 +980,17 @@ def creer(kit, nom, c):
     if "barbe" in a:
         g = Geo()
         for s in (-1, 1):
-            meche(g, [(s * .1, -.2, -hz - .05), (s * .22, -.19, -hz - .06), (s * .26, -.4, -hz - .03)], .07, .06, .5)
-            meche(g, [(s * .26, -.34, -hz - .03), (s * .2, -.56, -hz - .05), (0, -.55, -hz - .06)], .09, .1, .5)
-        meche(g, [(-.16, -.5, -hz - .04), (0, -.6, -hz - .07), (.16, -.5, -hz - .04)], .13, .12, .5)
-        q = bloc((.5, .2, .12), .055, 5, (0, -.52, -hz - .01))
+            meche(g, [(s * .02, -.02, -hz - .03), (s * .2, .03, -hz - .05), (s * .34, -.14, -hz - .01)], .06, .04, .5)
+            meche(g, [(s * .35, -.1, -hz - .01), (s * .37, -.45, -hz - .02), (s * .16, -.5, -hz - .02)], .055, .09, .5)
+        q = bloc((.6, .22, .12), .055, 5, (0, -.49, -hz - .01))
         g.add(q.v, q.n, [[.5, .5]] * len(q.v), q.f)
         ajoute("barbe", "Head", g, a["barbe"], True)
     if "lunettes" in a:
         g = Geo()
         for s in (-1, 1):
-            anneau(g, (s * .165, .03, -hz - .055), .135, .021)
-            meche(g, [(s * .3, .05, -hz - .05), (s * .6, .06, -hz), (s * .66, .05, -.1)], .024, .024, 1, 8, 6)
-        meche(g, [(-.035, .05, -hz - .06), (0, .07, -hz - .07), (.035, .05, -hz - .06)], .021, .021, 1, 6, 6, up=(0, 1, 0))
+            anneau(g, (s * .23, .15, -hz - .055), .175, .022)
+            meche(g, [(s * .4, .17, -hz - .04), (s * .66, .18, -hz + .08), (s * .68, .15, -.05)], .024, .024, 1, 8, 6)
+        meche(g, [(-.06, .17, -hz - .06), (0, .2, -hz - .07), (.06, .17, -hz - .06)], .021, .021, 1, 6, 6, up=(0, 1, 0))
         ajoute("lunettes", "Head", g, a["lunettes"])
     if "creoles" in a:
         g = Geo()
@@ -1160,10 +1001,14 @@ def creer(kit, nom, c):
         g = Geo()
         meche(g, [(-.62, .98, -.4), (-.95, 1.12, .5), (.95, 1.12, .5), (.62, .98, -.4)], .07, .07, .7, 14)
         ajoute("arceau", "Torso", g, "#2e3138")
-        g = Geo()
+        g, g2 = Geo(), Geo()
         for s in (-1, 1):
-            boule(g, (s * .62, .9, -.5), .22, (.8, 1.05, .6), 8)
+            q = bloc((.34, .46, .2), .08, 5, (s * .62, .82, -.6))
+            g.add(q.v, q.n, q.u, q.f)
+            for q in (bloc((.4, .52, .14), .06, 5, (s * .62, .82, -.52)), bloc((.12, .24, .04), .015, 3, (s * .62, .82, -.71))):
+                g2.add(q.v, q.n, q.u, q.f)
         ajoute("casque", "Torso", g, a["casque"])
+        ajoute("mousses", "Torso", g2, "#2e3138")
     if "sac" in a:                                     # bandoulière
         s, col = a.get("cote", 1), a["sac"]
         g = Geo()
@@ -1244,7 +1089,9 @@ def creer(kit, nom, c):
         ajoute("foulard", "Torso", g, None, im=im)
     if "hijab" in a:
         col = a["hijab"]
-        g = bloc((TX + .3, TY + .26, TZ + .34), .46, 9, (0, .03, .06), keep=lambda p, f: not (p[2] < -.36 and abs(p[0]) < .47 and -.5 < p[1] < .43))
+        g = Geo()
+        tour_rond(g, [(0, .80), (.4, .785), (.7, .72), (.88, .6), (.97, .42), (1, .25), (1, .1), (1, -.05), (1, -.2), (1, -.35), (1.0, -.5), (.97, -.62), (.9, -.7)], .76, .78, 2.6, 56, c=(0, 0, .04),
+                  garde=lambda p: not (p[2] < -.3 and abs(p[0]) < .5 and -.5 < p[1] < .45))
         ajoute("voile", "Head", g, col)
         g = Geo()                                       # bord du voile autour du visage
         n = 26
@@ -1258,13 +1105,14 @@ def creer(kit, nom, c):
         meche(g, [(.1, .85, -.62), (-.32, .45, -.78), (-.34, -.4, -.66)], .27, .25, .28, 10, up=(0, 0, -1))
         ajoute("echarpe", "Torso", g, rgbhex(col, 1.05))
     if "bonnet" in a:
-        g = bloc((TX + .26, .66, TZ + .26), .3, 8, (0, .52, .02))
+        g = Geo()
+        tour_rond(g, [(0, .98), (.35, .965), (.65, .9), (.86, .78), (.97, .6), (1, .42), (1, .3)], .8, .82, 2.4, 36, c=(0, 0, .03))
         ajoute("bonnet", "Head", g, a["bonnet"])
-        def cot(f, w, h):
-            im = Image.new("RGB", (w, h), rgb(a["bonnet"]))
-            bord_cote(im, 0, h, a["bonnet"], 14)
-            return im
-        piece("revers_bonnet", "Head", (TX + .34, .3, TZ + .34), .12, (0, .36, .02), cot)
+        im = Image.new("RGB", (900, 60), rgb(a["bonnet"], .95))
+        bord_cote(im, 0, 60, a["bonnet"], 14)
+        g = Geo()
+        tour_rond(g, [(.96, .5), (1.03, .49), (1.05, .4), (1.05, .28), (1.02, .22), (.96, .21)], .81, .83, 2.4, 40, lambda p, s, t: (s, t), (0, 0, .03))
+        ajoute("revers_bonnet", "Head", g, None, im=im)
     if "bandeau" in a:
         im = Image.new("RGB", (256, 128), rgb(a["bandeau"]))
         d = ImageDraw.Draw(im)
@@ -1272,7 +1120,8 @@ def creer(kit, nom, c):
         for _ in range(30):
             x, y = r.uniform(0, 256), r.uniform(0, 128)
             d.ellipse([x - 15, y - 9, x + 15, y + 9], fill=rgb(r.choice(("#8a4a9a", "#f0c04a", "#e8efe0", "#4a7fc0"))))
-        g = bloc((TX + .22, .32, TZ + .22), .13, 7, (0, .38, 0), uvmap=lambda f, s, t, p: (s, t))
+        g = Geo()
+        tour_rond(g, [(.96, .56), (1, .55), (1.03, .43), (1.0, .3), (.96, .29)], .755, .765, 2.5, 40, lambda p, s, t: (s, t), (0, 0, .03))
         for s in (-1, 1):
             meche(g, [(0, .4, -hz - .16), (s * .16, .72, -hz - .2), (s * .34, .62, -hz - .12)], .11, .1, .5, up=(0, 0, -1))
         ajoute("bandeau", "Head", g, None, im=im)
@@ -1282,8 +1131,8 @@ def creer(kit, nom, c):
         ajoute("chouchou", "Head", g, a["chouchou"])
     if "montre" in a:
         for pn in ("Right Arm",):
-            ajoute("bracelet", pn, bloc((.96, .12, .96), .05, 5, (0, -.72, 0)), a["montre"])
-            ajoute("cadran", pn, bloc((.26, .22, .08), .04, 4, (.0, -.72, -.5)), "#f4f4f4")
+            ajoute("bracelet", pn, bloc((1.04, .11, 1.04), .04, 5, (0, -.72, 0)), a["montre"])
+            ajoute("cadran", pn, bloc((.26, .22, .08), .04, 4, (.0, -.72, -.54)), "#f4f4f4")
     if "cles" in a:
         g = Geo()
         anneau(g, (.55, -1.12, -.58), .1, .022)
@@ -1318,9 +1167,6 @@ def creer(kit, nom, c):
             meche(g, [(0, -.95, -.6), (s * .2, -.8, -.68), (s * .24, -1.0, -.62), (0, -.96, -.62)], .045, .045, .6)
             meche(g, [(0, -.95, -.6), (s * .06, -1.15, -.64), (s * .1, -1.42, -.6)], .045, .045, .6)
         ajoute("noeud", "Torso", g, a["noeud"])
-    K = 1.16
-    for q in [parts["Head"]] + [q for q in acc if q["part"] == "Head"]:
-        q["verts"] = [[round(p[0] * K, 4), round((p[1] + .6) * K - .6, 4), round(p[2] * K, 4)] for p in q["verts"]]
     json.dump(dict(name=nom, rig="R6", height=c.get("taille", 1.0), parts=parts, accessories=acc, origine="création originale"), open(os.path.join(out, "avatar.json"), "w"))
 
 
