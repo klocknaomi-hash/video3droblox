@@ -74,7 +74,7 @@ export const SHOTS = [
       idle(ctx.m, t, { seed: 2, headAmp: 0.2 }); const k = pas(t, w(12) + 0.12, 0.22);
       ctx.m.pose({ armR: [-1.5, 0, 0.15] }); ctx.m.head.rotation.x = 0.05 * k;
       ctx.m.setExpression({ mouth: k > 0.6 ? 'flat' : 'grin', open: 0.35 * (1 - k), smile: lerp(1, -0.35, k), eyeOpen: lerp(1, 1.12, k), browY: -22 * k, pupil: lerp(1, 0.72, k), lookY: 6 });
-      closeUp(cam, u, t, ctx.m, { ang: 0.05, dist: 5.0, up: -0.04, fov: 38, k: 0.82, dy: 0, shake: 0.006 });
+      closeUp(cam, u, t, ctx.m, { ang: 0.05, dist: 5.0, up: -0.04, fov: 42, k: 0.86, dy: -0.95, shake: 0.006 });
   } },
   // 4 — « Elle a recompté. Vingt-cinq. » : la caméra glisse le long du premier rang, visage après visage
   { a: 13, b: 17, set: 'S1', build: (ctx) => classe(ctx), update(t, { cam, u, ctx }) {
@@ -110,12 +110,12 @@ export const SHOTS = [
   // 7 — « Parfois, un élève en trop se glisse dans une classe. » : vue du dessus, une chaise hors de la rangée
   { a: 34, b: 44, set: 'S1', build(ctx, scene, set) {
       const b = new THREE.Box3(), c = new THREE.Vector3(); set.group.updateMatrixWorld(true);   // on ouvre le plafond
-      set.group.traverse((o) => { if (o.isMesh) { b.setFromObject(o); if (b.min.y > 2.75 * U || b.getCenter(c).y > 3 * U) o.visible = false; } });
+      set.group.traverse((o) => { if (o.isMesh) { b.setFromObject(o); if (b.min.y > 2.75 * U || b.getCenter(c).y > 3 * U || c.z > 5.85 * U && b.max.y > 0.05 * U) o.visible = false; } });
       return classe(ctx);
   }, update(t, { cam, u, ctx }) {
       ctx.el.forEach((r) => sage(r, t, r.i, { bas: 0.15 })); sage(ctx.sacha, t, 50, { expr: 'sourire' });
       const k = ease.inOut(clamp((t - w(35) - 0.1) / 1.7));
-      const y = lerp(12.4, 4.4, k), z = lerp(0.7, 4.0, k);
+      const y = lerp(12.8, 5.2, k), z = lerp(1.5, 5.3, k);
       cam.position.copy(V(0, y, z + 0.02)); cam.fov = 48; cam.updateProjectionMatrix(); cam.lookAt(V(0, 0, z)); cam.rotateZ(lerp(-0.05, 0.03, u));
   } },
   // 8 — « Il a un prénom. » : les étiquettes, puis le manteau tombé par terre
@@ -134,7 +134,7 @@ export const SHOTS = [
   // 10 — « Et il faut le trouver avant la sonnerie. » : l'horloge
   { a: 52, b: 60, set: 'S1', build: () => [], update(t, { cam, u, set }) {
       const s = t - w(52); set.parts.horloge.set(20, 12 + Math.floor(s * 2) + ease.back(clamp((s * 2 % 1) / 0.25)));
-      camMove(cam, u, { pos: V(2.35, 2.1, -4.0), target: V(2.75, 2.35, -6), fov: 40 }, { pos: V(2.68, 2.26, -4.45), target: V(2.75, 2.34, -6), fov: 40 }, { t, shake: 0.01 });
+      camMove(cam, u, { pos: V(2.35, 2.1, -4.0), target: V(2.75, 2.12, -6), fov: 40 }, { pos: V(2.68, 2.2, -4.35), target: V(2.75, 2.08, -6), fov: 40 }, { t, shake: 0.01 });
   } },
 ];
 function scene0(o) { let r = o; while (r.parent) r = r.parent; r.updateMatrixWorld(true); }

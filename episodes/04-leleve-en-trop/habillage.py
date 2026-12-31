@@ -8,7 +8,7 @@ END = float(sys.argv[1]) if len(sys.argv) > 1 else w(60)
 
 st = []
 def S(t, kind, x, y, text=None, dur=1.3): st.append({'t': round(t, 3), 'dur': dur, 'kind': kind, 'x': x, 'y': y, **({'text': text} if text else {})})
-S(w(12) + 0.05, 'onomato', 0.5, 0.13, '25', dur=0.9)
+S(w(12) + 0.05, 'onomato', 0.5, 0.53, '25', dur=0.9)
 S(w(24) + 0.02, 'onomato', 0.5, 0.2, 'CLAC !', dur=0.65)
 
 fx = []
