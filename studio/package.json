@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Bibliothèque de personnages et décors 3D réutilisables (Three.js) + captures",
   "scripts": {
-    "build": "esbuild src/turnaround.js --bundle --format=esm --outfile=dist/turnaround.js"
+    "build": "esbuild src/turnaround.js src/lineup.js src/decor.js src/film.js src/objet.js src/photo.js --bundle --format=esm --loader:.jpg=dataurl --outdir=dist"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

@@ -186,7 +186,7 @@ export function parfaitPere({ tenue = 'jour' } = {}) {
 
 // =========================================================== PERSONNAGES SECONDAIRES
 // Adulte générique : peau, visage, haut, bas, chaussures, cheveux. Base des vrais parents, de la dame du Bureau, des familles testées.
-function adulte({ name, skin, fem, face = {}, dims = {}, top, topSleeve = 'long', bottom, skirt = false, shoes, hair }) {
+export function adulte({ name, skin, fem, face = {}, dims = {}, top, topSleeve = 'long', bottom, skirt = false, shoes, hair }) {
   const rig = buildRig({
     name, skin, dims: { legH: fem ? 1.85 : 1.95, torsoW: fem ? 1.2 : 1.36, torsoH: fem ? 1.45 : 1.55, ...dims },
     face: fem

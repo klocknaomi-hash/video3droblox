@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { makeRenderer, studioScene, frameCam } from './lib/studio.js';
 import { CATALOGUE as C1 } from './lib/characters.js';
 import { CATALOGUE_EP03 } from './lib/characters_ep03.js';
-const CATALOGUE = { ...C1, ...CATALOGUE_EP03 };
+import { CATALOGUE_EP04 } from './lib/characters_ep04.js';
+const CATALOGUE = { ...C1, ...CATALOGUE_EP03, ...CATALOGUE_EP04 };
 
 const q = new URLSearchParams(location.search);
 const list = (q.get('list') || 'louis').split(',');

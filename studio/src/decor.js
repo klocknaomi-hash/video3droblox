@@ -6,10 +6,12 @@ import { DECORS as D1 } from './lib/sets.js';
 import { DECORS_EP02 } from './lib/sets_ep02.js';
 import { DECORS_EP03 } from './lib/sets_ep03.js';
 import { DECORS_EP03B } from './lib/sets_ep03b.js';
-const DECORS = { ...D1, ...DECORS_EP02, ...DECORS_EP03, ...DECORS_EP03B };
+import { DECORS_EP04, places, photoPrete } from './lib/sets_ep04.js';
+const DECORS = { ...DECORS_EP04, ...D1, ...DECORS_EP02, ...DECORS_EP03, ...DECORS_EP03B };
 import { CATALOGUE as C1 } from './lib/characters.js';
 import { CATALOGUE_EP03 } from './lib/characters_ep03.js';
-const CATALOGUE = { ...C1, ...CATALOGUE_EP03 };
+import { CATALOGUE_EP04 } from './lib/characters_ep04.js';
+const CATALOGUE = { ...C1, ...CATALOGUE_EP03, ...CATALOGUE_EP04 };
 
 const q = new URLSearchParams(location.search);
 const id = q.get('set') || 'D2';
@@ -42,6 +44,7 @@ const CAST = {
   C2nn: [['noe:pyjama', 'lit_bord', 1, 0.5]],
   C2p: [['parfaiteMere:nuit', 'mere', 1, 0], ['parfaitPere:nuit', 'pere', 1, 0], ['noe:pyjama', 'porte', 1, Math.PI]],
 };
+await photoPrete;
 const r = makeRenderer(w, h);
 const scene = new THREE.Scene();
 const set = DECORS[id]();
@@ -53,7 +56,16 @@ scene.add(set.group); set.light(scene, r);
   if (id === 'D5f' && i) rig.root.position.z += 4;
   scene.add(rig.root);
 });
-const names = Object.keys(set.cams);
+// Classe de l'épisode 04 : 24 élèves assis, Sacha au fond, la maîtresse au tableau
+if (/^S[12]/.test(id)) {
+  const L = id === 'S2' ? [...Array(24)].map((_, i) => ['eleve', i + 40]) : [['eleve', 1], ['ines'], ['tom'], ['eleve', 2], ['malo'], ['eleve', 3], ['eleve', 4], ['jade'], ...[...Array(15)].map((_, i) => ['eleve', i + 5]), ['basile']];
+  const pose = (k, p, seed) => { const g = CATALOGUE[k]({ seed }); g.pose({ legL: [-Math.PI / 2, 0, 0.03], legR: [-Math.PI / 2, 0, -0.03], armL: [-0.75, 0, 0.1], armR: [-0.75, 0, -0.1] }); g.root.position.set(p.x, p.y - g.hips.position.y + 0.3, p.z); g.root.rotation.y = Math.PI; scene.add(g.root); return g; };
+  places().forEach((p, i) => pose(L[i][0], new THREE.Vector3(...p).multiplyScalar(3.2), L[i][1]));
+  pose('sacha', set.spots.sacha).setExpression('sourire');
+  const m = CATALOGUE[id === 'S2' ? 'maitresse2' : 'maitresse'](); m.root.position.copy(set.spots.maitresse); scene.add(m.root);
+}
+if (id === 'S3') for (const [sp, ry] of [['milieu', Math.PI], ['bout', Math.PI]]) { const s = CATALOGUE.sacha({ sac: true }); s.root.position.copy(set.spots[sp]); s.root.rotation.y = ry; scene.add(s.root); }
+const only = q.get('cams'); const names = only ? only.split(',') : Object.keys(set.cams);
 const sheet = document.createElement('canvas'); sheet.width = w * names.length; sheet.height = h; document.body.appendChild(sheet);
 const g = sheet.getContext('2d');
 names.forEach((n, i) => {
