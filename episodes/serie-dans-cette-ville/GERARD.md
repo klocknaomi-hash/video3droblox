@@ -109,7 +109,7 @@ SHOT 2 (2.5-5.5s): A pavement: a man with Gerard's head bumps into another one, 
 
 SHOT 3 (5.5-7.5s): At the bakery door, a man in an elegant suit with Gerard's head holds the door open and bows.
 
-SHOT 4 (7.5-10s): Facing him, a man in a red tracksuit with Gerard's head bows even lower and holds the same door. Behind them, forty people with Gerard's head wait happily. The real Gerard, in his brown cardigan, carrying a tiny cake box, walks through between them, amazed: it is the first time anyone has held a door for him.
+SHOT 4 (7.5-10s): Facing him, a man in a red tracksuit with Gerard's head bows even lower and holds the same door. Behind them, forty people with Gerard's head wait happily. The real Gerard, in his brown cardigan, carrying a small shopping bag, walks through between them, amazed: it is the first time anyone has held a door for him.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The man in the suit, very courteous: "Après vous, Gérard."
