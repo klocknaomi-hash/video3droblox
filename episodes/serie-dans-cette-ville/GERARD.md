@@ -1,16 +1,22 @@
 # Tout le monde a la tête de Gérard
 
-6 clips de 10 secondes, vertical 9:16. **Aucune voix de narratrice dans les prompts** : elle sera posée au montage. Grok fait seulement parler les personnages.
+6 clips de 10 secondes, vertical 9:16. **Aucune voix de narratrice dans les prompts** : elle sera posée au montage. Elle n'apparaît jamais à l'image. Grok fait seulement parler les personnages.
+
+**Une seule image à joindre, à tous les clips : Gérard.**
+
+```text
+Photorealistic portrait photo, vertical 9:16, one person only, framed from head to knees, standing straight, facing the camera. Gérard, an ordinary 58-year-old Frenchman, slightly overweight, round cheeks, bald on top with short grey hair on the sides, very thick grey moustache, bushy grey eyebrows, gentle sad brown eyes. He wears a brown knitted cardigan with buttons over a checked shirt and dark grey trousers. Hands folded in front of him. Shy, kind, slightly awkward smile. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. Very recognisable face. No text, no logo, no glasses, no hat, no other person, no scenery.
+```
 
 ## Clip 1
-**Image à joindre :** narratrice + Gérard
+**Image à joindre :** Gérard
 
 **Parle dans le clip :** personne
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 4 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. The only exception is the young woman in the emerald-green dress.
+WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different.
 
 SHOT 1 (0-4.5s): Wide shot of the street. Shutters open one after another, and at every window appears a person with Gerard's head, yawning and stretching: an old lady in curlers, a muscular man in a tank top, a bride in her veil. Down in the street, joggers and a baker with Gerard's head greet one another.
 
@@ -18,13 +24,13 @@ SHOT 2 (4.5-6s): A kitchen: a mother in a pink dressing gown with Gerard's head 
 
 SHOT 3 (6-7.5s): The front door opens: a postman in uniform with Gerard's head hands over a letter. Beside him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy seriously.
 
-SHOT 4 (7.5-10s): Bathroom mirror: the same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, touches her own face, her nose, then the place where a moustache would be. She is relieved, then slowly worried.
+SHOT 4 (7.5-10s): First-person view walking down the street. One after another, all the passers-by with Gerard's head stop, turn round and stare straight into the lens, surprised, as if the camera were the only different person in town.
 
 DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
 SOUND: shutters opening, morning birds, coffee pouring, doorbell, baby sucking a dummy. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -50,7 +56,7 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: market crowd, camera clicks, paper unfolding, sudden silence, one fish slapping on ice. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -74,7 +80,7 @@ DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
 SOUND: camera flash, leather chair, pen on paper, rising beep, applause, squeaky mop. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -103,23 +109,23 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: engines idling, no horns, shop bell, polite murmur without words. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 5
-**Image à joindre :** narratrice + Gérard
+**Image à joindre :** Gérard
 
 **Parle dans le clip :** GÉRARD : « Hier, c'était mon anniversaire. J'ai juste souhaité que quelqu'un pense à moi. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: a small, dark, old-fashioned French kitchen, waxed tablecloth, old fridge, wall clock, grey light through the window. Only two people are present.
+WORLD: a small, dark, old-fashioned French kitchen, waxed tablecloth, old fridge, wall clock, grey light through the window. Only one person is present.
 
-SHOT 1 (0-2s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, crosses a small garden, pushes open an old wooden door and stops on the threshold, surprised and touched.
+SHOT 1 (0-2s): First-person view, no visible body: the camera crosses a small neglected garden, an old wooden door slowly opens by itself, and the camera enters the dark hallway toward a lit kitchen.
 
-SHOT 2 (2-4.5s): What she sees: the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), alone at the table, paper party hat on his head, in front of a tiny cake with one burnt-out candle. The second chair is empty. He pushes a slice of cake toward a very small dog sitting at his feet.
+SHOT 2 (2-4.5s): The real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), alone at the table, paper party hat on his head, in front of a tiny cake with one burnt-out candle. The second chair is empty. He pushes a slice of cake toward a very small dog sitting at his feet.
 
 SHOT 3 (4.5-10s): Slow push-in on Gerard's face. He tries to smile, looks down at the candle and speaks quietly. His eyes shine.
 
@@ -129,12 +135,12 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: garden gate, door creak, fridge hum, old clock, plate sliding, one small sigh from the dog. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 6
-**Image à joindre :** narratrice + Gérard
+**Image à joindre :** Gérard
 
 **Parle dans le clip :** LA FOULE : « Joyeux anniversaire, Gérard ! »
 
@@ -143,7 +149,7 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 
 WORLD: a small old-fashioned French kitchen, its window open on a suburban street, then a sunny garden the next day.
 
-SHOT 1 (0-3.5s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, sits down on the empty chair beside the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt). Ashamed and tender, she looks at her own house through the window just across the street, relights the candle with a match and puts on a party hat.
+SHOT 1 (0-3.5s): Night view from a dark window across the narrow street: through his own lit window, the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), sits alone with his paper party hat and his tiny cake. The camera slowly moves closer to him. He sighs and bends over to blow out the relit candle, then stops: a warm glow is appearing outside.
 
 SHOT 2 (3.5-5.5s): Seen from the kitchen: behind the open window, hundreds of people who all have Gerard's head hold candles and shout together. Gerard turns round, overwhelmed, hand on his heart.
 
@@ -157,7 +163,7 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: match lit, crowd cheering, then birds, coffee cups, one deep human cough from the dog. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 

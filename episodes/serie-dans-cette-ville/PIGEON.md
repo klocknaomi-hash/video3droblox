@@ -1,9 +1,11 @@
 # Le président est un pigeon
 
-6 clips de 10 secondes, vertical 9:16. **Aucune voix de narratrice dans les prompts** : elle sera posée au montage. Grok fait seulement parler les personnages.
+6 clips de 10 secondes, vertical 9:16. **Aucune voix de narratrice dans les prompts** : elle sera posée au montage. Elle n'apparaît jamais à l'image. Grok fait seulement parler les personnages.
+
+**Aucune image à joindre** : tout est décrit dans les prompts.
 
 ## Clip 1
-**Image à joindre :** narratrice
+**Image à joindre :** aucune
 
 **Parle dans le clip :** personne
 
@@ -12,7 +14,7 @@
 
 WORLD: an elegant small French town in spring, pale stone buildings, a grand town hall with a balcony and French flags, a large square with plane trees and green benches, soft golden daylight.
 
-SHOT 1 (0-4s): The town hall balcony, low angle. Trumpeters and guards in ceremonial uniform salute. The president, an ordinary real grey city pigeon wearing a tiny blue-white-red sash, lands on the railing between two enormous bodyguards. The crowd applauds with emotion; among them, the same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, applauds too.
+SHOT 1 (0-4s): The town hall balcony, low angle. Trumpeters and guards in ceremonial uniform salute. The president, an ordinary real grey city pigeon wearing a tiny blue-white-red sash, lands on the railing between two enormous bodyguards. The crowd applauds with emotion; an old man in the front row wipes away a tear.
 
 SHOT 2 (4-7s): Three politicians with huge fake smiles shout silently on stages, throw money, balloons and sweets to a bored crowd. Beside them, on an empty stage, the pigeon does nothing at all.
 
@@ -22,7 +24,7 @@ DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
 SOUND: trumpets, wing flap, applause, balloons, envelope falling in a box. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -49,7 +51,7 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: camera shutters, one pigeon coo, silence, paper tearing, growing applause. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -75,7 +77,7 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: clock, soft cooing, pens scratching, stamps, running shoes, one nervous swallow. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -99,7 +101,7 @@ DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
 SOUND: laughter, bicycle bells, bread crust, marching feet, brushes on bronze, one small splat. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
@@ -126,12 +128,12 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: murmur that stops suddenly, flag in the wind, microphone feedback, one distant dog. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 6
-**Image à joindre :** narratrice
+**Image à joindre :** aucune
 
 **Parle dans le clip :** LE PIGEON : « Il a tout bon. Sauf le pain. J'avais dit : des graines. »
 
@@ -144,7 +146,7 @@ SHOT 1 (0-3.5s): Angry people pull down flags and throw hats. The president, an 
 
 SHOT 2 (3.5-8s): Extreme close-up of the pigeon at the microphone, looking straight into the lens, beak moving slightly as he speaks. Behind him, out of focus, the minister slowly opens his mouth in shock.
 
-SHOT 3 (8-10s): Golden confetti falls on the cheering crowd. On a green bench, the same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, looks at her baguette, puts it down, and eats one seed from a small paper bag.
+SHOT 3 (8-10s): Golden confetti falls on the cheering crowd. Along a row of green benches, a banker, a grandmother and a policeman look at their baguettes, put them down, and very seriously eat seeds from small paper bags.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The pigeon, deep, calm voice of a 60-year-old French statesman: "Il a tout bon. Sauf le pain. J'avais dit : des graines."
@@ -152,7 +154,7 @@ Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: angry crowd fading, tiny claws on wood, silence, one gasp, huge cheer, one seed cracking. No narrator, no voice-over, no music.
 
-STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes identical to the reference images.
+STYLE: cinematic 35mm film look, natural skin, realistic light, rich background details. Everybody acts as if this were perfectly normal. Faces, hair and clothes stay identical from shot to shot.
 AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
