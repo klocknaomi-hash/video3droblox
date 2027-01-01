@@ -1,187 +1,190 @@
-# Compter les enfants (horreur) — prompts Grok
+# Compter les enfants (horreur, choix A ou B) — prompts Grok
 
-6 clips de 10 secondes, vertical 9:16. Aucune voix de narratrice dans les prompts : elle sera posée au montage.
+6 clips de 10 secondes, vertical 9:16. Aucune voix de narratrice dans les prompts : elle sera posée au montage, avec les lettres A et B.
 
-## Image 1 : Nico
-La même que pour Gérard et le pigeon.
+**Nico :** l'image que tu as déjà. **Deux images à créer :** la femme et la fille en trop. Lou et ses copines sont décrites dans les prompts.
 
-## Image 2 : Lou
+## Image : la femme derrière la vitre
 ```text
-Photorealistic portrait photo, vertical 9:16, one person only, full body, standing straight, facing the camera. A 7-year-old girl with long straight pale-blond hair, big grey eyes, pale skin, calm serious face. She wears loose long-sleeved white cotton pyjamas with small blue stars and grey socks, and holds a worn toy rabbit by one ear. Arms relaxed, mouth closed, neutral expression. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
+Photorealistic portrait photo, vertical 9:16, one person only, full body, standing very straight, facing the camera. A 38-year-old woman with long straight black hair parted in the middle, very pale skin, dark eyes, thin elegant face, a soft polite smile that does not reach her eyes. She wears a long buttoned black wool coat, black gloves in one hand and black boots. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
+```
+
+## Image : la fille en trop
+```text
+Photorealistic portrait photo, vertical 9:16, one person only, full body, standing straight, facing the camera. An 8-year-old girl with long straight black hair, very pale skin, dark circles under big dark eyes, serious tired face. She wears a loose old-fashioned grey cotton nightgown with long sleeves and a high collar, down to the ankles, and little black shoes. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
 ```
 
 ## Clip 1
-**Image à joindre :** Nico (image 1) + Lou (image 2)
+**Image à joindre :** Nico
 
-**Parle dans le clip :** LOU : « Maman est déjà partie. »
+**Parle dans le clip :** LOU : « Maman a dit que c'est toi qui commandes. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-3.5s): Night, light rain. NICO, the same young man as in reference image 1 (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), walks up to the front door of the old house with a backpack. Before he can knock, the door opens by itself.
+SHOT 1 (0-3s): Winter night. NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), walks up to a pretty family house with a backpack and rings the bell. Behind the glass pane of the door, a small silhouette is already waiting.
 
-SHOT 2 (3.5-5.5s): In the dark doorway stands LOU, the same little girl as in reference image 2 (7, long straight pale-blond hair, big grey eyes, long-sleeved white cotton pyjamas with small blue stars, grey socks), alone, perfectly still, looking up at him. Behind her, the corridor is empty: no parents, no coats, no shoes.
+SHOT 2 (3-6.5s): The door opens. LOU (7, curly ginger hair in two bunches, freckles, yellow long-sleeved pyjamas with white clouds, toy rabbit in one hand), looks up at him very seriously, like a little boss, and speaks. Nico smiles, amused.
 
-SHOT 3 (5.5-10s): Children's bedroom, seen over Nico's shoulder. He counts with his finger, silently: three pink sleeping bags near the lamp, and, in the shadow at the very back, a fourth, grey one, much too long. He smiles, reassured, and closes the door. In the last second, the grey sleeping bag moves.
+SHOT 3 (6.5-10s): Living room, slow wide shot. Near the lamp, three girls of about 7 in colourful long-sleeved pyjamas sleep side by side in three bright pink sleeping bags. Nico switches off the big light and sits on the sofa. In the dark at the very back, far from the group, lies a fourth sleeping bag, grey. He has not seen it.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- LOU, calm, clear 7-year-old girl's voice: "Maman est déjà partie."
+- LOU, clear 7-year-old girl's voice, very serious: "Maman a dit que c'est toi qui commandes."
 Apart from these words, nobody speaks.
 
-SOUND: rain, door creaking open, old floorboards, one soft zip of a sleeping bag. No narrator, no voice-over, no music.
+SOUND: doorbell, door opening, light switch, girls breathing in their sleep. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ## Clip 2
-**Image à joindre :** Nico (image 1) + Lou (image 2)
+**Image à joindre :** Nico
 
-**Parle dans le clip :** NICO : « Tu ne dors pas ? » ; LOU : « Tu peux dire à l'autre de partir ? On ne l'a pas invité. »
+**Parle dans le clip :** NICO : « Lou ? Va te rendormir. » ; LOU : « Tu peux désinviter celle qu'on n'a pas invitée ? »
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-3s): Dark living room, an old clock on the wall. NICO, the same young man as in reference image 1 (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), sits on a sofa lit only by his phone. Behind him, out of focus, the small white figure of Lou is already standing in the corridor. He has not seen her.
+SHOT 1 (0-3s): NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), sits on the sofa, his face lit by his phone. Behind him, out of focus, Lou is already standing there, perfectly still.
 
-SHOT 2 (3-5.5s): He turns his head and jumps. LOU, the same little girl as in reference image 2 (7, long straight pale-blond hair, big grey eyes, long-sleeved white cotton pyjamas with small blue stars, grey socks), now stands right next to the sofa, holding a worn toy rabbit by one ear. He puts his hand on his heart, then speaks gently.
+SHOT 2 (3-5.5s): He turns his head and jumps, hand on his heart. LOU (7, curly ginger hair in two bunches, freckles, yellow long-sleeved pyjamas with white clouds, toy rabbit in one hand), stands right beside the sofa. He speaks gently.
 
-SHOT 3 (5.5-10s): Slow push-in on Lou's face, half in shadow. She does not blink. She speaks in a whisper, then slowly turns her head toward the bedroom at the end of the corridor.
+SHOT 3 (5.5-10s): Slow push-in on Lou's face, half lit by the fairy lights. She whispers, then slowly points behind her, toward the dark end of the room, without looking there.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- NICO, soft, tired young man's voice: "Tu ne dors pas ?"
-- LOU, whisper, serious: "Tu peux dire à l'autre de partir ? On ne l'a pas invité."
+- NICO, soft, tired young man's voice: "Lou ? Va te rendormir."
+- LOU, whisper, very serious: "Tu peux désinviter celle qu'on n'a pas invitée ?"
 Apart from these words, nobody speaks.
 
-SOUND: old clock ticking, rain on windows, sofa creak, distant wooden knock. No narrator, no voice-over, no music.
+SOUND: quiet room, fairy lights buzzing, sofa creak, wind outside. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ## Clip 3
-**Image à joindre :** Nico (image 1) + Lou (image 2)
+**Image à joindre :** Nico
 
-**Parle dans le clip :** NICO : « Vous êtes combien de copines ? » ; LOU : « Trois. »
+**Parle dans le clip :** NICO : « Tu as invité combien de copines ? » ; LOU : « Trois. Emma, Jade et Rose. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-4.5s): Close two-shot at child's height: NICO, the same young man as in reference image 1 (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), crouches in front of LOU, the same little girl as in reference image 2 (7, long straight pale-blond hair, big grey eyes, long-sleeved white cotton pyjamas with small blue stars, grey socks). He asks his question with a reassuring smile. She answers and raises three small fingers.
+SHOT 1 (0-5.5s): Close two-shot at child's height: NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), crouches in front of LOU (7, curly ginger hair in two bunches, freckles, yellow long-sleeved pyjamas with white clouds, toy rabbit in one hand). He asks with a reassuring smile. She answers, counting three names on three small fingers.
 
-SHOT 2 (4.5-7s): Extreme close-up of the three fingers, then focus slowly shifts to Nico's face behind them: his smile disappears.
+SHOT 2 (5.5-8s): Seen from behind Nico's raised finger as he counts silently: Near the lamp, three girls of about 7 in colourful long-sleeved pyjamas sleep side by side in three bright pink sleeping bags. His finger moves over them one at a time: one, two, three.
 
-SHOT 3 (7-10s): The corridor, seen from behind Nico. Lou holds his hand and leads him toward the bedroom door, which is slightly open. A thin line of warm light falls on the floor. Something inside passes slowly in front of the light.
+SHOT 3 (8-10s): His finger keeps moving to the right, into the dark, and stops on the fourth, grey sleeping bag, alone at the very back against the wall. His smile disappears.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- NICO, gentle young man's voice: "Vous êtes combien de copines ?"
-- LOU, calm, certain: "Trois."
+- NICO, gentle young man's voice: "Tu as invité combien de copines ?"
+- LOU, calm, certain: "Trois. Emma, Jade et Rose."
 Apart from these words, nobody speaks.
 
-SOUND: clock stops ticking, slow footsteps on old wood, low wind, one long breath behind a door. No narrator, no voice-over, no music.
+SOUND: fairy lights buzzing, one soft heartbeat at each sleeping bag, then silence. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ## Clip 4
-**Image à joindre :** Nico (image 1)
+**Image à joindre :** Nico + la fille en trop
 
-**Parle dans le clip :** L'HOMME AU FOND : « Pars. Avant qu'elles te comptent. »
+**Parle dans le clip :** personne
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-3.5s): Bedroom, slow wide shot from the door. Near the night lamp, two girls of about 7 sleep side by side in pink sleeping bags, with Lou's empty pink sleeping bag beside them. Far away from them, alone at the very back of the room against the wall, lies a fourth, grey sleeping bag: someone turned toward the wall, face hidden, far too tall for a child. Nico's phone torch slowly crosses the room from the girls to the grey sleeping bag.
+SHOT 1 (0-3.5s): NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), slowly lights the back of the room with his phone torch. The beam reaches the grey sleeping bag: THE FOURTH GIRL, the same as in her reference image (8, long straight black hair, very pale skin, dark circles under dark eyes, long-sleeved old-fashioned grey cotton nightgown down to the ankles), lies in it, seen from behind, only her long black hair visible.
 
-SHOT 2 (3.5-6s): NICO, the same young man as in reference image 1 (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), walks silently closer. His torch lights the bottom of the grey sleeping bag: two large adult sneakers stick out of it.
+SHOT 2 (3.5-7.5s): Near the lamp, the three girls in pink sleeping bags wake up and sit up one after another, one, then two, then three. Nobody speaks. All three turn their heads toward the grey sleeping bag at the same moment.
 
-SHOT 3 (6-10s): Close-up. The person in the grey sleeping bag slowly turns round: an exhausted 30-year-old man with a beard and a plain babysitter badge on his jacket, terrified, a finger on his lips. He grabs Nico's wrist and whispers. Behind them, out of focus, the two sleeping girls are now sitting upright.
+SHOT 3 (7.5-10s): Lou silently takes Nico's hand. Close-up of the floor next to the grey sleeping bag: small wet footprints come from the front door, and only one little black shoe.
 
-DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- THE MAN IN THE GREY SLEEPING BAG, terrified male whisper: "Pars. Avant qu'elles te comptent."
-Apart from these words, nobody speaks.
+DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
-SOUND: phone torch click, one floorboard, sleeping bag fabric, sharp breath, then complete silence. No narrator, no voice-over, no music.
+SOUND: torch click, sleeping bags rustling one, two, three, one water drop, low wind. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ## Clip 5
-**Image à joindre :** Nico (image 1)
+**Image à joindre :** Nico + la femme
 
-**Parle dans le clip :** NICO : « Madame, il y a quelqu'un avec les filles. » ; LA MÈRE, AU TÉLÉPHONE : « Les filles ? Elles sont avec moi. J'ai annulé ce matin. »
+**Parle dans le clip :** LA FEMME DERRIÈRE LA VITRE : « Bonsoir. Je viens chercher ma fille. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-3.5s): NICO, the same young man as in reference image 1 (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), backs into the dark corridor, phone against his ear, whispering, very pale. Behind him, the bedroom door is wide open and black.
+SHOT 1 (0-3s): Three slow knocks on glass. NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), and the four awake girls behind him, all turn round toward the front door at the same time.
 
-SHOT 2 (3.5-7.5s): Extreme close-up of Nico's face, listening to the woman's voice on the phone. His eyes slowly widen. His breath makes a small cloud: it has become very cold.
+SHOT 2 (3-7.5s): Through the glass pane of the locked door: THE WOMAN, the same as in her reference image (38, long straight black hair parted in the middle, very pale skin, dark eyes, long buttoned black wool coat), stands outside in the frozen garden, very straight, with a soft polite smile. She speaks calmly. It is freezing, yet her breath makes no mist on the glass.
 
-SHOT 3 (7.5-10s): Same frame. Very slowly, behind his shoulder, out of focus, three small white figures appear one after the other in the dark corridor, holding hands. He feels them and stops breathing.
+SHOT 3 (7.5-10s): Close-up through the glass: she raises her hand and shows one little black shoe, exactly the same as the one on the floor. Nico looks down at the shoe, then up at her, hesitating.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- NICO, terrified whisper: "Madame, il y a quelqu'un avec les filles."
-- A WOMAN THROUGH THE PHONE, unseen, worried mother, thin telephone sound: "Les filles ? Elles sont avec moi. J'ai annulé ce matin."
+- THE WOMAN, polite, calm, low woman's voice, muffled by the glass: "Bonsoir. Je viens chercher ma fille."
 Apart from these words, nobody speaks.
 
-SOUND: phone crackle, cold wind indoors, light bulb buzzing, three soft pairs of footsteps. No narrator, no voice-over, no music.
+SOUND: three slow knocks on glass, wind, girls holding their breath. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ## Clip 6
-**Image à joindre :** Nico (image 1) + Lou (image 2)
+**Image à joindre :** La femme + la fille en trop
 
-**Parle dans le clip :** LES TROIS FILLES : « Trois… quatre… » ; LOU : « Cinq. »
+**Parle dans le clip :** LA FILLE EN TROP : « C'est pas ma mère. La laissez pas entrer. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live-action psychological horror, 3 shots with clean cuts. Continuous visible action, no frozen or empty moment.
 
-WORLD: a large isolated old French house at night, long dark corridor with wooden floor, faded wallpaper, a children's bedroom with a high ceiling. The only light is a small warm night lamp and cold blue moonlight through a tall window. Realistic, very dark but readable, deep shadows.
+WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-4s): Seen from Nico's eyes: LOU, the same little girl as in reference image 2 (7, long straight pale-blond hair, big grey eyes, long-sleeved white cotton pyjamas with small blue stars, grey socks), and the two other girls in white pyjamas stand in a row in the corridor, hand in hand, smiling politely. Lou raises one finger and points at the lens. The lamp goes out. One second of almost total darkness, only her pale eyes remain.
+SHOT 1 (0-4.5s): The grey sleeping bag is now empty. THE FOURTH GIRL, the same as in her reference image (8, long straight black hair, very pale skin, dark circles under dark eyes, long-sleeved old-fashioned grey cotton nightgown down to the ankles), stands in the middle of the dark room, one foot bare, water dripping from her hair. She stares at the door, terrified, and speaks without blinking.
 
-SHOT 2 (4-7s): The next evening, same front door, same rain. A 25-year-old woman with red hair and a brown coat is about to knock. The door opens by itself. Lou stands there, alone, and looks up at her exactly as before.
+SHOT 2 (4.5-7s): Behind the glass: THE WOMAN, the same as in her reference image (38, long straight black hair parted in the middle, very pale skin, dark eyes, long buttoned black wool coat), still smiling, tilts her head and slowly lays her open hand flat on the pane. The door handle starts to go down.
 
-SHOT 3 (7-10s): Bedroom, seen over the new babysitter's shoulder as she counts with her finger: three pink sleeping bags near the lamp and, far at the back, two long grey ones. She smiles and closes the door. Last image: in the second grey sleeping bag, Nico, in his dark-green jacket, eyes wide open, a finger on his lips, looks at the lens.
+SHOT 3 (7-10s): Close-up of Nico's trembling hand on the key in the lock (young man, dark-green bomber sleeve). On one side of him, through the glass, the woman's face very close. On the other side, the pale girl has silently come right next to him and grips his sleeve. The key has not turned yet.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- LOU AND THE TWO GIRLS, calm children's voices together, like a counting rhyme: "Trois… quatre…"
-- LOU, alone, whisper, pleased: "Cinq."
+- THE FOURTH GIRL, whisper, 8-year-old girl's voice, trembling: "C'est pas ma mère. La laissez pas entrer."
 Apart from these words, nobody speaks.
 
-SOUND: lamp click, heartbeat in the dark, rain, door creaking open, one soft zip, then silence. No narrator, no voice-over, no music.
+SOUND: water dripping on the floor, palm sliding on glass, door handle, heartbeat getting faster, key rattling. No narrator, no voice-over, no music.
 
-STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain, very slow camera. The fear comes from what stands in the background. Faces, hair and clothes stay identical from shot to shot.
-AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, narration, subtitles, readable text, logos, extra fingers, cartoon look.
+STYLE: slow, restrained, believable, like a real film. Natural skin, realistic night light, slight film grain. Faces, hair and clothes stay identical from shot to shot.
+AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles, readable text, logos, extra fingers, cartoon look.
 ```
 
 ---
 
 ## Voix de la narratrice (à enregistrer à part, ne pas coller dans Grok)
-- **Clip 1 :** Dans cette ville, les baby-sitters ont une seule règle : compter les enfants. [LOU PARLE] Ce soir, Nico en compte quatre.
-- **Clip 2 :** À minuit, Lou s'est levée. [NICO ET LOU PARLENT]
-- **Clip 3 :** Trois. Nico en avait compté quatre.
-- **Clip 4 :** Le quatrième dormait loin des autres, contre le mur. Il était beaucoup trop grand. [L'HOMME PARLE]
-- **Clip 5 :** [PAS DE NARRATRICE : LE TÉLÉPHONE PARLE]
-- **Clip 6 :** [LES FILLES PARLENT] Le lendemain, une autre baby-sitter en a compté cinq. Et toi… tu avais compté ?
+- **Clip 1 :** Dans cette ville, les baby-sitters ont une seule règle : compter les enfants. [LOU PARLE]
+- **Clip 2 :** [NICO ET LOU PARLENT] Pas de narratrice : on les laisse parler.
+- **Clip 3 :** [NICO ET LOU PARLENT] Nico a compté. Une. Deux. Trois… Quatre.
+- **Clip 4 :** La quatrième dormait loin des autres. Une par une, les copines se sont réveillées. Pas elle.
+- **Clip 5 :** Puis quelqu'un a frappé à la vitre. [LA FEMME PARLE]
+- **Clip 6 :** [LA FILLE PARLE] Il fallait compter. A : il ouvre. B : il laisse fermé.
 
-## Indices cachés
-- Clip 1 : c'est Lou qui ouvre, et il n'y a ni manteaux, ni chaussures, ni parents.
-- Clip 1 : Nico compte quatre, et le quatrième est déjà trop grand.
-- Clip 4 : l'homme au fond porte un badge de baby-sitter. C'est celui d'avant.
-- Clip 6 : le cinquième, c'est Nico.
+## Pourquoi les gens vont débattre
+- **La femme dit vrai ?** Elle a l'autre chaussure de la fille.
+- **La femme ment ?** Il gèle, et sa respiration ne fait pas de buée sur la vitre.
+- **La fille dit vrai ?** Elle est terrifiée.
+- **La fille ment ?** Personne ne l'a invitée, et elle est entrée toute mouillée, sans que personne ne lui ouvre.
+
+## Commentaire à épingler
+Il fallait compter dès le début. 👀 Qui te fait le plus peur : celle qui est dehors, ou celle qui est dedans ? A ou B ?
