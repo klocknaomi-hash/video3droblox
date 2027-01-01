@@ -4,14 +4,14 @@
 
 **Nico :** l'image que tu as déjà. **Deux images à créer :** la femme et la fille en trop. Lou et ses copines sont décrites dans les prompts.
 
-## Image : la femme derrière la vitre
+## Image 1 à créer : la fille en trop (fais-la en premier)
 ```text
-Photorealistic portrait photo, vertical 9:16, one person only, full body, standing very straight, facing the camera. A 38-year-old woman with long straight black hair parted in the middle, very pale skin, dark eyes, thin elegant face, a soft polite smile that does not reach her eyes. She wears a long buttoned black wool coat, black gloves in one hand and black boots. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
+Photorealistic portrait photo, vertical 9:16, one person only, full body, standing straight, facing the camera. A little 6-year-old girl, small for her age, with round childish cheeks, a small nose, long straight black hair with a full fringe, very pale skin, big light-grey eyes, a small beauty mark under the left eye, serious tired face. She wears a loose old-fashioned grey cotton nightgown with long sleeves and a high collar, down to the ankles, and little black shoes. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
 ```
 
-## Image : la fille en trop
+## Image 2 à créer : la femme derrière la vitre (joins l'image de la fille)
 ```text
-Photorealistic portrait photo, vertical 9:16, one person only, full body, standing straight, facing the camera. An 8-year-old girl with long straight black hair, very pale skin, dark circles under big dark eyes, serious tired face. She wears a loose old-fashioned grey cotton nightgown with long sleeves and a high collar, down to the ankles, and little black shoes. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
+Photorealistic portrait photo, vertical 9:16, one person only, full body, standing very straight, facing the camera. The 35-year-old mother of the little girl in the reference image. Striking family resemblance, as if she were the same person grown up: same face shape, same small nose, same mouth, same big light-grey eyes, same small beauty mark under the left eye, same very pale skin, same long straight black hair with a full fringe. Clearly an adult woman, with adult features and height. Soft polite smile that does not reach her eyes. She wears a long buttoned black wool coat and black boots. Do not show the little girl. Arms relaxed along the body, mouth closed. Plain light grey studio background, soft even light, sharp focus, realistic skin texture, 50mm lens. No text, no logo, no other person, no scenery.
 ```
 
 ## Clip 1
@@ -95,7 +95,7 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 ```
 
 ## Clip 4
-**Image à joindre :** Nico + la fille en trop
+**Image à joindre :** Nico (image 1) + la fille en trop (image 2)
 
 **Parle dans le clip :** personne
 
@@ -104,7 +104,7 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 
 WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-3.5s): NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), slowly lights the back of the room with his phone torch. The beam reaches the grey sleeping bag: THE FOURTH GIRL, the same as in her reference image (8, long straight black hair, very pale skin, dark circles under dark eyes, long-sleeved old-fashioned grey cotton nightgown down to the ankles), lies in it, seen from behind, only her long black hair visible.
+SHOT 1 (0-3.5s): NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), slowly lights the back of the room with his phone torch. The beam reaches the grey sleeping bag: THE FOURTH GIRL, the same as in her reference image (a little girl of 6, small for her age, round childish cheeks, long straight black hair with a full fringe, very pale skin, big light-grey eyes, small beauty mark under the left eye, long-sleeved old-fashioned grey cotton nightgown down to the ankles), lies in it, seen from behind, only her long black hair visible.
 
 SHOT 2 (3.5-7.5s): Near the lamp, the three girls in pink sleeping bags wake up and sit up one after another, one, then two, then three. Nobody speaks. All three turn their heads toward the grey sleeping bag at the same moment.
 
@@ -119,7 +119,7 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 ```
 
 ## Clip 5
-**Image à joindre :** Nico + la femme
+**Image à joindre :** Nico (image 1) + la femme (image 2)
 
 **Parle dans le clip :** LA FEMME DERRIÈRE LA VITRE : « Bonsoir. Je viens chercher ma fille. »
 
@@ -130,9 +130,9 @@ WORLD: the large living room of a family house on a winter night, prepared for a
 
 SHOT 1 (0-3s): Three slow knocks on glass. NICO, the same young man as in his reference image (28, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), and the four awake girls behind him, all turn round toward the front door at the same time.
 
-SHOT 2 (3-7.5s): Through the glass pane of the locked door: THE WOMAN, the same as in her reference image (38, long straight black hair parted in the middle, very pale skin, dark eyes, long buttoned black wool coat), stands outside in the frozen garden, very straight, with a soft polite smile. She speaks calmly. It is freezing, yet her breath makes no mist on the glass.
+SHOT 2 (3-7.5s): Through the glass pane of the locked door: THE WOMAN, the same as in her reference image (35, long straight black hair with a full fringe, very pale skin, big light-grey eyes, small beauty mark under the left eye, long buttoned black wool coat; she looks exactly like an adult version of the fourth girl), stands outside in the frozen garden, very straight, with a soft polite smile. She speaks calmly. It is freezing, yet her breath makes no mist on the glass.
 
-SHOT 3 (7.5-10s): Close-up through the glass: she raises her hand and shows one little black shoe, exactly the same as the one on the floor. Nico looks down at the shoe, then up at her, hesitating.
+SHOT 3 (7.5-10s): Close-up through the glass: she raises her hand and shows one little black shoe, exactly the same as the one on the floor. Her face is the little girl's face, only older. Nico looks at the shoe, then at her, hesitating.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
 - THE WOMAN, polite, calm, low woman's voice, muffled by the glass: "Bonsoir. Je viens chercher ma fille."
@@ -145,7 +145,7 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 ```
 
 ## Clip 6
-**Image à joindre :** La femme + la fille en trop
+**Image à joindre :** La femme (image 1) + la fille en trop (image 2)
 
 **Parle dans le clip :** LA FILLE EN TROP : « C'est pas ma mère. La laissez pas entrer. »
 
@@ -154,14 +154,14 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 
 WORLD: the large living room of a family house on a winter night, prepared for a children's sleepover: fairy lights, popcorn bowls, a small warm lamp on the floor, a big sofa, and a front door with a large glass pane next to a tall window. Outside, a dark frozen garden. Realistic, dark but readable, deep shadows.
 
-SHOT 1 (0-4.5s): The grey sleeping bag is now empty. THE FOURTH GIRL, the same as in her reference image (8, long straight black hair, very pale skin, dark circles under dark eyes, long-sleeved old-fashioned grey cotton nightgown down to the ankles), stands in the middle of the dark room, one foot bare, water dripping from her hair. She stares at the door, terrified, and speaks without blinking.
+SHOT 1 (0-4.5s): The grey sleeping bag is now empty. THE FOURTH GIRL, the same as in her reference image (a little girl of 6, small for her age, round childish cheeks, long straight black hair with a full fringe, very pale skin, big light-grey eyes, small beauty mark under the left eye, long-sleeved old-fashioned grey cotton nightgown down to the ankles), stands in the middle of the dark room, one foot bare, water dripping from her hair. She stares at the door, terrified, and speaks without blinking.
 
-SHOT 2 (4.5-7s): Behind the glass: THE WOMAN, the same as in her reference image (38, long straight black hair parted in the middle, very pale skin, dark eyes, long buttoned black wool coat), still smiling, tilts her head and slowly lays her open hand flat on the pane. The door handle starts to go down.
+SHOT 2 (4.5-7s): Behind the glass: THE WOMAN, the same as in her reference image (35, long straight black hair with a full fringe, very pale skin, big light-grey eyes, small beauty mark under the left eye, long buttoned black wool coat; she looks exactly like an adult version of the fourth girl), still smiling, tilts her head and slowly lays her open hand flat on the pane. The door handle starts to go down.
 
 SHOT 3 (7-10s): Close-up of Nico's trembling hand on the key in the lock (young man, dark-green bomber sleeve). On one side of him, through the glass, the woman's face very close. On the other side, the pale girl has silently come right next to him and grips his sleeve. The key has not turned yet.
 
 DIALOGUE, IN FRENCH, accurate lip sync, in this order. Only these words are spoken in the whole video:
-- THE FOURTH GIRL, whisper, 8-year-old girl's voice, trembling: "C'est pas ma mère. La laissez pas entrer."
+- THE FOURTH GIRL, whisper, tiny 6-year-old girl's voice, trembling: "C'est pas ma mère. La laissez pas entrer."
 Apart from these words, nobody speaks.
 
 SOUND: water dripping on the floor, palm sliding on glass, door handle, heartbeat getting faster, key rattling. No narrator, no voice-over, no music.
@@ -177,11 +177,11 @@ AVOID: blood, wounds, violence, monsters, distorted faces, narration, subtitles,
 - **Clip 2 :** [NICO ET LOU PARLENT] Pas de narratrice : on les laisse parler.
 - **Clip 3 :** [NICO ET LOU PARLENT] Nico a compté. Une. Deux. Trois… Quatre.
 - **Clip 4 :** La quatrième dormait loin des autres. Une par une, les copines se sont réveillées. Pas elle.
-- **Clip 5 :** Puis quelqu'un a frappé à la vitre. [LA FEMME PARLE]
+- **Clip 5 :** Puis quelqu'un a frappé à la vitre. [LA FEMME PARLE] Elle lui ressemblait trait pour trait.
 - **Clip 6 :** [LA FILLE PARLE] Il fallait compter. A : il ouvre. B : il laisse fermé.
 
 ## Pourquoi les gens vont débattre
-- **La femme dit vrai ?** Elle a l'autre chaussure de la fille.
+- **La femme dit vrai ?** Elle ressemble à la fille trait pour trait, et elle a son autre chaussure.
 - **La femme ment ?** Il gèle, et sa respiration ne fait pas de buée sur la vitre.
 - **La fille dit vrai ?** Elle est terrifiée.
 - **La fille ment ?** Personne ne l'a invitée, et elle est entrée toute mouillée, sans que personne ne lui ouvre.
