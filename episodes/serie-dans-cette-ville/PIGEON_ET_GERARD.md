@@ -183,7 +183,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 **Images à joindre :** l'héroïne (image 1) et Gérard (image 2).
 
 ## Clip 1 (0–10 s)
-- **L'HÉROÏNE, face caméra :** Ce matin, dans cette ville, tout le monde s'est réveillé avec la tête de mon voisin Gérard.
+- **L'HÉROÏNE, face caméra :** Dans cette ville, ce matin, tout le monde s'est réveillé avec la tête de mon voisin Gérard.
 - **VOIX OFF :** Ma mère. Le facteur. Le bébé. Tout le monde… sauf moi.
 
 ```text
@@ -198,7 +198,7 @@ SHOT 2 (3-6.5s): The person in the pink dressing gown turns round: a mother's bo
 SHOT 3 (6.5-10s): At the front door: a postman in uniform with Gerard's head hands over a letter; next to him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy very seriously.
 
 SPOKEN LINES, IN FRENCH, in this exact order, one voice at a time:
-1. [SHOT 1] THE YOUNG WOMAN, ON SCREEN, speaking to the camera with accurate lip sync, warm and natural: "Ce matin, dans cette ville, tout le monde s'est réveillé avec la tête de mon voisin Gérard."
+1. [SHOT 1] THE YOUNG WOMAN, ON SCREEN, speaking to the camera with accurate lip sync, warm and natural: "Dans cette ville, ce matin, tout le monde s'est réveillé avec la tête de mon voisin Gérard."
 2. [SHOT 2] NARRATOR, VOICE-OVER, off-screen: warm young French woman, natural, sincere, slightly amused. Nobody on screen moves their lips during this line: "Ma mère. Le facteur. Le bébé. Tout le monde… sauf moi."
 
 SOUND: coffee pouring, kiss, doorbell, baby sucking a dummy. No music.
