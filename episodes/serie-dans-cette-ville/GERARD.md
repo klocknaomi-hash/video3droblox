@@ -1,6 +1,6 @@
 # Tout le monde a la tête de Gérard — prompts Grok
 
-6 clips de 10 secondes, vertical 9:16. Joins à chaque clip l'image 1 (l'héroïne) et l'image 2 (Gérard).
+6 clips de 10 secondes, vertical 9:16. Clips 1, 5 et 6 : image 1 (la narratrice) et image 2 (Gérard). Clips 2, 3 et 4 : Gérard seulement.
 
 ## Image de Gérard
 ```text
@@ -14,7 +14,7 @@ Photorealistic portrait, vertical 9:16, plain light grey background, head to kne
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different.
 
 SHOT 1 (0-3s): Medium close-up of the same young woman as in reference image 1: about 25, shoulder-length wavy light-brown hair, open yellow raincoat, white T-shirt, blue jeans, standing in her kitchen, looking at the camera, calm but tired. Behind her, out of focus, a person in a pink dressing gown pours coffee.
 
@@ -33,6 +33,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 2 (10–20 s)
+*Joins seulement l'image de Gérard.*
 - **VOIX OFF :** La police a ouvert une enquête. Ils ont un portrait.
 - **LE POLICIER :** Avez-vous vu cet homme ?
 - **VOIX OFF :** On l'a tous vu.
@@ -40,7 +41,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different.
 
 SHOT 1 (0-3s): A busy market street. Two police officers in uniform, a tall thin one and a short round one, both with Gerard's head, unroll police tape between two vegetable stalls.
 
@@ -60,13 +61,14 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 3 (20–30 s)
+*Joins seulement l'image de Gérard.*
 - **VOIX OFF :** Plus de beaux. Plus de moches. Plus de chefs.
 - **VOIX OFF :** À la banque, la femme de ménage a pris le mauvais bureau. Elle a dirigé toute la journée. Record de bénéfices.
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different.
 
 SHOT 1 (0-3s): A hairdresser's window: a model with Gerard's head poses like a star in front of a mirror, next to an old farmer with exactly the same head. They compare, shrug and shake hands.
 
@@ -85,6 +87,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 4 (30–40 s)
+*Joins seulement l'image de Gérard.*
 - **VOIX OFF :** Comme n'importe qui pouvait être ton patron, ta mère ou ton ex, les gens sont devenus polis.
 - **GÉRARD EN COSTUME :** Après vous, Gérard.
 - **GÉRARD EN SURVÊTEMENT :** Non, après vous, Gérard.
@@ -92,7 +95,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different.
 
 SHOT 1 (0-3s): A crossroads with a huge traffic jam where nobody honks. In each car, a driver with Gerard's head smiles and waves the others forward.
 
@@ -118,7 +121,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different.
 
 SHOT 1 (0-3s): The same young woman as in reference image 1: about 25, shoulder-length wavy light-brown hair, open yellow raincoat, white T-shirt, blue jeans, slowly pushes open the door of a small dark old-fashioned kitchen and stops on the threshold.
 
@@ -137,14 +140,14 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, cartoon look.
 ```
 
 ## Clip 6 (50–60 s)
-- **L'HÉROÏNE, face caméra :** Dix ans que j'habite en face. Je ne savais même pas.
+- **L'HÉROÏNE, à Gérard :** Dix ans que j'habite en face. Je ne savais même pas.
 - **LA FOULE :** Joyeux anniversaire, Gérard !
 - **VOIX OFF :** Le lendemain, chacun avait retrouvé sa tête. Sauf le chien.
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts.
 
-WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different
+WORLD: an ordinary French suburban town in the morning: small houses with hedges, a market street, a bakery, parked cars, mild grey daylight. Every inhabitant except the young woman in the yellow raincoat, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights and clothes are all different. In SHOT 3 only, the spell is over and everybody has a normal, different face.
 
 SHOT 1 (0-3s): The same young woman as in reference image 1: about 25, shoulder-length wavy light-brown hair, open yellow raincoat, white T-shirt, blue jeans, sits down on the empty chair next to GERARD, the same man as in reference image 2: 58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt. She relights the candle with a match, takes the second party hat and puts it on. She speaks softly to him, not to the camera.
 
@@ -153,7 +156,7 @@ SHOT 2 (3-6.5s): Seen from the kitchen: behind the open window, the whole street
 SHOT 3 (6.5-10s): The next morning, sunny garden. Gerard, smiling, drinks coffee with five neighbours who now all have their own different faces. The camera moves down: the very small dog sits on the grass with Gerard's tiny human head and moustache, and looks at the lens with dignity.
 
 SPOKEN LINES, IN FRENCH, in this exact order, one voice at a time:
-1. [SHOT 1] THE YOUNG WOMAN, ON SCREEN, speaking to the camera with accurate lip sync, warm and natural: "Dix ans que j'habite en face. Je ne savais même pas."
+1. [SHOT 1] THE YOUNG WOMAN, ON SCREEN, speaking softly to Gerard with accurate lip sync: "Dix ans que j'habite en face. Je ne savais même pas."
 2. [SHOT 2] THE WHOLE CROWD, ON SCREEN, cheerful, all together: "Joyeux anniversaire, Gérard !"
 3. [SHOT 3] NARRATOR, VOICE-OVER, off-screen: warm young French woman, natural, sincere, slightly amused. Nobody on screen moves their lips during this line: "Le lendemain, chacun avait retrouvé sa tête. Sauf le chien."
 
