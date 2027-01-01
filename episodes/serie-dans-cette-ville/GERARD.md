@@ -2,11 +2,11 @@
 
 6 clips de 10 secondes, vertical 9:16. **Aucune voix de narratrice dans les prompts** : elle sera posée au montage. Grok fait seulement parler les personnages.
 
-**Deux images : Léa et Gérard.** Léa, c'est le « moi » de l'histoire : la seule qui a gardé sa tête. On entend ses pensées en voix off, elle ne parle jamais à l'image.
+**Deux images : Nico et Gérard.** Nico, c'est l'habitant d'en face, le seul qui a gardé sa tête. La narratrice parle de lui, et il a sa propre voix d'homme.
 
-## Image 1 : Léa
+## Image 1 : Nico
 ```text
-Photorealistic beauty portrait, vertical 9:16, one person only, full body, head to shoes, standing, facing the camera. A strikingly beautiful 27-year-old French woman: harmonious oval face, high cheekbones, big luminous hazel eyes, natural eyebrows, full lips, radiant healthy skin. Long glossy wavy dark-brown hair with subtle caramel highlights, side parting. Elegant natural make-up. She wears an elegant emerald-green satin midi dress, long sleeves, modest V-neckline, thin gold belt, fluid skirt below the knee, small gold drop earrings. Relaxed confident posture, mouth closed, warm half-smile. Plain light grey studio background, flattering soft light, sharp focus, realistic skin texture, 85mm lens. No text, no logo, no other person, no scenery, no plastic skin, no cartoon look.
+Photorealistic portrait photo, vertical 9:16, one person only, full body, head to shoes, standing, facing the camera. A handsome 28-year-old French man with the presence of a young film actor: defined jawline, light stubble, bright green eyes, expressive dark eyebrows, short wavy black hair slightly messy, healthy skin. He wears a dark-green bomber jacket, a plain white T-shirt, blue jeans and clean white sneakers. Relaxed posture, hands by his sides, mouth closed, friendly and slightly puzzled expression. Plain light grey studio background, flattering soft light, sharp focus, realistic skin texture, 85mm lens. No text, no logo, no other person, no scenery, no plastic skin, no cartoon look.
 ```
 
 ## Image 2 : Gérard
@@ -16,26 +16,28 @@ Photorealistic portrait photo, vertical 9:16, one person only, framed from head 
 ```
 
 ## Clip 1
-**Image à joindre :** Léa (image 1) + Gérard (image 2)
+**Image à joindre :** Nico (image 1) + Gérard (image 2)
 
-**Parle dans le clip :** personne
+**Parle dans le clip :** NICO : « Et moi ? »
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 5 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. From SHOT 2 onward, every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. LEA is the only exception: she is the only person with a different, normal face.
+WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. From SHOT 2 onward, every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. NICO is the only exception: he is the only person with a different, normal face.
 
-SHOT 1 (0-3s): The evening before, everybody still has their own normal, different face. The real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), stands at his garden gate with a watering can and shyly waves at the passers-by. They walk past him without seeing him. His hand slowly comes down. In the house just across the street, LEA closes her curtain without noticing him.
+SHOT 1 (0-3s): The evening before, everybody still has their own normal, different face. The real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), stands at his garden gate with a watering can and shyly waves at the passers-by. They walk past him without seeing him. His hand slowly comes down. In the house just across the street, NICO closes his curtain without noticing him.
 
 SHOT 2 (3-5s): The next morning, wide shot of the same street. Shutters open one after another, and at every window appears a person with Gerard's head, yawning: an old lady in curlers, a muscular man in a tank top, a bride in her veil.
 
-SHOT 3 (5-6.5s): A kitchen: a mother in a pink dressing gown with Gerard's head turns round, coffee pot in hand, and smiles tenderly.
+SHOT 3 (5-6.5s): A kitchen: a mother in a pink dressing gown with Gerard's head turns round, coffee pot in hand, and smiles tenderly at her son NICO, seen from behind.
 
 SHOT 4 (6.5-8s): The front door opens: a postman in uniform with Gerard's head hands over a letter. Beside him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy seriously.
 
-SHOT 5 (8-10s): LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed, steps out of her front door into the crowded street. She touches her own face to check it. Everybody around her has Gerard's head; they all stop, turn round and stare at her. She is the only different person in the picture. Slow push-in on her worried eyes.
+SHOT 5 (8-10s): NICO, the same young man as in his reference image (28, handsome, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), his own normal face, steps out of his front door into the crowded street. He touches his own face to check it. Everybody around him has Gerard's head; they all stop, turn round and stare at him. He is the only different person in the picture. Slow push-in on his face; he speaks, almost disappointed.
 
-DIALOGUE: none. Nobody speaks, all mouths stay closed.
+DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
+- NICO, natural young man's voice, confused, a little offended: "Et moi ?"
+Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: shutters opening, morning birds, coffee pouring, doorbell, baby sucking a dummy. No narrator, no voice-over, no music.
 
@@ -44,23 +46,24 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 ```
 
 ## Clip 2
-**Image à joindre :** Léa (image 1) + Gérard (image 2)
+**Image à joindre :** Nico (image 1) + Gérard (image 2)
 
-**Parle dans le clip :** LE POLICIER : « Avez-vous vu cet homme ? »
+**Parle dans le clip :** LE POLICIER : « Avez-vous vu cet homme ? » ; NICO : « Euh… c'est vous. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. LEA is the only exception: she is the only person with a different, normal face.
+WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. NICO is the only exception: he is the only person with a different, normal face.
 
-SHOT 1 (0-4s): Busy market. Two police officers in uniform, one tall and thin, one short and round, both with Gerard's head, unroll police tape, photograph a moustache comb on the ground, then proudly unfold a large pencil portrait of Gerard.
+SHOT 1 (0-3s): Busy market. Two police officers in uniform, one tall and thin, one short and round, both with Gerard's head, unroll police tape, photograph a moustache comb on the ground, then proudly unfold a large pencil portrait of Gerard.
 
-SHOT 2 (4-6.5s): Close-up: the tall policeman holds the portrait right next to his own identical face and questions LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed. She looks at the portrait, at his face, then at the portrait again. He stares at her with suspicion.
+SHOT 2 (3-7s): Close-up: the tall policeman holds the portrait right next to his own identical face and questions NICO, the same young man as in his reference image (28, handsome, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), his own normal face. Nico looks at the portrait, at the policeman's face, at the portrait again, and answers. The policeman stares at him with suspicion.
 
-SHOT 3 (6.5-10s): Wide shot from above: two hundred people with Gerard's head look at the portrait, then slowly look at one another, then all point at their neighbour at the same time. In the middle of them, the real Gerard, in his brown cardigan with a small shopping bag, politely raises his hand. Nobody notices him.
+SHOT 3 (7-10s): Wide shot from above: two hundred people with Gerard's head look at the portrait, then slowly look at one another, then all point at their neighbour at the same time. In the middle of them, the real Gerard, in his brown cardigan with a small shopping bag, politely raises his hand. Nobody notices him.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The tall policeman, very serious low voice: "Avez-vous vu cet homme ?"
+- NICO, natural young man's voice, hesitant, very polite: "Euh… c'est vous."
 Apart from these words, nobody speaks and all mouths stay closed.
 
 SOUND: market crowd, camera clicks, paper unfolding, sudden silence, one fish slapping on ice. No narrator, no voice-over, no music.
@@ -123,16 +126,16 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 ```
 
 ## Clip 5
-**Image à joindre :** Léa (image 1) + Gérard (image 2)
+**Image à joindre :** Nico (image 1) + Gérard (image 2)
 
 **Parle dans le clip :** GÉRARD : « Hier, c'était mon anniversaire. J'ai juste souhaité que quelqu'un pense à moi. »
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 3 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: a small, dark, old-fashioned French kitchen, waxed tablecloth, old fridge, wall clock, grey light through the window. Only LEA and Gerard are present.
+WORLD: a small, dark, old-fashioned French kitchen, waxed tablecloth, old fridge, wall clock, grey light through the window. Only NICO and Gerard are present.
 
-SHOT 1 (0-2s): LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed, crosses a small neglected garden, pushes open an old wooden door and stops on the threshold of the kitchen, surprised and touched.
+SHOT 1 (0-2s): NICO, the same young man as in his reference image (28, handsome, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), his own normal face, crosses a small neglected garden, pushes open an old wooden door and stops on the threshold of the kitchen, surprised and touched.
 
 SHOT 2 (2-4.5s): The real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), alone at the table, paper party hat on his head, in front of a tiny cake with one burnt-out candle. The second chair is empty. He pushes a slice of cake toward a very small dog sitting at his feet.
 
@@ -149,16 +152,16 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 ```
 
 ## Clip 6
-**Image à joindre :** Léa (image 1) + Gérard (image 2)
+**Image à joindre :** Nico (image 1) + Gérard (image 2)
 
-**Parle dans le clip :** LA FOULE : « Joyeux anniversaire, Gérard ! »
+**Parle dans le clip :** NICO : « Dix ans que j'habite en face. Je savais même pas. » ; LA FOULE : « Joyeux anniversaire, Gérard ! »
 
 ```text
 10-second vertical 9:16 video, photorealistic live action, 4 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
 WORLD: a small old-fashioned French kitchen, its window open on a suburban street, then a sunny garden the next day.
 
-SHOT 1 (0-3.5s): LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed, sits down on the empty chair beside the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt). Ashamed and tender, she looks through the window at her own house, just across the street. She relights the candle with a match and puts on the second party hat. He looks at her, moved.
+SHOT 1 (0-3.5s): NICO, the same young man as in his reference image (28, handsome, short wavy black hair, light stubble, green eyes, dark-green bomber jacket, white T-shirt, blue jeans), his own normal face, sits down on the empty chair beside the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt). Ashamed and tender, he looks through the window at his own house, just across the street. He relights the candle with a match and puts on the second party hat. He speaks quietly to Gerard, who looks at him, moved.
 
 SHOT 2 (3.5-5.5s): Seen from the kitchen: behind the open window, hundreds of people who all have Gerard's head hold candles and shout together. Gerard turns round, overwhelmed, hand on his heart.
 
@@ -167,6 +170,7 @@ SHOT 3 (5.5-8s): The next morning, sunny garden. Gerard, smiling, pours coffee f
 SHOT 4 (8-10s): The camera moves down under the table: the very small dog sits on the grass with a tiny human Gerard head and moustache, and looks at the lens with great dignity.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
+- NICO, natural young man's voice, soft and ashamed, to Gerard: "Dix ans que j'habite en face. Je savais même pas."
 - The whole crowd behind the window, cheerful, all together: "Joyeux anniversaire, Gérard !"
 Apart from these words, nobody speaks and all mouths stay closed.
 
@@ -179,9 +183,9 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 ---
 
 ## Voix de la narratrice (à enregistrer à part, ne pas coller dans Grok)
-- **Clip 1 :** Dans cette ville, personne ne connaît mon voisin Gérard. Et ce matin, tout le monde s'est réveillé avec sa tête. Ma mère. Le facteur. Le bébé. Tout le monde… sauf moi.
-- **Clip 2 :** La police a ouvert une enquête. Ils ont un portrait. [LE POLICIER PARLE] On l'a tous vu.
+- **Clip 1 :** Dans cette ville, personne ne connaît Gérard. Et ce matin, tout le monde s'est réveillé avec sa tête. La mère de Nico. Le facteur. Le bébé. Tous, sauf Nico. [NICO PARLE]
+- **Clip 2 :** La police a ouvert une enquête. Ils ont un portrait. [LE POLICIER ET NICO PARLENT] Il n'avait pas tort.
 - **Clip 3 :** Plus de beaux. Plus de moches. Plus de chefs. À la banque, la femme de ménage a pris le mauvais bureau. Elle a dirigé toute la journée. Record de bénéfices.
 - **Clip 4 :** Comme n'importe qui pouvait être ton patron, ta mère ou ton ex, les gens sont devenus polis. [LES DEUX GÉRARD PARLENT]
-- **Clip 5 :** Mais le vrai, où était-il ? Chez lui. Seul, devant un gâteau. [GÉRARD PARLE]
-- **Clip 6 :** Dix ans que j'habite en face. Je ne savais même pas. [LA FOULE PARLE] Le lendemain, chacun avait retrouvé sa tête. Sauf le chien.
+- **Clip 5 :** Nico a cherché le vrai. Il était chez lui. Seul, devant un gâteau. [GÉRARD PARLE]
+- **Clip 6 :** [NICO, PUIS LA FOULE PARLENT] Le lendemain, chacun avait retrouvé sa tête. Sauf le chien.
