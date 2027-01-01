@@ -32,5 +32,4 @@
  [52.20, 53.20, "Je savais même pas."],
  [53.85, 55.60, "Joyeux anniversaire, Gérard !"]],
  "hauteurs": {"avez-vous vu": 1010, "cet homme\u00a0?": 1010, "sauf le chien": 1000},
- "musique": {"duree": 60.6, "tempo": 84, "sections": [
-  {"de": 0, "a": 20.2, "humeur": "mystere"}, {"de": 20.2, "a": 40.3, "humeur": "chaud"}, {"de": 40.3, "a": 60.6, "humeur": "reve"}]}}
+ "musique": {"fichier": "story-kit/music/town_music.mp3", "debut": 0, "niveau": -24}}

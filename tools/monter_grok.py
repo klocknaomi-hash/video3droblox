@@ -11,19 +11,24 @@ def lire(f):
     return np.frombuffer(b, np.float32).reshape(-1, 2).copy()
 db = lambda x: 10 ** (x / 20)
 clip = lire(video); V = lire(voix); N = len(clip); nar = np.zeros((N, 2), np.float32); duck = np.zeros(N, np.float32); fin = -1
+niv = float(np.median([20 * np.log10(np.sqrt((V[int(a * SR):int(b * SR)] ** 2).mean())) for a, b, *_ in P["voix"]]))
 for a, b, t, txt in P["voix"]:
     s = V[int(a * SR):int(b * SR)].copy(); f = int(.02 * SR); s[:f] *= np.linspace(0, 1, f)[:, None]; s[-f:] *= np.linspace(1, 0, f)[:, None]
+    s *= db(float(np.clip(niv - 20 * np.log10(np.sqrt((s ** 2).mean())), 0, 4)))  # remonte les phrases trop faibles
     i = int(t * SR); assert i >= fin, f"chevauchement : {txt}"; fin = i + len(s); assert fin <= N, txt
     nar[i:fin] += s; duck[max(0, i - int(.1 * SR)):fin + int(.1 * SR)] = 1
 for a, b, txt in P["personnages"]:
     for x, _, t, n in [(q[1] - q[0], 0, q[2], q[3]) for q in P["voix"]]: assert t >= b or t + x <= a + .05, f"{n} / {txt}"
-json.dump(P["musique"], open(f"{T}/mus.json", "w")); sp.run([sys.executable, f"{ici}/musique.py", f"{T}/mus.json", f"{T}/mus.wav"], check=True)
-mus = lire(f"{T}/mus.wav")[:N]; duck = uniform_filter1d(duck, int(.16 * SR))
+M = P["musique"]
+if "fichier" in M: mus = lire(M["fichier"])[int(M.get("debut", 0) * SR):][:N]; assert len(mus) == N, "musique trop courte"
+else:
+    json.dump(M, open(f"{T}/mus.json", "w")); sp.run([sys.executable, f"{ici}/musique.py", f"{T}/mus.json", f"{T}/mus.wav"], check=True); mus = lire(f"{T}/mus.wav")[:N]
+duck = uniform_filter1d(duck, int(.16 * SR))
 parle = np.zeros(N, np.float32)
 for a, b, _ in P["personnages"]: parle[int(a * SR):int(b * SR)] = 1
 parle = uniform_filter1d(parle, int(.16 * SR))
 rms = lambda x: np.sqrt((x[np.abs(x).max(1) > .003] ** 2).mean())
-nar *= db(-15.5) / rms(nar); mus *= db(-27) / rms(mus)
+nar *= db(-15.5) / rms(nar); mus *= db(M.get('niveau', -27)) / rms(mus)
 mix = nar + clip * (db(-2) * (1 + duck * (db(-11) - 1)))[:, None] + mus * (1 + np.maximum(duck * .25, parle * .45) * -1)[:, None]
 fo = int(.25 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 wavfile.write(f"{T}/mix.wav", SR, mix.astype(np.float32)); wavfile.write(f"{T}/nar.wav", SR, nar)
