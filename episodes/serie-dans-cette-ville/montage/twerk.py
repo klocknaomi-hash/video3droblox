@@ -20,7 +20,7 @@ seg=[("A",1,0,1,6.458,None,6.1),
  ("I",5,.072,111/108,36*B,g(118),10.95)]
 avance={"B":.040,"D":.045,"F":.075,"H":.035}               # mesuré sur le rendu : pour tomber pile sur la basse
 seg=[(n,c,a-avance.get(n,0)*v,v,d,y,f) for n,c,a,v,d,y,f in seg]
-T=sum(s[4] for s in seg); N=int(T*SR)+1; par=np.zeros((N,2),np.float32); mus=np.zeros((N,2),np.float32); F=[]; ST=[]; t=0; plan={}; gain=np.full(N,db(-9)); phrases=[]
+T=sum(s[4] for s in seg); N=int(T*SR)+1; par=np.zeros((N,2),np.float32); mus=np.zeros((N,2),np.float32); F=[]; ST=[]; t=0; plan={}; gain=np.ones(N); phrases=[]
 txt={1:[(0,1.05,"Dans cette ville,"),(1.1,2.64,"on ne paye pas avec de l'argent."),(2.64,3.9,"On paye en twerkant."),(4.06,5.45,"Toujours sur la même chanson :"),(5.5,6.35,"Sexy Nana.")],
  2:[(0,1.5,"Au marché, c'est un spectacle."),(1.6,2.55,"Le boucher twerke."),(3.62,5.75,"La dame des fruits twerke pour ses pommes."),(6.16,7.25,"Personne ne se trompe."),(7.42,8.6,"Tout le monde connaît les pas.")],
  3:[(0,1.6,"Hier, un touriste est arrivé au café."),(1.66,3.35,"Il voulait payer sa boisson avec une valse."),(3.48,4.5,"Tout le monde s'est arrêté."),(4.54,5.3,"Plus un bruit."),(8.36,10.2,"Ici, c'est Sexy Nana."),(10.5,11.45,"On twerke.")],
@@ -45,11 +45,10 @@ for nom,c,a,v,d,ay,fin in seg:
         p2,q2=(p-a0)/sv,(q-a0)/sv
         if p2>=-.05 and p2<d-.1 : ST.append((t+max(p2,0),t+min(q2,d),w,"P" if (c==3 and p>8) else "N")); parle[max(0,int((p2-.15)*SR)):int((q2+.15)*SR)]=1
     if nom=="C": parle[int(1.45*SR):int(3.2*SR)]=1        # fin de phrase non sous-titrée
-    gain[i:i+n]=np.where(parle>0,db(-16),db(-8) if ay is None else 1.)
-    if nom=="E": phrases.append((t,g(112),4.55,.12,0))    # puis silence jusqu'à la danse du touriste
-    elif ay is None: z=[q for q in seg if q[0]==chr(ord(nom)+1)][0]; phrases.append((t,z[5]-d,d+z[4],.02 if t else .3,.03))
-    elif nom=="F": phrases.append((t-.35,ay-.35,d+.35,.35,.03))
-    elif nom=="I": phrases.append((t,ay,d,.02,1.6))
+    # la chanson uniquement quand on danse et que personne ne parle : entrée sur un temps, sortie avant la parole suivante
+    if ay is not None:
+        k=0 if fin is None else int(np.ceil(((fin-a0)/sv+.05)/B))*B
+        phrases.append((t+k,ay+k,d-k,.012,1.6 if nom=="I" else .12)); print(nom,f"chanson de {t+k:.2f} a {t+d:.2f} s, Aya {ay+k:.2f}")
     plans=[(a,min(a+d*v+.1,15.07),v,d)]
     if nom=="C": plans=[(0,1.44,1,1.458),(1.758,3.235,148/170,1.752),(3.265,4.61,148/158,1.435),(4.64,6.07,1,d-4.645)]
     for a_,f_,v_,d_ in plans: F.append(f"[{c-1}:v]trim=start={a_:.4f}:end={f_:.4f},setpts=(PTS-STARTPTS)/{v_:.6f},fps=30,tpad=stop_mode=clone:stop_duration=0.3,trim=duration={d_:.4f},setpts=PTS-STARTPTS[v{len(F)}]")
