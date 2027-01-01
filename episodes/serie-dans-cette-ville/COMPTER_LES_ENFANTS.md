@@ -178,7 +178,7 @@ AVOID: blood, wounds, violence, monsters, distorted faces, sudden jump zooms, na
 - **Clip 3 :** Trois. Nico en avait compté quatre.
 - **Clip 4 :** Le quatrième dormait loin des autres, contre le mur. Il était beaucoup trop grand. [L'HOMME PARLE]
 - **Clip 5 :** [PAS DE NARRATRICE : LE TÉLÉPHONE PARLE]
-- **Clip 6 :** [LES FILLES PARLENT] Le lendemain, une nouvelle baby-sitter est arrivée. Elle en a compté cinq.
+- **Clip 6 :** [LES FILLES PARLENT] Le lendemain, une autre baby-sitter en a compté cinq. Et toi… tu avais compté ?
 
 ## Indices cachés
 - Clip 1 : c'est Lou qui ouvre, et il n'y a ni manteaux, ni chaussures, ni parents.
