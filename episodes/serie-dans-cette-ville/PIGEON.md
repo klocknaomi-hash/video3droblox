@@ -12,7 +12,7 @@
 
 WORLD: an elegant small French town in spring, pale stone buildings, a grand town hall with a balcony and French flags, a large square with plane trees and green benches, soft golden daylight.
 
-SHOT 1 (0-4s): The town hall balcony, low angle. Trumpeters and guards in ceremonial uniform salute. The president, an ordinary real grey city pigeon wearing a tiny blue-white-red sash, lands on the railing between two enormous bodyguards. The crowd applauds with emotion; among them, the same young woman as in the reference image (about 25, shoulder-length wavy light-brown hair, open yellow raincoat, white T-shirt, blue jeans), mouth closed, silent, applauds too.
+SHOT 1 (0-4s): The town hall balcony, low angle. Trumpeters and guards in ceremonial uniform salute. The president, an ordinary real grey city pigeon wearing a tiny blue-white-red sash, lands on the railing between two enormous bodyguards. The crowd applauds with emotion; among them, the same young woman as in the reference image (about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers), mouth closed, silent, applauds too.
 
 SHOT 2 (4-7s): Three politicians with huge fake smiles shout silently on stages, throw money, balloons and sweets to a bored crowd. Beside them, on an empty stage, the pigeon does nothing at all.
 
@@ -144,7 +144,7 @@ SHOT 1 (0-3.5s): Angry people pull down flags and throw hats. The president, an 
 
 SHOT 2 (3.5-8s): Extreme close-up of the pigeon at the microphone, looking straight into the lens, beak moving slightly as he speaks. Behind him, out of focus, the minister slowly opens his mouth in shock.
 
-SHOT 3 (8-10s): Golden confetti falls on the cheering crowd. On a green bench, the same young woman as in the reference image (about 25, shoulder-length wavy light-brown hair, open yellow raincoat, white T-shirt, blue jeans), mouth closed, silent, looks at her baguette, puts it down, and eats one seed from a small paper bag.
+SHOT 3 (8-10s): Golden confetti falls on the cheering crowd. On a green bench, the same young woman as in the reference image (about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers), mouth closed, silent, looks at her baguette, puts it down, and eats one seed from a small paper bag.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The pigeon, deep, calm voice of a 60-year-old French statesman: "Il a tout bon. Sauf le pain. J'avais dit : des graines."
