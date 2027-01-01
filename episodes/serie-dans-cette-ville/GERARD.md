@@ -10,7 +10,7 @@
 ```text
 10-second vertical 9:16 video, photorealistic live action, 4 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. The only exception is the young woman in the cobalt-blue blazer.
+WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. The only exception is the young woman in the emerald-green dress.
 
 SHOT 1 (0-4.5s): Wide shot of the street. Shutters open one after another, and at every window appears a person with Gerard's head, yawning and stretching: an old lady in curlers, a muscular man in a tank top, a bride in her veil. Down in the street, joggers and a baker with Gerard's head greet one another.
 
@@ -18,7 +18,7 @@ SHOT 2 (4.5-6s): A kitchen: a mother in a pink dressing gown with Gerard's head 
 
 SHOT 3 (6-7.5s): The front door opens: a postman in uniform with Gerard's head hands over a letter. Beside him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy seriously.
 
-SHOT 4 (7.5-10s): Bathroom mirror: the same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers), mouth closed, silent, touches her own face, her nose, then the place where a moustache would be. She is relieved, then slowly worried.
+SHOT 4 (7.5-10s): Bathroom mirror: the same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, touches her own face, her nose, then the place where a moustache would be. She is relieved, then slowly worried.
 
 DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
@@ -117,7 +117,7 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 
 WORLD: a small, dark, old-fashioned French kitchen, waxed tablecloth, old fridge, wall clock, grey light through the window. Only two people are present.
 
-SHOT 1 (0-2s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers), mouth closed, silent, crosses a small garden, pushes open an old wooden door and stops on the threshold, surprised and touched.
+SHOT 1 (0-2s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, crosses a small garden, pushes open an old wooden door and stops on the threshold, surprised and touched.
 
 SHOT 2 (2-4.5s): What she sees: the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), alone at the table, paper party hat on his head, in front of a tiny cake with one burnt-out candle. The second chair is empty. He pushes a slice of cake toward a very small dog sitting at his feet.
 
@@ -143,7 +143,7 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 
 WORLD: a small old-fashioned French kitchen, its window open on a suburban street, then a sunny garden the next day.
 
-SHOT 1 (0-3.5s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers), mouth closed, silent, sits down on the empty chair beside the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt). Ashamed and tender, she looks at her own house through the window just across the street, relights the candle with a match and puts on a party hat.
+SHOT 1 (0-3.5s): The same young woman as in the reference image (about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), mouth closed, silent, sits down on the empty chair beside the real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt). Ashamed and tender, she looks at her own house through the window just across the street, relights the candle with a match and puts on a party hat.
 
 SHOT 2 (3.5-5.5s): Seen from the kitchen: behind the open window, hundreds of people who all have Gerard's head hold candles and shout together. Gerard turns round, overwhelmed, hand on his heart.
 
