@@ -40,5 +40,5 @@ def ecrire(L, T, hauteurs={}):
       + "\n".join(f"Dialogue: 0,{tc(a)},{tc(b)},{s},,0,0,{hauteurs.get(x.lower(), 0)},,{{\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{x}" for a, b, s, x in L) + "\n")
 if __name__ == "__main__":
     j, video, T, out = sys.argv[1:5]; J = json.load(open(j)); os.makedirs(T, exist_ok=True)
-    ecrire(decouper([(a, b, x, "N") for a, b, x in J["phrases"]]), T, J.get("hauteurs", {}))
+    ecrire(decouper([(a, b, x, (st or ["N"])[0]) for a, b, x, *st in J["phrases"]]), T, J.get("hauteurs", {}))
     if out != "-": sp.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", f"ass={T}/s.ass:fontsdir={T}/police", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], check=True)
