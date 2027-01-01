@@ -21,17 +21,19 @@ Photorealistic portrait photo, vertical 9:16, one person only, framed from head 
 **Parle dans le clip :** personne
 
 ```text
-10-second vertical 9:16 video, photorealistic live action, 4 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
+10-second vertical 9:16 video, photorealistic live action, 5 shots with clean hard cuts. Continuous visible action from the first to the last second, no frozen or empty moment.
 
-WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. Every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. LEA is the only exception: she is the only person with a different, normal face.
+WORLD: an ordinary French suburban town in the morning, small houses with hedges, a market street, a bakery, mild grey daylight. From SHOT 2 onward, every inhabitant, man, woman or child, has exactly the same head as Gerard in the reference image: bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes. Bodies, heights, ages and clothes are all different. LEA is the only exception: she is the only person with a different, normal face.
 
-SHOT 1 (0-4.5s): Wide shot of the street. Shutters open one after another, and at every window appears a person with Gerard's head, yawning and stretching: an old lady in curlers, a muscular man in a tank top, a bride in her veil. Down in the street, joggers and a baker with Gerard's head greet one another.
+SHOT 1 (0-3s): The evening before, everybody still has their own normal, different face. The real Gerard, the same man as in his reference image (58, bald on top with short grey hair on the sides, thick grey moustache, round cheeks, gentle sad eyes, brown cardigan, checked shirt), stands at his garden gate with a watering can and shyly waves at the passers-by. They walk past him without seeing him. His hand slowly comes down. In the house just across the street, LEA closes her curtain without noticing him.
 
-SHOT 2 (4.5-6s): A kitchen: a mother in a pink dressing gown with Gerard's head turns round, coffee pot in hand, and smiles tenderly.
+SHOT 2 (3-5s): The next morning, wide shot of the same street. Shutters open one after another, and at every window appears a person with Gerard's head, yawning: an old lady in curlers, a muscular man in a tank top, a bride in her veil.
 
-SHOT 3 (6-7.5s): The front door opens: a postman in uniform with Gerard's head hands over a letter. Beside him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy seriously.
+SHOT 3 (5-6.5s): A kitchen: a mother in a pink dressing gown with Gerard's head turns round, coffee pot in hand, and smiles tenderly.
 
-SHOT 4 (7.5-10s): LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed, steps out of her front door into the crowded street. She touches her own face to check it. Everybody around her has Gerard's head; they all stop, turn round and stare at her. She is the only different person in the picture. Slow push-in on her worried eyes.
+SHOT 4 (6.5-8s): The front door opens: a postman in uniform with Gerard's head hands over a letter. Beside him, a baby in a stroller with a tiny Gerard head and moustache sucks a dummy seriously.
+
+SHOT 5 (8-10s): LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed, steps out of her front door into the crowded street. She touches her own face to check it. Everybody around her has Gerard's head; they all stop, turn round and stare at her. She is the only different person in the picture. Slow push-in on her worried eyes.
 
 DIALOGUE: none. Nobody speaks, all mouths stay closed.
 
@@ -55,7 +57,7 @@ SHOT 1 (0-4s): Busy market. Two police officers in uniform, one tall and thin, o
 
 SHOT 2 (4-6.5s): Close-up: the tall policeman holds the portrait right next to his own identical face and questions LEA, the same young woman as in her reference image (27, beautiful, long wavy dark-brown hair, hazel eyes, elegant emerald-green satin midi dress with long sleeves and a thin gold belt), her own normal face, mouth closed. She looks at the portrait, at his face, then at the portrait again. He stares at her with suspicion.
 
-SHOT 3 (6.5-10s): Wide shot from above: two hundred people with Gerard's head look at the portrait, then slowly look at one another, then all point at their neighbour at the same time.
+SHOT 3 (6.5-10s): Wide shot from above: two hundred people with Gerard's head look at the portrait, then slowly look at one another, then all point at their neighbour at the same time. In the middle of them, the real Gerard, in his brown cardigan with a small shopping bag, politely raises his hand. Nobody notices him.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The tall policeman, very serious low voice: "Avez-vous vu cet homme ?"
@@ -107,7 +109,7 @@ SHOT 2 (2.5-5.5s): A pavement: a man with Gerard's head bumps into another one, 
 
 SHOT 3 (5.5-7.5s): At the bakery door, a man in an elegant suit with Gerard's head holds the door open and bows.
 
-SHOT 4 (7.5-10s): Facing him, a man in a red tracksuit with Gerard's head bows even lower and holds the same door. Behind them, forty people with Gerard's head wait happily. Nobody enters.
+SHOT 4 (7.5-10s): Facing him, a man in a red tracksuit with Gerard's head bows even lower and holds the same door. Behind them, forty people with Gerard's head wait happily. The real Gerard, in his brown cardigan, carrying a tiny cake box, walks through between them, amazed: it is the first time anyone has held a door for him.
 
 DIALOGUE, IN FRENCH, accurate lip sync. Only these words are spoken in the whole video:
 - The man in the suit, very courteous: "Après vous, Gérard."
@@ -177,9 +179,9 @@ AVOID: narration, subtitles, captions, logos, readable text, extra fingers, cart
 ---
 
 ## Voix de la narratrice (à enregistrer à part, ne pas coller dans Grok)
-- **Clip 1 :** Dans cette ville, ce matin, tout le monde s'est réveillé avec la tête de mon voisin Gérard. Ma mère. Le facteur. Le bébé. Tout le monde… sauf moi.
+- **Clip 1 :** Dans cette ville, personne ne connaît mon voisin Gérard. Et ce matin, tout le monde s'est réveillé avec sa tête. Ma mère. Le facteur. Le bébé. Tout le monde… sauf moi.
 - **Clip 2 :** La police a ouvert une enquête. Ils ont un portrait. [LE POLICIER PARLE] On l'a tous vu.
 - **Clip 3 :** Plus de beaux. Plus de moches. Plus de chefs. À la banque, la femme de ménage a pris le mauvais bureau. Elle a dirigé toute la journée. Record de bénéfices.
 - **Clip 4 :** Comme n'importe qui pouvait être ton patron, ta mère ou ton ex, les gens sont devenus polis. [LES DEUX GÉRARD PARLENT]
-- **Clip 5 :** Alors je suis allée voir le vrai. Il était seul, devant un gâteau. [GÉRARD PARLE]
+- **Clip 5 :** Mais le vrai, où était-il ? Chez lui. Seul, devant un gâteau. [GÉRARD PARLE]
 - **Clip 6 :** Dix ans que j'habite en face. Je ne savais même pas. [LA FOULE PARLE] Le lendemain, chacun avait retrouvé sa tête. Sauf le chien.
