@@ -42,7 +42,7 @@ Il ne reste plus qu'une personne en bas : mon voisin. Il venait enfin de payer. 
 
 WORLD: a pretty French stone village where gravity is a paid subscription. Houses have shutters and flower boxes. Ropes, hooks and handrails are fixed on every wall. In the sky, unpaid things drift like balloons: a bathtub, a bicycle, a cow, garden chairs. Bright sunny day, blue sky
 
-SHOT 1 (0-3s): Close-up of the same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers, standing in the cobbled street, looking straight at the camera, relaxed. Behind her, out of focus, a garden chair slowly rises into the sky. The camera gently pushes in.
+SHOT 1 (0-3s): Close-up of the same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers, standing in the cobbled street, looking straight at the camera, relaxed. Behind her, out of focus, a garden chair slowly rises into the sky. The camera gently pushes in.
 
 SHOT 2 (3-6.5s): Wide low-angle shot of the village street. A bathtub, a red bicycle and a calm brown cow drift slowly above the rooftops. Below, two villagers carry bread and do not even look up.
 
@@ -65,7 +65,7 @@ WORLD: a pretty French stone village where gravity is a paid subscription. House
 
 SHOT 1 (0-3s): Warm French kitchen at dinner time. A mother in a blue apron, a father, a teenage boy and a grandfather sit seriously around a wooden table. The mother holds out a fist with five matchsticks. Each person picks one, tense like a poker game.
 
-SHOT 2 (3-6.5s): Close-up of the same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers, sitting at the table. She opens her hand: her matchstick is the short one. She sighs, looks at the camera and slowly starts to rise off her chair, hair floating upward.
+SHOT 2 (3-6.5s): Close-up of the same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers, sitting at the table. She opens her hand: her matchstick is the short one. She sighs, looks at the camera and slowly starts to rise off her chair, hair floating upward.
 
 SHOT 3 (6.5-10s): Wide shot of the whole kitchen. The family eats soup normally at the table. Directly above them, she sits upside down on the ceiling at a small second table, already set with a plate and a candle, eating spaghetti that hangs toward the ceiling. The mother passes her the salt without looking up.
 
@@ -151,7 +151,7 @@ SHOT 1 (0-3s): Very high aerial shot from above the clouds, looking down at the 
 
 SHOT 2 (3-6.5s): Medium shot of the same 50-year-old man in striped pyjamas and slippers, both feet firmly on the ground, his cut rope still around his waist, a paid bill in his hand. He looks left, looks right, then looks up, heartbroken.
 
-SHOT 3 (6.5-10s): Golden sunset above the clouds. The same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers sits comfortably on a floating armchair, her family having a picnic on a drifting carpet behind her, the cow floating by. She looks at the camera, smiles, and holds out her hand to the viewer. She lets go of a house key; instead of falling, it rises.
+SHOT 3 (6.5-10s): Golden sunset above the clouds. The same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers sits comfortably on a floating armchair, her family having a picnic on a drifting carpet behind her, the cow floating by. She looks at the camera, smiles, and holds out her hand to the viewer. She lets go of a house key; instead of falling, it rises.
 
 SPOKEN IN FRENCH (warm young French woman's voice, natural Parisian accent, lively, sincere, slightly amused, as if telling a friend something normal): "Il ne reste plus qu'une personne en bas : mon voisin. Il venait enfin de payer. Venez nous voir. C'est facile : ne payez rien."
 When she is on screen facing the camera, she says the words herself with accurate lip sync. In the other shots, her voice continues off-screen and nobody moves their lips.
@@ -191,7 +191,7 @@ Depuis, la Mort habite chez nous. Elle dort sur le canapé. Mais ce matin, ça a
 
 WORLD: a cosy old French apartment in a small town: floral wallpaper, lace curtains, orange floor lamp, wooden wall clock, a small round table with a wooden chessboard. Warm evening light
 
-SHOT 1 (0-3s): Close-up of the same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers, sitting on the arm of an old sofa, looking straight at the camera as if this were ordinary. Behind her, out of focus, a tall black hooded figure comes in and wipes its feet on the doormat.
+SHOT 1 (0-3s): Close-up of the same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers, sitting on the arm of an old sofa, looking straight at the camera as if this were ordinary. Behind her, out of focus, a tall black hooded figure comes in and wipes its feet on the doormat.
 
 SHOT 2 (3-6.5s): Medium shot at the small round table. On the left, the same grandmother as in the second reference image: tiny, 82, curly lilac-white hair, big round tortoiseshell glasses, mustard-yellow knitted cardigan, floral dress, knitting. On the right, Death: a very tall thin skeleton, clean ivory skull, long black hooded robe, polite and clumsy, knees too high for the tiny chair, scythe leaning against the wall next to an umbrella. Without looking up from her knitting, she moves one chess piece.
 
@@ -275,7 +275,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, duplicated peop
 
 WORLD: a cosy old French apartment in a small town: floral wallpaper, lace curtains, orange floor lamp, wooden wall clock, a small round table with a wooden chessboard. Warm evening light
 
-SHOT 1 (0-3s): The living room at night. The lamp flickers. Death slowly turns the skull away from the chessboard and points one bony finger at the same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers, who stands in the doorway holding a bowl of cereal. She stops chewing.
+SHOT 1 (0-3s): The living room at night. The lamp flickers. Death slowly turns the skull away from the chessboard and points one bony finger at the same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers, who stands in the doorway holding a bowl of cereal. She stops chewing.
 
 SHOT 2 (3-6.5s): Extreme close-up, like a western duel. The same grandmother as in the second reference image: tiny, 82, curly lilac-white hair, big round tortoiseshell glasses, mustard-yellow knitted cardigan, floral dress, puts down her knitting, takes off her glasses very slowly and looks up with terrifying calm. The lace curtain moves. Slow push-in on her eyes.
 
@@ -296,7 +296,7 @@ AVOID: subtitles, captions, logos, readable text, extra fingers, duplicated peop
 
 WORLD: a cosy old French apartment in a small town: floral wallpaper, lace curtains, orange floor lamp, wooden wall clock, a small round table with a wooden chessboard. Warm evening light
 
-SHOT 1 (0-3s): Morning light. Death sleeps on a sofa far too small, under a pink crochet blanket, feet in striped socks sticking out. The same young woman as in the reference image: about 27, short straight dark-brown bob with a full fringe, brown eyes, cobalt-blue oversized blazer, white T-shirt, black trousers sits on the edge with her coffee, looks at the camera and shrugs.
+SHOT 1 (0-3s): Morning light. Death sleeps on a sofa far too small, under a pink crochet blanket, feet in striped socks sticking out. The same young woman as in the reference image: about 27, very beautiful, long glossy wavy dark-brown hair with caramel highlights, big hazel eyes, fitted cobalt-blue blazer, white T-shirt, black trousers sits on the edge with her coffee, looks at the camera and shrugs.
 
 SHOT 2 (3-6.5s): The doorbell rings. Death jumps up, terrified, and hides behind the curtain; the bony feet in striped socks remain visible below it.
 
